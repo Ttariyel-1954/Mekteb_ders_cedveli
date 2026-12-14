@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .env
+.venv/
 .DS_Store
 Hazır_cədvəl/mekteb_*/
 Hazır_cədvəl/*/hesabat.json

@@ -262,10 +262,31 @@ Brauzer interfeysi əsasdır. Python yalnız:
 
 üçün lazımdır.
 
+**Tətbiqin brauzer interfeysi üçün Python quraşdırmaq lazım deyil.**  
+Bu addım yalnız komanda sətrindən Excel yaratmaq üçündür.
+
+macOS / Linux:
+
 ```bash
+cd ~/Məktəb_ERP_Yeni
+python3 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 Generator/cedvel_yarat.py --ad "Məktəb adı" --yeniden
 ```
+
+Windows:
+
+```bat
+cd C:\Mekteb_ders_cedveli
+py -3 -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python Generator\cedvel_yarat.py --ad "Məktəb adı" --yeniden
+```
+
+> Homebrew Python-da `error: externally-managed-environment` görünürsə,
+> `--break-system-packages` işlətməyin. Yuxarıdakı kimi `.venv` yaradın.
 
 Nəticə:
 
