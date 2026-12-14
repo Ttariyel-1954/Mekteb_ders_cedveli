@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cədvəl studiyası — Məktəb ERP</title>
+<meta name="description" content="Məktəb məlumatlarını yükləyin, qaydaları ekranda tənzimləyin və keyfiyyətli dərs cədvəli qurun.">
+<style>:root{
+  --bg:#f4f7fb; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --indigo:#4338ca; --indigo2:#6366f1; --green:#059669; --red:#dc2626;
+  --card:#ffffff; --soft:#eef2ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#e0e7ff 0,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+.hero{padding:42px 24px 26px;background:linear-gradient(135deg,#312e81,#4338ca 55%,#6366f1);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-100px;top:-100px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.08)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.brandline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:-.02em}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:#fff;color:#4338ca;display:grid;place-items:center;font-size:18px}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.03;margin:0 0 12px;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:#c7d2fe}
+.hero p{max-width:780px;font-size:16px;line-height:1.6;color:#e0e7ff;margin:0}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.badge.green{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.badge.red{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.steps{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:8px;padding:10px 24px;overflow:auto}
+.steps button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap}
+.steps button.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.steps button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1240px;margin:0 auto;padding:26px 24px 80px}
+.step-view{display:none}
+.step-view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+.card h2{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.card h3{margin:18px 0 8px;font-size:16px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.dropzone{border:2px dashed #c7d2fe;background:#f8faff;border-radius:16px;padding:34px 20px;text-align:center;transition:.18s;cursor:pointer}
+.dropzone.over{background:#eef2ff;border-color:var(--indigo);transform:scale(1.005)}
+.dropzone .big{font-size:34px;margin-bottom:4px}
+.dropzone b{display:block;font-size:16px;margin-bottom:4px}
+.dropzone input{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;padding:11px 17px;font-weight:800;font-size:13.5px;cursor:pointer;transition:.15s;text-decoration:none}
+.btn.primary{background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;box-shadow:0 6px 16px rgba(67,56,202,.25)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.status{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+@media(max-width:800px){.status{grid-template-columns:repeat(2,1fr)}}
+.chip{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;font-size:12px}
+.chip b{font-size:18px;color:var(--indigo)}
+.chip.ok{border-color:#bbf7d0;background:#f0fdf4}
+#uploadMsg{white-space:pre-line;font-size:12px;color:var(--muted);margin-top:10px;min-height:20px}
+.fields{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#334155}
+input[type=number],select{border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--indigo)}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.checks label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#f1f5f9;border:1px solid var(--line);padding:7px 10px;border-radius:9px}
+.slider{display:grid;grid-template-columns:150px 1fr 26px;gap:10px;align-items:center;font-size:12px;margin:8px 0}
+.slider input{width:100%;accent-color:var(--indigo)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff;max-height:62vh}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:8px 9px;border-bottom:1px solid #eef2f7;text-align:left;vertical-align:top}
+th{background:#4338ca;color:#fff;font-weight:700;position:sticky;top:0;z-index:2;white-space:nowrap}
+tbody tr:hover{background:#f8faff}
+td small{color:var(--muted)}
+.grid td.cell{background:#eef2ff;border-radius:8px;min-width:88px}
+.grid td.empty{color:#cbd5e1;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fbfdff}
+.kpi b{display:block;font-size:22px;letter-spacing:-.02em}
+.kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi.good b{color:var(--green)} .kpi.bad b{color:var(--red)}
+.hint{margin-top:14px;padding:13px 15px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;font-size:12.5px;line-height:1.55}
+.hint.warn{background:#fffbeb;border-color:#fde68a}
+.error-card{border-left:5px solid var(--red)}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:none;place-items:center;z-index:100;color:#fff;text-align:center;padding:24px}
+.overlay.show{display:grid}
+.spinner{width:54px;height:54px;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+@media print{.hero,.steps,.toolbar,.overlay,#uploadMsg,.note{display:none!important}.card{box-shadow:none;border:0}.table-wrap{max-height:none;overflow:visible}}
+.problem{border-top:1px solid #fecaca;padding:12px 0}
+.problem h3{color:#b91c1c;margin:6px 0;font-size:15px}
+.problem p{margin:4px 0;font-size:12.5px;line-height:1.55}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="logo"><span class="mark">MY</span><span>Məktəb ERP · Cədvəl studiyası</span></div>
+      <span class="badge">Brauzer tətbiqi · server lazım deyil</span>
+    </div>
+    <h1>Məktəbin cədvəlini <em>öz qaydalarınızla</em> qurun</h1>
+    <p>İlkin cədvəlləri yükləyin, müəllim və fənn üçün gün/saat üstünlüklərini ekranda seçin.
+       Proqram ziddiyyətsiz cədvəl qurur, mümkün olmayan tələbi isə səbəbi ilə izah edir.</p>
+    <div class="badges">
+      <span class="badge">40 sinif · 1 131 dərs</span>
+      <span class="badge">Müəllim / otaq / sinif toqquşması yoxdur</span>
+      <span class="badge">CSV və XLSX</span>
+      <span class="badge">Çap / PDF</span>
+    </div>
+  </div>
+</header>
+
+<nav class="steps">
+  <div class="wrap">
+    <button data-goto="1" class="active">1 · Məlumat</button>
+    <button data-goto="2" id="btnRules" disabled>2 · Qaydalar</button>
+    <button disabled>3 · Cədvəl</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ================= 1. MƏLUMAT ================= -->
+  <section class="step-view active" data-step="1">
+    <div class="card">
+      <h2>1. İlkin cədvəlləri yükləyin</h2>
+      <p class="muted">Excel fayllarını birbaşa və ya CSV kimi yükləyin. Sistem faylı sütun adına görə özü tanıyır.</p>
+
+      <div class="toolbar" style="margin:10px 0">
+        <label class="btn ghost" style="cursor:pointer">📁 Məktəbin qovluğunu seç
+          <input type="file" id="folderInput" webkitdirectory multiple style="display:none">
+        </label>
+        <span class="muted">Katibə bir qovluq seçir; sistem içindəki Excel-ləri özü ayırır.</span>
+      </div>
+
+      <div class="card" style="box-shadow:none;background:#f8faff;margin:10px 0">
+        <h3 style="margin:0 0 8px">Hər fayl üçün ayrı seçim</h3>
+        <div class="grid2">
+          <label>02 — Otaqlar<input type="file" data-kind="otaglar" accept=".xlsx,.xls,.csv"></label>
+          <label>03 — Fənlər<input type="file" data-kind="fenler" accept=".xlsx,.xls,.csv"></label>
+          <label>04 — Müəllimlər<input type="file" data-kind="muellimler" accept=".xlsx,.xls,.csv"></label>
+          <label>06 — Siniflər<input type="file" data-kind="sinifler" accept=".xlsx,.xls,.csv"></label>
+          <label>11 — Sinif-fənn (varsa)<input type="file" data-kind="sinif_fen" accept=".xlsx,.xls,.csv"></label>
+          <label>Tədris planı — Nazirlik (11 yoxdursa)<input type="file" data-kind="plan" accept=".xlsx,.xls,.csv"></label>
+          <label>Məktəb planı — müqayisə<input type="file" data-kind="mekteb_plan" accept=".xlsx,.xls,.csv"></label>
+        </div>
+      </div>
+
+      <label class="dropzone" id="dropzone">
+        <div class="big">📥</div>
+        <b>Faylları bura atın və ya seçin</b>
+        <span class="muted">11_sinif_fenleri, 06_sinifler, 04_muellimler, 03_fenler, 02_otaglar</span>
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" multiple>
+      </label>
+
+      <div class="status">
+        <div class="chip"><span>Sinif-fənn</span><b id="countSinifFen">0</b></div>
+        <div class="chip"><span>Siniflər</span><b id="countSinifler">0</b></div>
+        <div class="chip"><span>Müəllimlər</span><b id="countMuellimler">0</b></div>
+        <div class="chip"><span>Fənlər</span><b id="countFenler">0</b></div>
+        <div class="chip"><span>Otaqlar</span><b id="countOtaglar">0</b></div>
+      </div>
+
+      <div id="uploadMsg"></div>
+      <div id="planDiff" class="hint" style="display:none"></div>
+      <div id="dataHint" class="muted">Ən azı 11_sinif_fenleri cədvəlini yükləyin.</div>
+
+      <div class="toolbar">
+        <button class="btn ghost" id="btnDemo">Nümunə məlumatı yüklə</button>
+        <button class="btn primary" id="btnRules2" data-goto="2" disabled>Qaydalara keç →</button>
+      </div>
+      <p class="note">XLSX oxumaq üçün internet lazımdır. İnternet yoxdursa, Excel-də “Fayl → Fərqli saxla → CSV UTF-8” seçin.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. QAYDALAR ================= -->
+  <section class="step-view" data-step="2">
+    <div class="card" id="schoolParamsCard">
+      <h2>Məktəb parametrləri</h2>
+      <p class="muted">Saylar Excel fayllarından gəlir. Limitləri və axtarışı buradan dəyişə bilərsiniz.</p>
+      <div class="chips">
+        <div class="chip"><span>Sinif</span><b id="paramClasses">0</b></div>
+        <div class="chip"><span>Müəllim</span><b id="paramTeachers">0</b></div>
+        <div class="chip"><span>Otaq</span><b id="paramRooms">0</b></div>
+        <div class="chip"><span>Həftəlik dərs</span><b id="paramWeekly">0</b></div>
+        <div class="chip"><span>Gün</span><b>5</b></div>
+      </div>
+      <div class="fields">
+        <label>Gündəlik dərs (V–XI) <input id="globalDaily" type="number" min="1" max="8" value="7"></label>
+        <label>Axtarış cəhdi <input id="searchAttempts" type="number" min="1" max="40" value="10"></label>
+        <label>Addım limiti <input id="searchSteps" type="number" min="10000" max="3000000" step="10000" value="600000"></label>
+        <label style="justify-content:end"><span><input id="bestOf" type="checkbox" checked> Ən yaxşı variantı seç</span></label>
+        <label>Əlavə otaq sayı <input id="extraRooms" type="number" min="0" max="30" value="0"></label>
+        <label>Otaq növü <select id="extraRoomType">
+          <option value="sinif">Sinif otağı</option>
+          <option value="fizika">Fizika</option>
+          <option value="kimya">Kimya</option>
+          <option value="biologiya">Biologiya</option>
+          <option value="informatika">İnformatika</option>
+          <option value="texnologiya">Texnologiya</option>
+          <option value="musiqi">Musiqi</option>
+          <option value="idman">İdman</option>
+        </select></label>
+        <label style="justify-content:end"><span><button class="btn ghost" id="btnApplyRooms" type="button">Otaqları tətbiq et</button></span></label>
+        <label>Yeni müəllim adı <input id="extraTeacherAd" type="text" placeholder="Ad"></label>
+        <label>Soyadı <input id="extraTeacherSoyad" type="text" placeholder="Soyad"></label>
+        <label>Fənn <select id="extraTeacherSubject"></select></label>
+        <label>Sinif <select id="extraTeacherClass"></select></label>
+        <label style="justify-content:end"><span><button class="btn ghost" id="btnAddTeacher" type="button">Müəllimi əlavə et</button></span></label>
+      </div>
+      <div id="paramStatus" class="muted"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ümumi qaydalar</h2>
+      <p class="muted">Bu qaydalar bütün siniflərə tətbiq olunur. Sərt olanlar pozulmaz; üstünlüklər bal kimi işləyir.</p>
+      <div class="fields">
+        <label>Müəllim gündəlik maksimum <input id="teacherMax" type="number" min="1" max="8" value="6"></label>
+        <label>Bir fənn gündə maksimum <input id="maxSame" type="number" min="1" max="4" value="2"></label>
+        <label style="justify-content:end"><span><input id="enforceFirst" type="checkbox" checked> Birinci dərs qadağası</span></label>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3>Birinci dərsdə olmasın</h3>
+          <div class="checks" id="firstBan">
+            <label><input type="checkbox" value="FIT" checked> İdman</label>
+            <label><input type="checkbox" value="MUS" checked> Musiqi</label>
+            <label><input type="checkbox" value="TSI"> Təsviri incəsənət</label>
+            <label><input type="checkbox" value="TEX"> Texnologiya</label>
+          </div>
+          <h3>Son dərsdə üstünlük</h3>
+          <div class="checks" id="lastPrefer">
+            <label><input type="checkbox" value="FIT" checked> İdman</label>
+            <label><input type="checkbox" value="MUS" checked> Musiqi</label>
+            <label><input type="checkbox" value="TSI" checked> Təsviri incəsənət</label>
+            <label><input type="checkbox" value="TEX" checked> Texnologiya</label>
+          </div>
+        </div>
+        <div>
+          <h3>Çətin fənlər (erkən dərs)</h3>
+          <div class="checks" id="difficult">
+            <label><input type="checkbox" value="RIY" checked> Riyaziyyat</label>
+            <label><input type="checkbox" value="FIZ" checked> Fizika</label>
+            <label><input type="checkbox" value="KIM" checked> Kimya</label>
+            <label><input type="checkbox" value="BIO" checked> Biologiya</label>
+            <label><input type="checkbox" value="INF" checked> İnformatika</label>
+          </div>
+          <h3>Yüngül fənlər (gec dərs)</h3>
+          <div class="checks" id="light">
+            <label><input type="checkbox" value="FIT" checked> İdman</label>
+            <label><input type="checkbox" value="MUS" checked> Musiqi</label>
+            <label><input type="checkbox" value="TSI" checked> Təsviri incəsənət</label>
+            <label><input type="checkbox" value="TEX" checked> Texnologiya</label>
+          </div>
+        </div>
+      </div>
+      <h3>Günlərin yükü</h3>
+      <div id="dayWeights"></div>
+      <p class="note">Böyük rəqəm = həmin günə daha çox dərs. Mənfi = daha az.</p>
+    </div>
+
+    <div class="card">
+      <h2>Fənn üzrə gün və saat</h2>
+      <p class="muted">İşarəni götürsəniz, həmin fənn o gün **qadağan** olunur. Saat seçimi üstünlükdür.</p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Fənn</th><th>B.e.</th><th>Ç.a.</th><th>Ç.</th><th>C.a.</th><th>C.</th><th>Saat üstünlüyü</th></tr></thead>
+        <tbody id="subjRows"></tbody></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Müəllim üzrə günlər</h2>
+      <p class="muted">İşarəni götürsəniz, müəllim həmin gün **dərs keçməyəcək**. Gündəlik maksimumu da dəyişə bilərsiniz.</p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Müəllim</th><th>B.e.</th><th>Ç.a.</th><th>Ç.</th><th>C.a.</th><th>C.</th><th>Gündə max</th></tr></thead>
+        <tbody id="teacherRows"></tbody></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>V–XI siniflər üzrə gündəlik maksimum</h2>
+      <p class="muted">İbtidai siniflər (1–4) üçün maksimum dərs seçimi yoxdur; onlara gündəlik limit tətbiq olunmur.</p>
+      <p class="muted">Hər sinfi ayrıca tənzimləyin. Default sinif səviyyəsindən götürülür.</p>
+      <div class="table-wrap" style="max-height:none">
+        <table><thead><tr><th>Sinif</th><th>Gündə max dərs</th></tr></thead><tbody id="classRows"></tbody></table>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn ghost" id="btnBackData">← Məlumata qayıt</button>
+      <button class="btn primary" id="btnGenerate">Cədvəl yaradılsın →</button>
+    </div>
+  </section>
+
+  <!-- ================= 3. NƏTİCƏ ================= -->
+  <div id="results" style="display:none"></div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div>
+    <div class="spinner"></div>
+    <h2 style="margin:0 0 8px">Cədvəl qurulur</h2>
+    <div id="overlayText" class="muted" style="color:#e0e7ff"></div>
+  </div>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>const DEMO = {"sinif_fen":[{"sinif_ad":"1-A","fen_kod":"AZD","muellim_telefon":"+994550000000","heftelik_saat":"8"},{"sinif_ad":"1-A","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"2"},{"sinif_ad":"1-A","fen_kod":"RIY","muellim_telefon":"+994550000015","heftelik_saat":"5"},{"sinif_ad":"1-A","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"1-A","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"1"},{"sinif_ad":"1-A","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"1-A","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"1-A","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"1-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"1-B","fen_kod":"AZD","muellim_telefon":"+994550000001","heftelik_saat":"8"},{"sinif_ad":"1-B","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"2"},{"sinif_ad":"1-B","fen_kod":"RIY","muellim_telefon":"+994550000016","heftelik_saat":"5"},{"sinif_ad":"1-B","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"1-B","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"1"},{"sinif_ad":"1-B","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"1-B","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"1-B","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"1-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"1-C","fen_kod":"AZD","muellim_telefon":"+994550000002","heftelik_saat":"8"},{"sinif_ad":"1-C","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"2"},{"sinif_ad":"1-C","fen_kod":"RIY","muellim_telefon":"+994550000017","heftelik_saat":"5"},{"sinif_ad":"1-C","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"1-C","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"1"},{"sinif_ad":"1-C","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"1-C","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"1-C","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"1-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"2-A","fen_kod":"AZD","muellim_telefon":"+994550000003","heftelik_saat":"9"},{"sinif_ad":"2-A","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"2"},{"sinif_ad":"2-A","fen_kod":"RIY","muellim_telefon":"+994550000018","heftelik_saat":"5"},{"sinif_ad":"2-A","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"2-A","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"1"},{"sinif_ad":"2-A","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"2-A","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"2-A","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"2-A","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"2-B","fen_kod":"AZD","muellim_telefon":"+994550000004","heftelik_saat":"9"},{"sinif_ad":"2-B","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"2"},{"sinif_ad":"2-B","fen_kod":"RIY","muellim_telefon":"+994550000019","heftelik_saat":"5"},{"sinif_ad":"2-B","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"2-B","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"1"},{"sinif_ad":"2-B","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"2-B","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"2-B","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"2-B","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"2-C","fen_kod":"AZD","muellim_telefon":"+994550000005","heftelik_saat":"9"},{"sinif_ad":"2-C","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"2"},{"sinif_ad":"2-C","fen_kod":"RIY","muellim_telefon":"+994550000020","heftelik_saat":"5"},{"sinif_ad":"2-C","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"2-C","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"1"},{"sinif_ad":"2-C","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"2-C","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"2-C","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"2-C","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"3-A","fen_kod":"AZD","muellim_telefon":"+994550000006","heftelik_saat":"9"},{"sinif_ad":"3-A","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"1"},{"sinif_ad":"3-A","fen_kod":"RIY","muellim_telefon":"+994550000021","heftelik_saat":"5"},{"sinif_ad":"3-A","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"3-A","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"2"},{"sinif_ad":"3-A","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"2"},{"sinif_ad":"3-A","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"3-A","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"3-A","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"3-B","fen_kod":"AZD","muellim_telefon":"+994550000007","heftelik_saat":"9"},{"sinif_ad":"3-B","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"1"},{"sinif_ad":"3-B","fen_kod":"RIY","muellim_telefon":"+994550000022","heftelik_saat":"5"},{"sinif_ad":"3-B","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"3-B","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"2"},{"sinif_ad":"3-B","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"2"},{"sinif_ad":"3-B","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"3-B","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"3-B","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"3-C","fen_kod":"AZD","muellim_telefon":"+994550000008","heftelik_saat":"9"},{"sinif_ad":"3-C","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"1"},{"sinif_ad":"3-C","fen_kod":"RIY","muellim_telefon":"+994550000023","heftelik_saat":"5"},{"sinif_ad":"3-C","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"3-C","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"2"},{"sinif_ad":"3-C","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"2"},{"sinif_ad":"3-C","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"3-C","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"3-C","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"4-A","fen_kod":"AZD","muellim_telefon":"+994550000009","heftelik_saat":"9"},{"sinif_ad":"4-A","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"1"},{"sinif_ad":"4-A","fen_kod":"RIY","muellim_telefon":"+994550000024","heftelik_saat":"5"},{"sinif_ad":"4-A","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"4-A","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"2"},{"sinif_ad":"4-A","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"2"},{"sinif_ad":"4-A","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"4-A","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"4-A","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"4-B","fen_kod":"AZD","muellim_telefon":"+994550000000","heftelik_saat":"9"},{"sinif_ad":"4-B","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"1"},{"sinif_ad":"4-B","fen_kod":"RIY","muellim_telefon":"+994550000015","heftelik_saat":"5"},{"sinif_ad":"4-B","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"4-B","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"2"},{"sinif_ad":"4-B","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"2"},{"sinif_ad":"4-B","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"4-B","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"4-B","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"4-C","fen_kod":"AZD","muellim_telefon":"+994550000001","heftelik_saat":"9"},{"sinif_ad":"4-C","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"1"},{"sinif_ad":"4-C","fen_kod":"RIY","muellim_telefon":"+994550000016","heftelik_saat":"5"},{"sinif_ad":"4-C","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"4-C","fen_kod":"HAY","muellim_telefon":"+994550000028","heftelik_saat":"2"},{"sinif_ad":"4-C","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"2"},{"sinif_ad":"4-C","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"4-C","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"4-C","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"5-A","fen_kod":"AZD","muellim_telefon":"+994550000063","heftelik_saat":"5"},{"sinif_ad":"5-A","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"5-A","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"2"},{"sinif_ad":"5-A","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"5-A","fen_kod":"RIY","muellim_telefon":"+994550000017","heftelik_saat":"5"},{"sinif_ad":"5-A","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"5-A","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"2"},{"sinif_ad":"5-A","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"2"},{"sinif_ad":"5-A","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"5-A","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"5-A","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"5-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"5-B","fen_kod":"AZD","muellim_telefon":"+994550000003","heftelik_saat":"5"},{"sinif_ad":"5-B","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"5-B","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"2"},{"sinif_ad":"5-B","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"5-B","fen_kod":"RIY","muellim_telefon":"+994550000018","heftelik_saat":"5"},{"sinif_ad":"5-B","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"5-B","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"2"},{"sinif_ad":"5-B","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"2"},{"sinif_ad":"5-B","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"5-B","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"5-B","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"5-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"5-C","fen_kod":"AZD","muellim_telefon":"+994550000004","heftelik_saat":"5"},{"sinif_ad":"5-C","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"5-C","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"2"},{"sinif_ad":"5-C","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"5-C","fen_kod":"RIY","muellim_telefon":"+994550000019","heftelik_saat":"5"},{"sinif_ad":"5-C","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"5-C","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"2"},{"sinif_ad":"5-C","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"2"},{"sinif_ad":"5-C","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"5-C","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"5-C","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"5-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"5-D","fen_kod":"AZD","muellim_telefon":"+994550000005","heftelik_saat":"5"},{"sinif_ad":"5-D","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"5-D","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"2"},{"sinif_ad":"5-D","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"5-D","fen_kod":"RIY","muellim_telefon":"+994550000020","heftelik_saat":"5"},{"sinif_ad":"5-D","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"5-D","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"2"},{"sinif_ad":"5-D","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"2"},{"sinif_ad":"5-D","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"5-D","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"5-D","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"5-D","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"6-A","fen_kod":"AZD","muellim_telefon":"+994550000006","heftelik_saat":"4"},{"sinif_ad":"6-A","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"6-A","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"3"},{"sinif_ad":"6-A","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"6-A","fen_kod":"RIY","muellim_telefon":"+994550000021","heftelik_saat":"5"},{"sinif_ad":"6-A","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"6-A","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"1"},{"sinif_ad":"6-A","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"6-A","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"6-A","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"3"},{"sinif_ad":"6-A","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"6-A","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"6-A","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"6-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"6-B","fen_kod":"AZD","muellim_telefon":"+994550000007","heftelik_saat":"4"},{"sinif_ad":"6-B","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"6-B","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"3"},{"sinif_ad":"6-B","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"6-B","fen_kod":"RIY","muellim_telefon":"+994550000022","heftelik_saat":"5"},{"sinif_ad":"6-B","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"6-B","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"1"},{"sinif_ad":"6-B","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"6-B","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"6-B","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"3"},{"sinif_ad":"6-B","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"6-B","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"6-B","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"6-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"6-C","fen_kod":"AZD","muellim_telefon":"+994550000008","heftelik_saat":"4"},{"sinif_ad":"6-C","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"6-C","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"3"},{"sinif_ad":"6-C","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"6-C","fen_kod":"RIY","muellim_telefon":"+994550000023","heftelik_saat":"5"},{"sinif_ad":"6-C","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"6-C","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"1"},{"sinif_ad":"6-C","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"6-C","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"6-C","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"3"},{"sinif_ad":"6-C","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"6-C","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"6-C","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"6-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"6-D","fen_kod":"AZD","muellim_telefon":"+994550000009","heftelik_saat":"4"},{"sinif_ad":"6-D","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"6-D","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"3"},{"sinif_ad":"6-D","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"6-D","fen_kod":"RIY","muellim_telefon":"+994550000024","heftelik_saat":"5"},{"sinif_ad":"6-D","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"6-D","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"1"},{"sinif_ad":"6-D","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"6-D","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"6-D","fen_kod":"TEB","muellim_telefon":"+994550000047","heftelik_saat":"3"},{"sinif_ad":"6-D","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"6-D","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"6-D","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"6-D","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"7-A","fen_kod":"AZD","muellim_telefon":"+994550000002","heftelik_saat":"4"},{"sinif_ad":"7-A","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"7-A","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"3"},{"sinif_ad":"7-A","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"7-A","fen_kod":"RIY","muellim_telefon":"+994550000015","heftelik_saat":"5"},{"sinif_ad":"7-A","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"7-A","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"1"},{"sinif_ad":"7-A","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"7-A","fen_kod":"FIZ","muellim_telefon":"+994550000053","heftelik_saat":"2"},{"sinif_ad":"7-A","fen_kod":"KIM","muellim_telefon":"+994550000056","heftelik_saat":"2"},{"sinif_ad":"7-A","fen_kod":"BIO","muellim_telefon":"+994550000059","heftelik_saat":"2"},{"sinif_ad":"7-A","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"7-A","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"7-A","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"7-A","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"7-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"7-B","fen_kod":"AZD","muellim_telefon":"+994550000006","heftelik_saat":"4"},{"sinif_ad":"7-B","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"7-B","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"3"},{"sinif_ad":"7-B","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"7-B","fen_kod":"RIY","muellim_telefon":"+994550000016","heftelik_saat":"5"},{"sinif_ad":"7-B","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"7-B","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"1"},{"sinif_ad":"7-B","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"7-B","fen_kod":"FIZ","muellim_telefon":"+994550000054","heftelik_saat":"2"},{"sinif_ad":"7-B","fen_kod":"KIM","muellim_telefon":"+994550000057","heftelik_saat":"2"},{"sinif_ad":"7-B","fen_kod":"BIO","muellim_telefon":"+994550000060","heftelik_saat":"2"},{"sinif_ad":"7-B","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"7-B","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"7-B","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"7-B","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"7-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"7-C","fen_kod":"AZD","muellim_telefon":"+994550000007","heftelik_saat":"4"},{"sinif_ad":"7-C","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"7-C","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"3"},{"sinif_ad":"7-C","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"7-C","fen_kod":"RIY","muellim_telefon":"+994550000017","heftelik_saat":"5"},{"sinif_ad":"7-C","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"7-C","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"1"},{"sinif_ad":"7-C","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"7-C","fen_kod":"FIZ","muellim_telefon":"+994550000055","heftelik_saat":"2"},{"sinif_ad":"7-C","fen_kod":"KIM","muellim_telefon":"+994550000058","heftelik_saat":"2"},{"sinif_ad":"7-C","fen_kod":"BIO","muellim_telefon":"+994550000061","heftelik_saat":"2"},{"sinif_ad":"7-C","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"7-C","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"7-C","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"7-C","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"7-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"7-D","fen_kod":"AZD","muellim_telefon":"+994550000008","heftelik_saat":"4"},{"sinif_ad":"7-D","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"7-D","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"3"},{"sinif_ad":"7-D","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"7-D","fen_kod":"RIY","muellim_telefon":"+994550000018","heftelik_saat":"5"},{"sinif_ad":"7-D","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"7-D","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"1"},{"sinif_ad":"7-D","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"7-D","fen_kod":"FIZ","muellim_telefon":"+994550000053","heftelik_saat":"2"},{"sinif_ad":"7-D","fen_kod":"KIM","muellim_telefon":"+994550000056","heftelik_saat":"2"},{"sinif_ad":"7-D","fen_kod":"BIO","muellim_telefon":"+994550000059","heftelik_saat":"2"},{"sinif_ad":"7-D","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"7-D","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"7-D","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"7-D","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"7-D","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"8-A","fen_kod":"AZD","muellim_telefon":"+994550000009","heftelik_saat":"3"},{"sinif_ad":"8-A","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"8-A","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"3"},{"sinif_ad":"8-A","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"8-A","fen_kod":"RIY","muellim_telefon":"+994550000019","heftelik_saat":"5"},{"sinif_ad":"8-A","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"8-A","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"2"},{"sinif_ad":"8-A","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"8-A","fen_kod":"FIZ","muellim_telefon":"+994550000054","heftelik_saat":"2"},{"sinif_ad":"8-A","fen_kod":"KIM","muellim_telefon":"+994550000057","heftelik_saat":"2"},{"sinif_ad":"8-A","fen_kod":"BIO","muellim_telefon":"+994550000060","heftelik_saat":"3"},{"sinif_ad":"8-A","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"8-A","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"8-A","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"8-A","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"8-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"8-B","fen_kod":"AZD","muellim_telefon":"+994550000003","heftelik_saat":"3"},{"sinif_ad":"8-B","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"8-B","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"3"},{"sinif_ad":"8-B","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"8-B","fen_kod":"RIY","muellim_telefon":"+994550000020","heftelik_saat":"5"},{"sinif_ad":"8-B","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"8-B","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"2"},{"sinif_ad":"8-B","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"8-B","fen_kod":"FIZ","muellim_telefon":"+994550000055","heftelik_saat":"2"},{"sinif_ad":"8-B","fen_kod":"KIM","muellim_telefon":"+994550000058","heftelik_saat":"2"},{"sinif_ad":"8-B","fen_kod":"BIO","muellim_telefon":"+994550000061","heftelik_saat":"3"},{"sinif_ad":"8-B","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"8-B","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"8-B","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"8-B","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"8-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"8-C","fen_kod":"AZD","muellim_telefon":"+994550000004","heftelik_saat":"3"},{"sinif_ad":"8-C","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"8-C","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"3"},{"sinif_ad":"8-C","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"8-C","fen_kod":"RIY","muellim_telefon":"+994550000021","heftelik_saat":"5"},{"sinif_ad":"8-C","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"8-C","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"2"},{"sinif_ad":"8-C","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"8-C","fen_kod":"FIZ","muellim_telefon":"+994550000053","heftelik_saat":"2"},{"sinif_ad":"8-C","fen_kod":"KIM","muellim_telefon":"+994550000056","heftelik_saat":"2"},{"sinif_ad":"8-C","fen_kod":"BIO","muellim_telefon":"+994550000059","heftelik_saat":"3"},{"sinif_ad":"8-C","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"8-C","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"8-C","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"8-C","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"8-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"8-D","fen_kod":"AZD","muellim_telefon":"+994550000005","heftelik_saat":"3"},{"sinif_ad":"8-D","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"8-D","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"3"},{"sinif_ad":"8-D","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"8-D","fen_kod":"RIY","muellim_telefon":"+994550000022","heftelik_saat":"5"},{"sinif_ad":"8-D","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"8-D","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"2"},{"sinif_ad":"8-D","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"8-D","fen_kod":"FIZ","muellim_telefon":"+994550000054","heftelik_saat":"2"},{"sinif_ad":"8-D","fen_kod":"KIM","muellim_telefon":"+994550000057","heftelik_saat":"2"},{"sinif_ad":"8-D","fen_kod":"BIO","muellim_telefon":"+994550000060","heftelik_saat":"3"},{"sinif_ad":"8-D","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"8-D","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"8-D","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"8-D","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"8-D","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"9-A","fen_kod":"AZD","muellim_telefon":"+994550000009","heftelik_saat":"3"},{"sinif_ad":"9-A","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"9-A","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"3"},{"sinif_ad":"9-A","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"9-A","fen_kod":"RIY","muellim_telefon":"+994550000023","heftelik_saat":"5"},{"sinif_ad":"9-A","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"9-A","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"2"},{"sinif_ad":"9-A","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"9-A","fen_kod":"FIZ","muellim_telefon":"+994550000055","heftelik_saat":"3"},{"sinif_ad":"9-A","fen_kod":"KIM","muellim_telefon":"+994550000058","heftelik_saat":"3"},{"sinif_ad":"9-A","fen_kod":"BIO","muellim_telefon":"+994550000061","heftelik_saat":"2"},{"sinif_ad":"9-A","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"9-A","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"9-A","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"9-A","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"9-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"9-B","fen_kod":"AZD","muellim_telefon":"+994550000063","heftelik_saat":"3"},{"sinif_ad":"9-B","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"9-B","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"3"},{"sinif_ad":"9-B","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"9-B","fen_kod":"RIY","muellim_telefon":"+994550000024","heftelik_saat":"5"},{"sinif_ad":"9-B","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"1"},{"sinif_ad":"9-B","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"2"},{"sinif_ad":"9-B","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"9-B","fen_kod":"FIZ","muellim_telefon":"+994550000053","heftelik_saat":"3"},{"sinif_ad":"9-B","fen_kod":"KIM","muellim_telefon":"+994550000056","heftelik_saat":"3"},{"sinif_ad":"9-B","fen_kod":"BIO","muellim_telefon":"+994550000059","heftelik_saat":"2"},{"sinif_ad":"9-B","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"9-B","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"9-B","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"9-B","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"9-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"9-C","fen_kod":"AZD","muellim_telefon":"+994550000001","heftelik_saat":"3"},{"sinif_ad":"9-C","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"9-C","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"3"},{"sinif_ad":"9-C","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"1"},{"sinif_ad":"9-C","fen_kod":"RIY","muellim_telefon":"+994550000015","heftelik_saat":"5"},{"sinif_ad":"9-C","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"1"},{"sinif_ad":"9-C","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"2"},{"sinif_ad":"9-C","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"9-C","fen_kod":"FIZ","muellim_telefon":"+994550000054","heftelik_saat":"3"},{"sinif_ad":"9-C","fen_kod":"KIM","muellim_telefon":"+994550000057","heftelik_saat":"3"},{"sinif_ad":"9-C","fen_kod":"BIO","muellim_telefon":"+994550000061","heftelik_saat":"2"},{"sinif_ad":"9-C","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"9-C","fen_kod":"TEX","muellim_telefon":"+994550000029","heftelik_saat":"1"},{"sinif_ad":"9-C","fen_kod":"TSI","muellim_telefon":"+994550000031","heftelik_saat":"1"},{"sinif_ad":"9-C","fen_kod":"MUS","muellim_telefon":"+994550000033","heftelik_saat":"1"},{"sinif_ad":"9-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"9-D","fen_kod":"AZD","muellim_telefon":"+994550000002","heftelik_saat":"3"},{"sinif_ad":"9-D","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"9-D","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"3"},{"sinif_ad":"9-D","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"1"},{"sinif_ad":"9-D","fen_kod":"RIY","muellim_telefon":"+994550000016","heftelik_saat":"5"},{"sinif_ad":"9-D","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"1"},{"sinif_ad":"9-D","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"2"},{"sinif_ad":"9-D","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"9-D","fen_kod":"FIZ","muellim_telefon":"+994550000055","heftelik_saat":"3"},{"sinif_ad":"9-D","fen_kod":"KIM","muellim_telefon":"+994550000058","heftelik_saat":"3"},{"sinif_ad":"9-D","fen_kod":"BIO","muellim_telefon":"+994550000060","heftelik_saat":"2"},{"sinif_ad":"9-D","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"9-D","fen_kod":"TEX","muellim_telefon":"+994550000030","heftelik_saat":"1"},{"sinif_ad":"9-D","fen_kod":"TSI","muellim_telefon":"+994550000032","heftelik_saat":"1"},{"sinif_ad":"9-D","fen_kod":"MUS","muellim_telefon":"+994550000034","heftelik_saat":"1"},{"sinif_ad":"9-D","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"AZD","muellim_telefon":"+994550000003","heftelik_saat":"3"},{"sinif_ad":"10-A","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"3"},{"sinif_ad":"10-A","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"RIY","muellim_telefon":"+994550000017","heftelik_saat":"5"},{"sinif_ad":"10-A","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"10-A","fen_kod":"FIZ","muellim_telefon":"+994550000053","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"KIM","muellim_telefon":"+994550000056","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"BIO","muellim_telefon":"+994550000059","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"10-A","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"AZD","muellim_telefon":"+994550000004","heftelik_saat":"3"},{"sinif_ad":"10-B","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"3"},{"sinif_ad":"10-B","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"RIY","muellim_telefon":"+994550000018","heftelik_saat":"5"},{"sinif_ad":"10-B","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"10-B","fen_kod":"FIZ","muellim_telefon":"+994550000054","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"KIM","muellim_telefon":"+994550000057","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"BIO","muellim_telefon":"+994550000061","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"10-B","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"AZD","muellim_telefon":"+994550000005","heftelik_saat":"3"},{"sinif_ad":"10-C","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"3"},{"sinif_ad":"10-C","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"RIY","muellim_telefon":"+994550000019","heftelik_saat":"5"},{"sinif_ad":"10-C","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"10-C","fen_kod":"FIZ","muellim_telefon":"+994550000055","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"KIM","muellim_telefon":"+994550000058","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"BIO","muellim_telefon":"+994550000060","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"10-C","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"AZD","muellim_telefon":"+994550000006","heftelik_saat":"3"},{"sinif_ad":"10-D","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"XAR","muellim_telefon":"+994550000011","heftelik_saat":"3"},{"sinif_ad":"10-D","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"RIY","muellim_telefon":"+994550000020","heftelik_saat":"5"},{"sinif_ad":"10-D","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"10-D","fen_kod":"FIZ","muellim_telefon":"+994550000053","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"KIM","muellim_telefon":"+994550000056","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"BIO","muellim_telefon":"+994550000059","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"10-D","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"AZD","muellim_telefon":"+994550000007","heftelik_saat":"3"},{"sinif_ad":"11-A","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"XAR","muellim_telefon":"+994550000012","heftelik_saat":"3"},{"sinif_ad":"11-A","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"RIY","muellim_telefon":"+994550000021","heftelik_saat":"5"},{"sinif_ad":"11-A","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"11-A","fen_kod":"FIZ","muellim_telefon":"+994550000054","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"KIM","muellim_telefon":"+994550000057","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"BIO","muellim_telefon":"+994550000061","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"FIT","muellim_telefon":"+994550000035","heftelik_saat":"2"},{"sinif_ad":"11-A","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"AZD","muellim_telefon":"+994550000008","heftelik_saat":"3"},{"sinif_ad":"11-B","fen_kod":"EDB","muellim_telefon":"+994550000040","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"XAR","muellim_telefon":"+994550000013","heftelik_saat":"3"},{"sinif_ad":"11-B","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"RIY","muellim_telefon":"+994550000022","heftelik_saat":"5"},{"sinif_ad":"11-B","fen_kod":"INF","muellim_telefon":"+994550000026","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"ATA","muellim_telefon":"+994550000046","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"11-B","fen_kod":"FIZ","muellim_telefon":"+994550000055","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"KIM","muellim_telefon":"+994550000058","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"BIO","muellim_telefon":"+994550000060","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"COG","muellim_telefon":"+994550000050","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"FIT","muellim_telefon":"+994550000036","heftelik_saat":"2"},{"sinif_ad":"11-B","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"AZD","muellim_telefon":"+994550000063","heftelik_saat":"3"},{"sinif_ad":"11-C","fen_kod":"EDB","muellim_telefon":"+994550000041","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"XAR","muellim_telefon":"+994550000014","heftelik_saat":"3"},{"sinif_ad":"11-C","fen_kod":"IXAR","muellim_telefon":"+994550000042","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"RIY","muellim_telefon":"+994550000023","heftelik_saat":"5"},{"sinif_ad":"11-C","fen_kod":"INF","muellim_telefon":"+994550000027","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"ATA","muellim_telefon":"+994550000044","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"UMT","muellim_telefon":"+994550000048","heftelik_saat":"1"},{"sinif_ad":"11-C","fen_kod":"FIZ","muellim_telefon":"+994550000053","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"KIM","muellim_telefon":"+994550000056","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"BIO","muellim_telefon":"+994550000059","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"COG","muellim_telefon":"+994550000051","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"FIT","muellim_telefon":"+994550000037","heftelik_saat":"2"},{"sinif_ad":"11-C","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"AZD","muellim_telefon":"+994550000063","heftelik_saat":"3"},{"sinif_ad":"11-D","fen_kod":"EDB","muellim_telefon":"+994550000039","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"XAR","muellim_telefon":"+994550000010","heftelik_saat":"3"},{"sinif_ad":"11-D","fen_kod":"IXAR","muellim_telefon":"+994550000043","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"RIY","muellim_telefon":"+994550000024","heftelik_saat":"5"},{"sinif_ad":"11-D","fen_kod":"INF","muellim_telefon":"+994550000025","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"ATA","muellim_telefon":"+994550000045","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"UMT","muellim_telefon":"+994550000049","heftelik_saat":"1"},{"sinif_ad":"11-D","fen_kod":"FIZ","muellim_telefon":"+994550000054","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"KIM","muellim_telefon":"+994550000057","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"BIO","muellim_telefon":"+994550000061","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"COG","muellim_telefon":"+994550000052","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"FIT","muellim_telefon":"+994550000038","heftelik_saat":"2"},{"sinif_ad":"11-D","fen_kod":"CAH","muellim_telefon":"+994550000062","heftelik_saat":"2"}],"sinifler":[{"ad":"1-A","grade":"1","otaq_ad":"101"},{"ad":"1-B","grade":"1","otaq_ad":"102"},{"ad":"1-C","grade":"1","otaq_ad":"103"},{"ad":"2-A","grade":"2","otaq_ad":"104"},{"ad":"2-B","grade":"2","otaq_ad":"105"},{"ad":"2-C","grade":"2","otaq_ad":"106"},{"ad":"3-A","grade":"3","otaq_ad":"107"},{"ad":"3-B","grade":"3","otaq_ad":"108"},{"ad":"3-C","grade":"3","otaq_ad":"109"},{"ad":"4-A","grade":"4","otaq_ad":"110"},{"ad":"4-B","grade":"4","otaq_ad":"111"},{"ad":"4-C","grade":"4","otaq_ad":"112"},{"ad":"5-A","grade":"5","otaq_ad":"113"},{"ad":"5-B","grade":"5","otaq_ad":"114"},{"ad":"5-C","grade":"5","otaq_ad":"115"},{"ad":"5-D","grade":"5","otaq_ad":"116"},{"ad":"6-A","grade":"6","otaq_ad":"117"},{"ad":"6-B","grade":"6","otaq_ad":"118"},{"ad":"6-C","grade":"6","otaq_ad":"119"},{"ad":"6-D","grade":"6","otaq_ad":"120"},{"ad":"7-A","grade":"7","otaq_ad":"121"},{"ad":"7-B","grade":"7","otaq_ad":"122"},{"ad":"7-C","grade":"7","otaq_ad":"123"},{"ad":"7-D","grade":"7","otaq_ad":"124"},{"ad":"8-A","grade":"8","otaq_ad":"125"},{"ad":"8-B","grade":"8","otaq_ad":"126"},{"ad":"8-C","grade":"8","otaq_ad":"127"},{"ad":"8-D","grade":"8","otaq_ad":"128"},{"ad":"9-A","grade":"9","otaq_ad":"129"},{"ad":"9-B","grade":"9","otaq_ad":"130"},{"ad":"9-C","grade":"9","otaq_ad":"131"},{"ad":"9-D","grade":"9","otaq_ad":"132"},{"ad":"10-A","grade":"10","otaq_ad":"133"},{"ad":"10-B","grade":"10","otaq_ad":"134"},{"ad":"10-C","grade":"10","otaq_ad":"135"},{"ad":"10-D","grade":"10","otaq_ad":"136"},{"ad":"11-A","grade":"11","otaq_ad":"137"},{"ad":"11-B","grade":"11","otaq_ad":"138"},{"ad":"11-C","grade":"11","otaq_ad":"139"},{"ad":"11-D","grade":"11","otaq_ad":"140"}],"muellimler":[{"telefon":"+994550000000","ad":"Aysel","soyad":"Quliyeva"},{"telefon":"+994550000001","ad":"Günel","soyad":"İbrahimova"},{"telefon":"+994550000002","ad":"Kəmalə","soyad":"Abbasova"},{"telefon":"+994550000003","ad":"Vüqar","soyad":"Qasımova"},{"telefon":"+994550000004","ad":"Rəna","soyad":"Cəfərova"},{"telefon":"+994550000005","ad":"Səmayə","soyad":"Süleymanova"},{"telefon":"+994550000006","ad":"Afaq","soyad":"Vəliyeva"},{"telefon":"+994550000007","ad":"Sevil","soyad":"Nəcəfova"},{"telefon":"+994550000008","ad":"Sevinc","soyad":"Həsənli"},{"telefon":"+994550000009","ad":"Ayan","soyad":"Rzayeva"},{"telefon":"+994550000010","ad":"Səbinə","soyad":"Quliyeva"},{"telefon":"+994550000011","ad":"Afət","soyad":"İbrahimova"},{"telefon":"+994550000012","ad":"İlham","soyad":"Abbasova"},{"telefon":"+994550000013","ad":"Xəyalə","soyad":"Qasımova"},{"telefon":"+994550000014","ad":"Məlahət","soyad":"Cəfərova"},{"telefon":"+994550000015","ad":"Valeh","soyad":"Nəsirov"},{"telefon":"+994550000016","ad":"Cəlal","soyad":"Babayev"},{"telefon":"+994550000017","ad":"Elvin","soyad":"Şükürov"},{"telefon":"+994550000018","ad":"Rəşad","soyad":"Ağayev"},{"telefon":"+994550000019","ad":"Nizami","soyad":"Məmmədov"},{"telefon":"+994550000020","ad":"Gülnar","soyad":"Nəbiyev"},{"telefon":"+994550000021","ad":"Cavid","soyad":"Hüseynov"},{"telefon":"+994550000022","ad":"Tofiq","soyad":"Bayramov"},{"telefon":"+994550000023","ad":"Elçin","soyad":"Musayev"},{"telefon":"+994550000024","ad":"Arif","soyad":"Rəhimov"},{"telefon":"+994550000025","ad":"Mübariz","soyad":"Nəsirov"},{"telefon":"+994550000026","ad":"Kamran","soyad":"Babayev"},{"telefon":"+994550000027","ad":"Murad","soyad":"Şükürov"},{"telefon":"+994550000028","ad":"Kəmalə","soyad":"Vəliyeva"},{"telefon":"+994550000029","ad":"Lalə","soyad":"Ağayev"},{"telefon":"+994550000030","ad":"Elnur","soyad":"Məmmədov"},{"telefon":"+994550000031","ad":"Emin","soyad":"Əliyev"},{"telefon":"+994550000032","ad":"Valeh","soyad":"Səfərov"},{"telefon":"+994550000033","ad":"Rövşən","soyad":"Hüseynov"},{"telefon":"+994550000034","ad":"Qabil","soyad":"Bayramov"},{"telefon":"+994550000035","ad":"Tural","soyad":"Nəsirov"},{"telefon":"+994550000036","ad":"Fərid","soyad":"Babayev"},{"telefon":"+994550000037","ad":"Səbuhi","soyad":"Şükürov"},{"telefon":"+994550000038","ad":"Sabir","soyad":"Ağayev"},{"telefon":"+994550000039","ad":"Cavid","soyad":"Ağayev"},{"telefon":"+994550000040","ad":"Tofiq","soyad":"Məmmədov"},{"telefon":"+994550000041","ad":"Elçin","soyad":"Nəbiyev"},{"telefon":"+994550000042","ad":"Aygün","soyad":"Rzayeva"},{"telefon":"+994550000043","ad":"Nigar","soyad":"Kərimova"},{"telefon":"+994550000044","ad":"Günel","soyad":"Qasımova"},{"telefon":"+994550000045","ad":"Kəmalə","soyad":"Cəfərova"},{"telefon":"+994550000046","ad":"Vüqar","soyad":"Süleymanova"},{"telefon":"+994550000047","ad":"Sabir","soyad":"Rəhimov"},{"telefon":"+994550000048","ad":"Ülviyyə","soyad":"Vəliyeva"},{"telefon":"+994550000049","ad":"Nərmin","soyad":"Nəcəfova"},{"telefon":"+994550000050","ad":"Nübar","soyad":"Quliyeva"},{"telefon":"+994550000051","ad":"Tarana","soyad":"İbrahimova"},{"telefon":"+994550000052","ad":"Leyla","soyad":"Abbasova"},{"telefon":"+994550000053","ad":"Murad","soyad":"Hüseynov"},{"telefon":"+994550000054","ad":"Fikrət","soyad":"Bayramov"},{"telefon":"+994550000055","ad":"Mənsur","soyad":"Musayev"},{"telefon":"+994550000056","ad":"Rəna","soyad":"Xəlilova"},{"telefon":"+994550000057","ad":"Səmayə","soyad":"Qurbanova"},{"telefon":"+994550000058","ad":"Afaq","soyad":"İsmayılova"},{"telefon":"+994550000059","ad":"Cəlal","soyad":"Ağayev"},{"telefon":"+994550000060","ad":"Elvin","soyad":"Məmmədov"},{"telefon":"+994550000061","ad":"Rəşad","soyad":"Nəbiyev"},{"telefon":"+994550000062","ad":"Zeynəb","soyad":"Rzayeva"},{"telefon":"+994550000063","ad":"Kamran","soyad":"Nəsirov"}],"fenler":[{"kod":"AZD","ad":"Azərbaycan dili"},{"kod":"EDB","ad":"Ədəbiyyat"},{"kod":"XAR","ad":"Xarici dil"},{"kod":"IXAR","ad":"İkinci xarici dil"},{"kod":"RIY","ad":"Riyaziyyat"},{"kod":"INF","ad":"İnformatika"},{"kod":"ATA","ad":"Azərbaycan tarixi"},{"kod":"UMT","ad":"Ümumi tarix"},{"kod":"FIZ","ad":"Fizika"},{"kod":"KIM","ad":"Kimya"},{"kod":"BIO","ad":"Biologiya"},{"kod":"COG","ad":"Coğrafiya"},{"kod":"TEB","ad":"Təbiət"},{"kod":"HAY","ad":"Həyat bilgisi"},{"kod":"TEX","ad":"Texnologiya"},{"kod":"TSI","ad":"Təsviri incəsənət"},{"kod":"MUS","ad":"Musiqi"},{"kod":"FIT","ad":"Fiziki tərbiyə"},{"kod":"CAH","ad":"Çağırışaqədərki hazırlıq"}],"otaglar":[{"ad":"101","nov":"sinif"},{"ad":"102","nov":"sinif"},{"ad":"103","nov":"sinif"},{"ad":"104","nov":"sinif"},{"ad":"105","nov":"sinif"},{"ad":"106","nov":"sinif"},{"ad":"107","nov":"sinif"},{"ad":"108","nov":"sinif"},{"ad":"109","nov":"sinif"},{"ad":"110","nov":"sinif"},{"ad":"111","nov":"sinif"},{"ad":"112","nov":"sinif"},{"ad":"113","nov":"sinif"},{"ad":"114","nov":"sinif"},{"ad":"115","nov":"sinif"},{"ad":"116","nov":"sinif"},{"ad":"117","nov":"sinif"},{"ad":"118","nov":"sinif"},{"ad":"119","nov":"sinif"},{"ad":"120","nov":"sinif"},{"ad":"121","nov":"sinif"},{"ad":"122","nov":"sinif"},{"ad":"123","nov":"sinif"},{"ad":"124","nov":"sinif"},{"ad":"125","nov":"sinif"},{"ad":"126","nov":"sinif"},{"ad":"127","nov":"sinif"},{"ad":"128","nov":"sinif"},{"ad":"129","nov":"sinif"},{"ad":"130","nov":"sinif"},{"ad":"131","nov":"sinif"},{"ad":"132","nov":"sinif"},{"ad":"133","nov":"sinif"},{"ad":"134","nov":"sinif"},{"ad":"135","nov":"sinif"},{"ad":"136","nov":"sinif"},{"ad":"137","nov":"sinif"},{"ad":"138","nov":"sinif"},{"ad":"139","nov":"sinif"},{"ad":"140","nov":"sinif"},{"ad":"FIZ-1","nov":"fizika"},{"ad":"FIZ-2","nov":"fizika"},{"ad":"FIZ-3","nov":"fizika"},{"ad":"KIM-1","nov":"kimya"},{"ad":"KIM-2","nov":"kimya"},{"ad":"KIM-3","nov":"kimya"},{"ad":"BIO-1","nov":"biologiya"},{"ad":"BIO-2","nov":"biologiya"},{"ad":"BIO-3","nov":"biologiya"},{"ad":"INF-1","nov":"informatika"},{"ad":"INF-2","nov":"informatika"},{"ad":"INF-3","nov":"informatika"},{"ad":"TEX-1","nov":"texnologiya"},{"ad":"TEX-2","nov":"texnologiya"},{"ad":"TSI-1","nov":"sinif"},{"ad":"TSI-2","nov":"sinif"},{"ad":"MUS-1","nov":"musiqi"},{"ad":"MUS-2","nov":"musiqi"},{"ad":"FIT-1","nov":"idman"},{"ad":"FIT-2","nov":"idman"},{"ad":"FIT-3","nov":"idman"},{"ad":"FIT-4","nov":"idman"}]};</script>
+<script>/* ==========================================================================
+   cedvei_core.js — brauzer üçün cədvəl qurucu nüvəsi (DOM-suz)
+   Məktəb məlumatlarını modelə çevirir və ziddiyyətsiz cədvəl qurur.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const DAYS = ["Bazar ertəsi", "Çərşənbə axşamı", "Çərşənbə", "Cümə axşamı", "Cümə"];
+  const SLOTS = 7;
+
+  const SPECIAL_ROOM = {
+    FIZ: "fizika", KIM: "kimya", BIO: "biologiya", INF: "informatika",
+    TEX: "texnologiya", MUS: "musiqi", FIT: "idman",
+  };
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function roomType(t) {
+    const x = String(t || "").toLowerCase();
+    for (const [k, v] of [["fizika","fizika"],["kimya","kimya"],["biologiya","biologiya"],
+      ["informatika","informatika"],["texnologiya","texnologiya"],["musiqi","musiqi"],["idman","idman"]]) {
+      if (x.includes(k)) return v;
+    }
+    return "sinif";
+  }
+
+  function baseCode(code) {
+    return String(code || "").split("-")[0].toUpperCase();
+  }
+
+  function buildModel(data) {
+    const sinifFen = data.sinif_fen || [];
+    const sinifler = data.sinifler || [];
+    const muellimler = data.muellimler || [];
+    const fenler = data.fenler || [];
+    const otaglar = data.otaglar || [];
+
+    const meta = new Map();
+    sinifler.forEach(r => meta.set(r.ad, r));
+
+    const teachers = new Map();
+    muellimler.forEach(r => teachers.set(r.telefon, {
+      phone: r.telefon,
+      name: `${r.ad || ""} ${r.soyad || ""}`.trim() || r.telefon,
+    }));
+
+    const subjects = new Map();
+    fenler.forEach(r => subjects.set(baseCode(r.kod), r.ad || baseCode(r.kod)));
+
+    const rooms = new Map();
+    otaglar.forEach(r => rooms.set(r.ad || r.otaq_nomresi, (r.nov || roomType(r.teyinat) || "").toLowerCase()));
+
+    const classes = new Map();
+    sinifFen.forEach(r => {
+      const name = r.sinif_ad;
+      if (!classes.has(name)) {
+        const m = meta.get(name) || {};
+        classes.set(name, {
+          name,
+          grade: parseInt(m.grade, 10) || parseInt(String(name), 10) || 5,
+          room: m.otaq_ad || "",
+          lessons: [],
+          total: 0,
+        });
+      }
+      const c = classes.get(name);
+      const code = baseCode(r.fen_kod);
+      const hours = parseInt(r.heftelik_saat, 10);
+      if (!code || !r.muellim_telefon || !(hours > 0)) return;
+      c.lessons.push({ code, teacher: r.muellim_telefon, hours });
+      c.total += hours;
+    });
+
+    // sinif-fənn təkrarı varsa birləşdir
+    for (const c of classes.values()) {
+      const m = new Map();
+      c.lessons.forEach(l => {
+        const k = l.code;
+        if (m.has(k)) m.get(k).hours += l.hours;
+        else m.set(k, { ...l });
+      });
+      c.lessons = [...m.values()];
+      c.total = c.lessons.reduce((s, l) => s + l.hours, 0);
+    }
+
+    return { classes, teachers, subjects, rooms, days: DAYS };
+  }
+
+  function defaultConfig(model) {
+    const maxDailyByGrade = {};
+    for (let g = 1; g <= 11; g++) maxDailyByGrade[g] = g <= 4 ? 7 : g === 5 ? 6 : g === 6 ? 6 : 7;
+    const maxDailyByClass = {};
+    for (const cls of model.classes.values()) {
+      maxDailyByClass[cls.name] = maxDailyByGrade[cls.grade] || 7;
+    }
+
+    const subjectDays = {}, subjectTime = {}, teacherDays = {}, teacherMax = {};
+    for (const [code] of model.subjects) {
+      subjectDays[code] = {};
+      DAYS.forEach(d => subjectDays[code][d] = true);
+      subjectTime[code] = "any";
+    }
+    for (const [phone] of model.teachers) {
+      teacherDays[phone] = {};
+      DAYS.forEach(d => teacherDays[phone][d] = true);
+      teacherMax[phone] = 6;
+    }
+
+    return {
+      maxDailyByGrade,
+      maxDailyByClass,
+      teacherMax: 6,
+      teacherMaxByPhone: teacherMax,
+      maxSameSubjectDay: 2,
+      firstBan: ["FIT", "MUS"],
+      lastPrefer: ["FIT", "MUS", "TSI", "TEX"],
+      lastBan: [],
+      difficult: ["RIY", "FIZ", "KIM", "BIO", "INF"],
+      light: ["FIT", "MUS", "TSI", "TEX"],
+      subjectDays,
+      subjectTime,
+      teacherDays,
+      dayWeights: {
+        "Bazar ertəsi": 1, "Çərşənbə axşamı": 0, "Çərşənbə": 1,
+        "Cümə axşamı": 0, "Cümə": -1,
+      },
+      enforceFirst: true,
+    };
+  }
+
+  function canPlace(ctx, cls, code, teacher, day, slot, remaining, dayCount) {
+    const { cfg } = ctx;
+    if (remaining[code] <= 0) return false;
+    if (ctx.teacherBusy.has(teacher + "|" + day + "|" + slot)) return false;
+    if (ctx.classBusy.has(cls.name + "|" + day + "|" + slot)) return false;
+
+    const sd = cfg.subjectDays[code] || {};
+    if (sd[day] === false) return false;
+    const td = cfg.teacherDays[teacher] || {};
+    if (td[day] === false) return false;
+
+    const lim = cfg.maxSameSubjectDay || 2;
+    if ((dayCount[day][code] || 0) >= lim) return false;
+
+
+    const tmax = cfg.teacherMaxByPhone?.[teacher] ?? cfg.teacherMax ?? 6;
+    if ((ctx.teacherDay.get(teacher + "|" + day) || 0) >= tmax) return false;
+
+    if (slot === 1 && cfg.enforceFirst && cfg.firstBan.includes(code)) return false;
+    const lastSlot = ctx.dayCapacity[cls.name][DAYS.indexOf(day)];
+    if (slot === lastSlot && (cfg.lastBan || []).includes(code)) return false;
+
+    // otaq
+    const room = pickRoom(ctx, cls, code, day, slot);
+    if (room === null) return false;
+    return room;
+  }
+
+  function pickRoom(ctx, cls, code, day, slot) {
+    const type = SPECIAL_ROOM[code];
+    const key = (r) => r + "|" + day + "|" + slot;
+    if (type) {
+      const list = ctx.roomsByType[type] || [];
+      for (const r of list) if (!ctx.roomBusy.has(key(r))) return r;
+      if (list.length) return null;
+    }
+    const room = cls.room || "—";
+    if (room !== "—" && !ctx.roomBusy.has(key(room))) return room;
+    for (const r of (ctx.roomsByType["sinif"] || [])) {
+      if (!ctx.roomBusy.has(key(r))) return r;
+    }
+    return null;
+  }
+
+  function score(ctx, cls, code, teacher, day, slot, dayCount) {
+    const cfg = ctx.cfg;
+    let s = 0;
+    if (cls.grade <= 1 && code === "RIY" && (dayCount[day][code] || 0) >= 1) s -= 20;
+    const diff = cfg.difficult.includes(code);
+    const light = cfg.light.includes(code);
+    if (diff) s += slot <= 4 ? 4 : -3;
+    if (light) s += slot >= 5 ? 3 : -2;
+
+    const t = cfg.subjectTime[code] || "any";
+    if (t === "erken") s += slot <= 2 ? 3 : slot >= 5 ? -2 : 0;
+    if (t === "orta") s += (slot >= 3 && slot <= 4) ? 3 : 0;
+    if (t === "gec") s += slot >= 5 ? 3 : slot <= 2 ? -2 : 0;
+
+    s += (cfg.dayWeights[day] || 0) * 0.7;
+    s -= 2 * (dayCount[day][code] || 0);
+    const last = ctx.dayCapacity[cls.name][DAYS.indexOf(day)];
+    if (slot === last && cfg.lastPrefer.includes(code)) s += 3;
+    return s;
+  }
+
+  function dayCapacities(model, cfg) {
+    const cap = {};
+    for (const cls of model.classes.values()) {
+      const max = cfg.maxDailyByClass?.[cls.name] ?? cfg.maxDailyByGrade[cls.grade] ?? 7;
+      if (cls.total > max * 5) {
+        return { error: `${cls.name}: ${cls.total} saat, gündə maksimum ${max}×5=${max * 5}-dən çoxdur` };
+      }
+      const b = Math.floor(cls.total / 5);
+      const q = cls.total % 5;
+      const arr = [b, b, b, b, b];
+      const order = [...Array(5).keys()].sort((a, b2) =>
+        (cfg.dayWeights[DAYS[b2]] || 0) - (cfg.dayWeights[DAYS[a]] || 0));
+      for (let i = 0; i < q; i++) arr[order[i]]++;
+      if (arr.some(x => x > max)) {
+        return { error: `${cls.name}: günlük pay ${arr.join("+")} maksimum ${max}-dən çoxdur` };
+      }
+      cap[cls.name] = arr;
+    }
+    return { cap };
+  }
+
+  function solveOnce(model, cfg, seed, maxSteps) {
+    const capRes = dayCapacities(model, cfg);
+    if (capRes.error) return { ok: false, reason: capRes.error };
+
+    const ctx = {
+      cfg,
+      dayCapacity: capRes.cap,
+      teacherBusy: new Set(),
+      classBusy: new Set(),
+      roomBusy: new Set(),
+      teacherDay: new Map(),
+      roomsByType: {},
+    };
+    for (const [room, type] of model.rooms) {
+      (ctx.roomsByType[type] ||= []).push(room);
+    }
+
+    const rand = rng(seed);
+    const grid = new Map();
+    const classes = [...model.classes.values()].sort((a, b) => b.total - a.total);
+    let last = null;
+
+    function solveClass(cls) {
+      const slots = [];
+      for (let d = 0; d < 5; d++) {
+        for (let s = 1; s <= capRes.cap[cls.name][d]; s++) slots.push([d, s]);
+      }
+      const remaining = {};
+      cls.lessons.forEach(l => remaining[l.code] = l.hours);
+      const teacherOf = {};
+      cls.lessons.forEach(l => teacherOf[l.code] = l.teacher);
+      const dayCount = {};
+      DAYS.forEach(d => dayCount[d] = {});
+      grid.set(cls.name, new Map());
+      const g = grid.get(cls.name);
+      let steps = 0;
+
+      function feasible(remaining, dayCount, di, slot) {
+        const lim = cfg.maxSameSubjectDay || 2;
+        for (const code of Object.keys(remaining)) {
+          const q = remaining[code];
+          if (q <= 0) continue;
+          let cap = 0;
+          for (let d = 0; d < 5; d++) {
+            let free;
+            if (d < di) free = 0;
+            else if (d === di) free = capRes.cap[cls.name][d] - slot;
+            else free = capRes.cap[cls.name][d];
+            cap += Math.min(free, Math.max(0, lim - (dayCount[DAYS[d]][code] || 0)));
+          }
+          if (q > cap) return false;
+        }
+        return true;
+      }
+
+      function rec(idx) {
+        if (steps++ > maxSteps) return false;
+        if (idx >= slots.length) return Object.values(remaining).every(v => v === 0);
+        const [di, slot] = slots[idx];
+        const day = DAYS[di];
+        const cands = [];
+        for (const code of Object.keys(remaining)) {
+          if (remaining[code] <= 0) continue;
+          const teacher = teacherOf[code];
+          const room = canPlace(ctx, cls, code, teacher, day, slot, remaining, dayCount);
+          if (room === false || room === null) continue;
+          cands.push({ code, teacher, room, score: score(ctx, cls, code, teacher, day, slot, dayCount) + rand() * 0.01 });
+        }
+        cands.sort((a, b) => b.score - a.score);
+
+        for (const c of cands) {
+          remaining[c.code]--;
+          dayCount[day][c.code] = (dayCount[day][c.code] || 0) + 1;
+          ctx.teacherBusy.add(c.teacher + "|" + day + "|" + slot);
+          ctx.classBusy.add(cls.name + "|" + day + "|" + slot);
+          if (c.room !== "—") ctx.roomBusy.add(c.room + "|" + day + "|" + slot);
+          const tk = c.teacher + "|" + day;
+          ctx.teacherDay.set(tk, (ctx.teacherDay.get(tk) || 0) + 1);
+          g.set(di + "|" + slot, c);
+
+          if (feasible(remaining, dayCount, di, slot) && rec(idx + 1)) return true;
+
+          g.delete(di + "|" + slot);
+          ctx.teacherDay.set(tk, ctx.teacherDay.get(tk) - 1);
+          if (c.room !== "—") ctx.roomBusy.delete(c.room + "|" + day + "|" + slot);
+          ctx.classBusy.delete(cls.name + "|" + day + "|" + slot);
+          ctx.teacherBusy.delete(c.teacher + "|" + day + "|" + slot);
+          dayCount[day][c.code]--;
+          remaining[c.code]++;
+        }
+        last = { class: cls.name, day, slot, remaining: { ...remaining } };
+        return false;
+      }
+
+      const ok = rec(0);
+      return ok;
+    }
+
+    for (const cls of classes) {
+      if (!solveClass(cls)) {
+        return { ok: false, reason: `Həll tapılmadı: ${cls.name}`, last };
+      }
+    }
+
+    const schedule = [];
+    for (const cls of classes) {
+      const g = grid.get(cls.name);
+      for (const [key, val] of g) {
+        const [di, slot] = key.split("|").map(Number);
+        schedule.push({
+          sinif: cls.name, gun: DAYS[di], ders: slot,
+          fen: val.code, muellim: val.teacher, otaq: val.room,
+        });
+      }
+    }
+    schedule.sort((a, b) => a.sinif.localeCompare(b.sinif) || DAYS.indexOf(a.gun) - DAYS.indexOf(b.gun) || a.ders - b.ders);
+    return { ok: true, schedule };
+  }
+
+  function solve(model, cfg, opts = {}) {
+    const attempts = opts.attempts || 10;
+    const maxSteps = opts.maxSteps || 300000;
+    let last = null, best = null;
+    for (let i = 0; i < attempts; i++) {
+      const r = solveOnce(model, cfg, 1000 + i * 77, maxSteps);
+      if (r.ok) {
+        if (!opts.bestOf) return r;
+        const st = stats(model, r.schedule, cfg);
+        if (!best || st.quality > best.quality) best = { r, quality: st.quality };
+      } else {
+        last = r;
+      }
+    }
+    if (best) return best.r;
+    return { ok: false, reason: last?.reason || "Həll tapılmadı", last: last?.last };
+  }
+
+  function stats(model, schedule, cfg) {
+    const conflicts = { teacher: 0, room: 0, class: 0 };
+    const t = new Set(), r = new Set(), c = new Set();
+    let firstViolations = 0, lateDifficult = 0;
+    schedule.forEach(x => {
+      const kt = x.muellim + "|" + x.gun + "|" + x.ders;
+      const kr = x.otaq + "|" + x.gun + "|" + x.ders;
+      const kc = x.sinif + "|" + x.gun + "|" + x.ders;
+      if (t.has(kt)) conflicts.teacher++;
+      if (r.has(kr)) conflicts.room++;
+      if (c.has(kc)) conflicts.class++;
+      t.add(kt); r.add(kr); c.add(kc);
+      if (x.ders === 1 && cfg.firstBan.includes(x.fen)) firstViolations++;
+      if (x.ders >= 5 && cfg.difficult.includes(x.fen)) lateDifficult++;
+    });
+    return {
+      classes: model.classes.size,
+      lessons: schedule.length,
+      conflicts,
+      firstViolations,
+      lateDifficult,
+      quality: Math.max(0, 100 - conflicts.teacher * 10 - conflicts.room * 10 - conflicts.class * 10 - firstViolations * 2 - lateDifficult * 0.5),
+      loss: Math.min(100, conflicts.teacher * 10 + conflicts.room * 10 + conflicts.class * 10 + firstViolations * 2 + lateDifficult * 0.5),
+    };
+  }
+
+  const api = { DAYS, SLOTS, buildModel, defaultConfig, solve, stats, baseCode, SPECIAL_ROOM };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.CedveiCore = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/* ==========================================================================
+   cedvei_ui.js — Cedvei_qurma.html interfeysi
+   ========================================================================== */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const DAYS = ["Bazar ertəsi", "Çərşənbə axşamı", "Çərşənbə", "Cümə axşamı", "Cümə"];
+  const QISA = ["B.e.", "Ç.a.", "Ç.", "C.a.", "C."];
+
+  const DATA = { sinif_fen: [], sinifler: [], muellimler: [], fenler: [], otaglar: [], plan: [], mekteb_plan: [], mekteb: [], tedris: [] };
+  let MODEL = null, CFG = null, SCHEDULE = null, STATS = null;
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------------------------------------------------------------- CSV
+  function csvParse(text) {
+    text = text.replace(/^\uFEFF/, "");
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], nx = text[i + 1];
+      if (q) {
+        if (ch === '"' && nx === '"') { cell += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cell += ch;
+      } else {
+        if (ch === '"') q = true;
+        else if (ch === ",") { row.push(cell); cell = ""; }
+        else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (ch !== "\r") cell += ch;
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    if (!rows.length) return [];
+    const head = rows.shift().map(h => h.trim());
+    return rows.filter(r => r.some(x => x !== "")).map(r => {
+      const o = {}; head.forEach((h, i) => o[h] = (r[i] ?? "").trim()); return o;
+    });
+  }
+
+  function kindOf(rows) {
+    if (!rows.length) return null;
+    const h = Object.keys(rows[0]);
+    if (h.includes("sinif_ad") && h.includes("fen_kod")) return "sinif_fen";
+    if (h.includes("sinif") && h.includes("fen_kod") && h.includes("heftelik_saat")) return "plan";
+    if (h.includes("ad") && h.includes("tedris_ili")) return "mekteb";
+    if (h.includes("baslama") && h.includes("bitme")) return "tedris";
+    if (h.includes("ad") && h.includes("grade")) return "sinifler";
+    if (h.includes("telefon") && h.includes("soyad")) return "muellimler";
+    if (h.includes("kod") && h.includes("ad") && h.includes("sahe_ad")) return "fenler";
+    if ((h.includes("otaq_nomresi") || h.includes("ad")) && h.includes("tutum")) return "otaglar";
+    return null;
+  }
+
+  async function readFile(file) {
+    if (/\.xlsx?$/i.test(file.name)) {
+      if (typeof XLSX === "undefined") throw new Error("XLSX oxumaq üçün internet lazımdır; faylı CSV kimi saxlayın.");
+      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      return XLSX.utils.sheet_to_json(ws, { defval: "" });
+    }
+    return csvParse(await file.text());
+  }
+
+  function validateFile(k, rows) {
+    if (!rows.length) return "Fayl boşdur";
+    const h = Object.keys(rows[0]);
+    const req = {
+      otaglar: ["otaq_nomresi", "mertebe", "teyinat", "tutum"],
+      fenler: ["kod", "ad"],
+      muellimler: ["telefon", "ad", "soyad", "fenler"],
+      sinifler: ["ad", "grade", "otaq_ad", "növbə"],
+      sinif_fen: ["sinif_ad", "fen_kod", "muellim_telefon", "heftelik_saat"],
+      plan: ["sinif", "fen_kod", "heftelik_saat"],
+      mekteb_plan: ["sinif", "fen_kod", "heftelik_saat"],
+      mekteb: ["ad", "tedris_ili"],
+      tedris: ["ad", "baslama", "bitme"]
+    }[k] || [];
+    if (k === "otaglar" && h.includes("ad") && h.includes("nov")) req.length = 0;
+    for (const c of req) if (!h.includes(c)) return `sütun yoxdur: ${c}`;
+    const key = {fenler:"kod",muellimler:"telefon",sinifler:"ad",sinif_fen:"sinif_ad",otaglar:"otaq_nomresi"}[k];
+    if (key) {
+      const seen = new Set();
+      for (const r of rows) {
+        const v = r[key] ?? r.ad;
+        if (!v) return `${key} boşdur`;
+        if (seen.has(v)) return `təkrar ${key}: ${v}`;
+        seen.add(v);
+      }
+    }
+    for (const r of rows) {
+      const hrs = r.heftelik_saat;
+      if (hrs !== undefined && hrs !== "" && (isNaN(+hrs) || +hrs < 1 || +hrs > 12)) return `saat 1–12 deyil: ${hrs}`;
+    }
+    return "";
+  }
+
+
+  function crossValidate() {
+    const errs = [];
+    const rooms = new Set(DATA.otaglar.map(r => String(r.ad || r.otaq_nomresi)));
+    const classes = new Set(DATA.sinifler.map(r => String(r.ad)));
+    const subjects = new Set(DATA.fenler.map(r => String(r.kod)));
+    const teachers = new Set(DATA.muellimler.map(r => String(r.telefon)));
+    DATA.sinifler.forEach(r => {
+      if (!rooms.has(String(r.otaq_ad))) errs.push(`${r.ad}: otaq ${r.otaq_ad} 02_otaglar faylında yoxdur`);
+    });
+    DATA.sinif_fen.forEach(r => {
+      if (!classes.has(String(r.sinif_ad))) errs.push(`${r.sinif_ad}: 06_sinifler faylında sinif yoxdur`);
+      if (!subjects.has(String(r.fen_kod))) errs.push(`${r.sinif_ad}/${r.fen_kod}: 03_fenler faylında fənn yoxdur`);
+      if (!teachers.has(String(r.muellim_telefon))) errs.push(`${r.sinif_ad}/${r.fen_kod}: müəllim ${r.muellim_telefon} 04_muellimler faylında yoxdur`);
+    });
+    return errs;
+  }
+
+  async function handleFiles(files) {
+    const msg = $("uploadMsg");
+    msg.textContent = "";
+    for (const f of files) {
+      try {
+        const rows = await readFile(f);
+        let k = kindOf(rows);
+        if (k === "plan" && /mekteb|school/i.test(f.name)) k = "mekteb_plan";
+        if (!k) { msg.textContent += `⚠ ${f.name}: cədvəl tanınmadı.\n`; continue; }
+        const err = validateFile(k, rows);
+        if (err) { msg.textContent += `✗ ${f.name}: ${err} — YÜKLƏNMƏDİ.\n`; continue; }
+        DATA[k] = rows;
+        msg.textContent += `✓ ${f.name} → ${k} (${rows.length})\n`;
+      } catch (e) {
+        msg.textContent += `✗ ${f.name}: ${e.message}\n`;
+      }
+    }
+    afterData();
+  }
+
+  function autoAssign() {
+    const subj = {};
+    DATA.fenler.forEach(r => { subj[String(r.kod)] = String(r.ad || r.kod); });
+    const load = {}, rows = [];
+    DATA.sinifler.forEach(c => {
+      DATA.plan.filter(p => String(p.sinif) === String(c.grade)).forEach(p => {
+        const name = subj[String(p.fen_kod)] || String(p.fen_kod);
+        const cands = DATA.muellimler.filter(t => String(t.fenler || "").split(/[,;]/).some(x => x.trim().toLowerCase() === name.toLowerCase()));
+        const pool = cands.length ? cands : DATA.muellimler;
+        if (!pool.length) return;
+        const t = pool.reduce((a, b) => (load[a.telefon] || 0) <= (load[b.telefon] || 0) ? a : b);
+        load[t.telefon] = (load[t.telefon] || 0) + (+p.heftelik_saat || 0);
+        rows.push({ sinif_ad: c.ad, fen_kod: p.fen_kod, muellim_telefon: t.telefon, heftelik_saat: p.heftelik_saat });
+      });
+    });
+    return rows;
+  }
+
+  function comparePlans() {
+    const box = $("planDiff"); if (!box) return;
+    if (!DATA.plan.length || !DATA.mekteb_plan.length) { box.style.display = "none"; return; }
+    const A = {}, B = {};
+    DATA.plan.forEach(r => A[`${r.sinif}|${r.fen_kod}`] = +r.heftelik_saat || 0);
+    DATA.mekteb_plan.forEach(r => B[`${r.sinif}|${r.fen_kod}`] = +r.heftelik_saat || 0);
+    const diffs = [];
+    [...new Set([...Object.keys(A), ...Object.keys(B)])].sort().forEach(k => {
+      const x = A[k] || 0, y = B[k] || 0;
+      if (x !== y) { const [s, f] = k.split("|"); diffs.push(`${s} ${f}: nazirlik ${x} / məktəb ${y}`); }
+    });
+    box.style.display = "block";
+    box.innerHTML = diffs.length
+      ? `<b>Tədris planı fərqləri (${diffs.length}):</b><br>${diffs.slice(0, 40).map(esc).join("<br>")}${diffs.length > 40 ? "<br>…" : ""}`
+      : "<b>Tədris planları uyğundur.</b>";
+  }
+
+  function afterData() {
+    if (!DATA.sinif_fen.length && DATA.plan.length && DATA.sinifler.length && DATA.muellimler.length && DATA.fenler.length) {
+      DATA.sinif_fen = autoAssign();
+      if (DATA.sinif_fen.length) $("uploadMsg").textContent += `✓ 11 faylı plan + müəllimlərdən yaradıldı (${DATA.sinif_fen.length})\n`;
+    }
+    comparePlans();
+    const n = DATA.sinif_fen.length;
+    $("countSinifFen").textContent = n;
+    $("countSinifler").textContent = DATA.sinifler.length;
+    $("countMuellimler").textContent = DATA.muellimler.length;
+    $("countFenler").textContent = DATA.fenler.length;
+    $("countOtaglar").textContent = DATA.otaglar.length;
+    if (!n) { $("dataHint").textContent = "11_sinif_fenleri və ya plan + sinif/müəllim/fənn fayllarını yükləyin."; return; }
+    MODEL = CedveiCore.buildModel(DATA);
+    CFG = CedveiCore.defaultConfig(MODEL);
+    $("dataHint").textContent = `Hazırdır: ${MODEL.classes.size} sinif, ${MODEL.teachers.size} müəllim, ${MODEL.subjects.size} fənn.`;
+    $("btnRules").disabled = false;
+    $("btnRules2").disabled = false;
+    $("btnGenerate").disabled = false;
+    renderAllRules();
+    updateSchoolParams();
+  }
+
+  // ---------------------------------------------------------------- demo
+  function loadDemo() {
+    DATA.sinif_fen = DEMO.sinif_fen.slice();
+    DATA.sinifler = DEMO.sinifler.slice();
+    DATA.muellimler = DEMO.muellimler.slice();
+    DATA.fenler = DEMO.fenler.slice();
+    DATA.otaglar = DEMO.otaglar.slice();
+    afterData();
+    $("uploadMsg").textContent = "✓ Nümunə məlumat yükləndi: 40 sinif, 64 müəllim, 1 131 dərs.";
+  }
+
+  // ---------------------------------------------------------------- UI qaydalar
+  function updateSchoolParams() {
+    if (!MODEL) return;
+    let weekly = 0;
+    for (const c of MODEL.classes.values()) weekly += c.total;
+    const days = 5, daily = +$("globalDaily")?.value || 7;
+    $("paramClasses").textContent = MODEL.classes.size;
+    $("paramTeachers").textContent = MODEL.teachers.size;
+    $("paramRooms").textContent = MODEL.rooms.size;
+    $("paramWeekly").textContent = weekly;
+    const tmax = CFG?.teacherMax || 6;
+    const capT = MODEL.teachers.size * tmax * days;
+    const capR = MODEL.rooms.size * daily * days;
+    const capC = MODEL.classes.size * daily * days;
+    const ok = weekly <= capT && weekly <= capR && weekly <= capC;
+    const ssel = $("extraTeacherSubject"), csel = $("extraTeacherClass");
+    if (ssel) {
+      const cur = ssel.value;
+      ssel.innerHTML = [...MODEL.subjects.keys()].sort().map(c => `<option value="${esc(c)}">${esc(c)} — ${esc(MODEL.subjects.get(c))}</option>`).join("");
+      if (cur) ssel.value = cur;
+    }
+    if (csel) {
+      const cur = csel.value;
+      csel.innerHTML = `<option value="">Bütün siniflər</option>` + [...MODEL.classes.keys()].sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if (cur) csel.value = cur;
+    }
+    $("paramStatus").innerHTML = `${ok ? "✓" : "✗"} Tutum: sinif ${capC} · müəllim ${capT} · otaq ${capR} · həftəlik yük ${weekly}`;
+  }
+
+  function renderAllRules() {
+    if (!MODEL) return;
+    $("subjRows").innerHTML = "";
+    const codes = [...MODEL.subjects.keys()].sort();
+    codes.forEach(code => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><b>${esc(code)}</b><br><small>${esc(MODEL.subjects.get(code))}</small></td>` +
+        DAYS.map((d, i) => `<td><input type="checkbox" data-code="${esc(code)}" data-day="${esc(d)}" checked></td>`).join("") +
+        `<td><select data-time="${esc(code)}">
+          <option value="any">Fərq etməz</option>
+          <option value="erken">Erkən</option>
+          <option value="orta">Orta</option>
+          <option value="gec">Gec</option>
+        </select></td>`;
+      $("subjRows").appendChild(tr);
+    });
+    $("subjRows").querySelectorAll("input[type=checkbox]").forEach(inp => {
+      inp.addEventListener("change", () => { CFG.subjectDays[inp.dataset.code][inp.dataset.day] = inp.checked; });
+    });
+    $("subjRows").querySelectorAll("select").forEach(sel => {
+      sel.addEventListener("change", () => { CFG.subjectTime[sel.dataset.time] = sel.value; });
+    });
+
+    $("teacherRows").innerHTML = "";
+    const teachers = [...MODEL.teachers.values()].sort((a, b) => a.name.localeCompare(b.name));
+    teachers.forEach(t => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><b>${esc(t.name)}</b><br><small>${esc(t.phone)}</small></td>` +
+        DAYS.map(d => `<td><input type="checkbox" data-phone="${esc(t.phone)}" data-day="${esc(d)}" checked></td>`).join("") +
+        `<td><input type="number" min="1" max="8" value="6" style="width:64px" data-max="${esc(t.phone)}"></td>`;
+      $("teacherRows").appendChild(tr);
+    });
+    $("teacherRows").querySelectorAll("input[type=checkbox]").forEach(inp => {
+      inp.addEventListener("change", () => { CFG.teacherDays[inp.dataset.phone][inp.dataset.day] = inp.checked; });
+    });
+    $("teacherRows").querySelectorAll("input[type=number]").forEach(inp => {
+      inp.addEventListener("change", () => { CFG.teacherMaxByPhone[inp.dataset.max] = +inp.value || 6; });
+    });
+
+    $("classRows").innerHTML = "";
+    for (const c of MODEL.classes.values()) if (c.grade <= 4) CFG.maxDailyByClass[c.name] = 7;
+    const classes = [...MODEL.classes.values()]
+      .filter(c => c.grade >= 5)
+      .sort((a, b) => a.grade - b.grade || a.name.localeCompare(b.name));
+    classes.forEach(c => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><b>${esc(c.name)}</b> <small>(${c.grade}-ci səviyyə)</small></td>
+        <td><input type="number" min="1" max="7" value="${CFG.maxDailyByClass[c.name] ?? 7}" data-class="${esc(c.name)}" style="width:80px"></td>`;
+      $("classRows").appendChild(tr);
+    });
+    $("classRows").querySelectorAll("input").forEach(inp => {
+      inp.addEventListener("change", () => {
+        CFG.maxDailyByClass[inp.dataset.class] = +inp.value || 7;
+      });
+    });
+
+    $("dayWeights").innerHTML = "";
+    DAYS.forEach((d, i) => {
+      $("dayWeights").insertAdjacentHTML("beforeend",
+        `<label class="slider"><span>${QISA[i]} — ${esc(d)}</span>
+         <input type="range" min="-2" max="2" value="${CFG.dayWeights[d]}" data-day="${esc(d)}">
+         <b>${CFG.dayWeights[d]}</b></label>`);
+    });
+    $("dayWeights").querySelectorAll("input").forEach(inp => {
+      inp.addEventListener("input", () => {
+        CFG.dayWeights[inp.dataset.day] = +inp.value;
+        inp.nextElementSibling.textContent = inp.value;
+      });
+    });
+  }
+
+  function syncGeneral() {
+    CFG.teacherMax = +$("teacherMax").value || 6;
+    CFG.maxSameSubjectDay = +$("maxSame").value || 2;
+    CFG.enforceFirst = $("enforceFirst").checked;
+    CFG.firstBan = [...$("firstBan").querySelectorAll("input:checked")].map(x => x.value);
+    CFG.lastPrefer = [...$("lastPrefer").querySelectorAll("input:checked")].map(x => x.value);
+    CFG.difficult = [...$("difficult").querySelectorAll("input:checked")].map(x => x.value);
+    CFG.light = [...$("light").querySelectorAll("input:checked")].map(x => x.value);
+  }
+
+  // ---------------------------------------------------------------- generate
+
+  function preflight() {
+    const probs = [];
+    const allLessons = [...MODEL.classes.values()].flatMap(c => c.lessons);
+    // Müəllim günü
+    for (const t of MODEL.teachers.values()) {
+      const banned = DAYS.filter(d => CFG.teacherDays[t.phone]?.[d] === false);
+      if (!banned.length) continue;
+      const hours = allLessons.filter(l => l.teacher === t.phone).reduce((s, l) => s + l.hours, 0);
+      const max = CFG.teacherMaxByPhone[t.phone] ?? CFG.teacherMax;
+      const cap = (5 - banned.length) * max;
+      if (hours > cap) {
+        probs.push({
+          tip: "Müəllim günü",
+          math: `${hours} saat > ${5 - banned.length} gün × ${max} = ${cap}`,
+          text: `${t.name} müəlliminin həftəlik yükü ${hours} saatdır. ${banned.join(", ")} bağlıdır; qalan ${5 - banned.length} gündə maksimum ${max} dərs vermək olar. ${hours - cap} saat yerləşmir.`,
+          principle: "Müəllimin bütün təyinatları yerinə yetirilməlidir. Həftəlik yük azaldılmadan bu günlər bağlana bilməz.",
+          fix: "Bağlı günü azaldın, saatları başqa müəllimə keçirin və ya gündəlik limiti artırın."
+        });
+      }
+    }
+    // Fənn günü (sinif üzrə)
+    for (const cls of MODEL.classes.values()) {
+      for (const l of cls.lessons) {
+        const banned = DAYS.filter(d => CFG.subjectDays[l.code]?.[d] === false);
+        if (!banned.length) continue;
+        const cap = (5 - banned.length) * CFG.maxSameSubjectDay;
+        if (l.hours > cap) {
+          probs.push({
+            tip: "Fənn günü",
+            math: `${cls.name}/${l.code}: ${l.hours} saat > ${5 - banned.length} × ${CFG.maxSameSubjectDay} = ${cap}`,
+            text: `${cls.name} sinfində ${l.code} fənnindən ${l.hours} saat var. ${banned.join(", ")} qadağandır; qalan günlərdə maksimum ${CFG.maxSameSubjectDay}/gün. ${l.hours - cap} saat yerləşmir.`,
+            principle: "Eyni fənnin gündə 2 dəfədən çox olmaması prinsipi.",
+            fix: "Bağlı günü azaldın və ya fənnin saatını azaldın."
+          });
+        }
+      }
+    }
+    // Sinif gündəlik maksimum
+    for (const cls of MODEL.classes.values()) {
+      const max = cls.grade <= 4 ? 7 : (CFG.maxDailyByClass?.[cls.name] ?? CFG.maxDailyByGrade[cls.grade] ?? 7);
+      if (cls.total > max * 5) {
+        probs.push({
+          tip: "Sinif limiti",
+          math: `${cls.name}: ${cls.total} saat > ${max} × 5 = ${max * 5}`,
+          text: `${cls.name} sinfinin həftəlik yükü ${cls.total} saatdır; gündə maksimum ${max} dərslə 5 günə sığmır.`,
+          principle: "Şagirdin gündəlik dərs yükü gigiyenik normalardan çox ola bilməz.",
+          fix: "Gündəlik limiti artırın və ya həftəlik saatı azaldın."
+        });
+      }
+    }
+    return probs;
+  }
+
+  function generate() {
+    if (!MODEL) { alert("Əvvəlcə məlumat yükləyin."); return; }
+    syncGeneral();
+    const missing = [];
+    if (!DATA.sinifler.length) missing.push("06_sinifler");
+    if (!DATA.muellimler.length) missing.push("04_muellimler");
+    if (!DATA.fenler.length) missing.push("03_fenler");
+    if (!DATA.otaglar.length) missing.push("02_otaglar");
+    if (!DATA.sinif_fen.length) missing.push("11_sinif_fenleri / tədris planı");
+    if (missing.length) { alert("Yüklənməyib: " + missing.join(", ")); return; }
+    const cross = crossValidate();
+    if (cross.length) { alert("Fayllar arasında uyğunsuzluq:\n" + cross.slice(0, 20).join("\n")); return; }
+    const probs = preflight();
+    if (probs.length) {
+      renderError({ reason: "Məhdudiyyət riyazi olaraq mümkün deyil", problems: probs });
+      return;
+    }
+    $("overlay").classList.add("show");
+    $("overlayText").textContent = "Cədvəl qurulur… 40 sinif, 1 131 dərs yoxlanılır.";
+    setTimeout(() => {
+      const t = Date.now();
+      const attempts = Math.max(1, +$("searchAttempts")?.value || 10);
+      const maxSteps = Math.max(10000, +$("searchSteps")?.value || 600000);
+      const r = CedveiCore.solve(MODEL, CFG, { attempts, maxSteps, bestOf: $("bestOf")?.checked });
+      $("overlay").classList.remove("show");
+      if (!r.ok) {
+        renderError(r);
+        return;
+      }
+      SCHEDULE = r.schedule;
+      STATS = CedveiCore.stats(MODEL, SCHEDULE, CFG);
+      renderResults(Date.now() - t);
+    }, 60);
+  }
+
+  function renderResourceAdvice(last) {
+    const box = $("resourceAdvice"); if (!box || !MODEL || !last) return;
+    const cls = MODEL.classes.get(last.class);
+    const rem = Object.entries(last.remaining || {}).filter(([, v]) => v > 0);
+    const tIssues = [], rIssues = [], cIssues = [];
+    let tTotal = 0;
+    const teacherLoad = (phone) => {
+      let n = 0;
+      for (const c of MODEL.classes.values()) for (const l of c.lessons) if (l.teacher === phone) n += l.hours;
+      return n;
+    };
+    if (cls) {
+      const cmax = CFG.maxDailyByClass?.[cls.name] ?? CFG.maxDailyByGrade?.[cls.grade] ?? 7;
+      if (cls.total > cmax * 5) cIssues.push(`${cls.name}: ${cls.total} saat > ${cmax}×5`);
+      rem.forEach(([code]) => {
+        const l = cls.lessons.find(x => x.code === code); if (!l) return;
+        const tmax = CFG.teacherMaxByPhone?.[l.teacher] ?? CFG.teacherMax ?? 6;
+        const avail = DAYS.filter(d => CFG.teacherDays?.[l.teacher]?.[d] !== false).length;
+        tTotal = teacherLoad(l.teacher);
+        if (tTotal > avail * tmax) tIssues.push(`${l.teacher}: ${tTotal} saat > ${avail}×${tmax}`);
+        const lim = CFG.maxSameSubjectDay || 2;
+        if (l.hours > 5 * lim) cIssues.push(`${cls.name}/${code}: ${l.hours} > 5×${lim}`);
+        const type = SPECIAL_ROOM[code];
+        if (type) {
+          const cnt = [...MODEL.rooms.values()].filter(x => x === type).length;
+          if (cnt === 0) rIssues.push(`${type} otağı yoxdur`);
+        }
+      });
+    }
+    box.innerHTML = `<b>Resurs məsləhəti:</b><br>
+      <b>Müəllim:</b> ${tIssues.length ? tIssues.join(" · ") : "müəllim limiti çatışmazlığı görünmür"}<br>
+      <b>Otaq:</b> ${rIssues.length ? rIssues.join(" · ") : "otaq növü çatışmazlığı görünmür"}<br>
+      <b>Sinif/fənn:</b> ${cIssues.length ? cIssues.join(" · ") : "limit çatışmazlığı görünmür"}<br>
+      ${(!tIssues.length && !rIssues.length && !cIssues.length) ? "Bu, resurs çatışmazlığı deyil; axtarış limitidir. Axtarış cəhdini/addımı artırın." : ""}`;
+  }
+
+  function renderError(r) {
+    const probs = r.problems || [];
+    $("results").style.display = "block";
+    $("results").innerHTML = `
+      <div class="card error-card">
+        <div class="badge red">Cədvəl alınmadı</div>
+        <h2>Bu məhdudiyyət niyə alınmır?</h2>
+        <p><b>Səbəb:</b> ${esc(r.reason)}</p>
+        ${probs.map(p => `<div class="problem">
+          <h3>${esc(p.tip)}: ${esc(p.math)}</h3>
+          <p><b>Nə üçün:</b> ${esc(p.text)}</p>
+          <p><b>Prinsip:</b> ${esc(p.principle)}</p>
+          <p><b>Həll:</b> ${esc(p.fix)}</p>
+        </div>`).join("")}
+        ${r.last ? `<p><b>Son yoxlanan:</b> ${esc(r.last.class)} · ${esc(r.last.day)} · ${esc(r.last.slot)}-ci dərs</p>
+        <p class="muted">Qalan fənlər: ${esc(Object.entries(r.last.remaining).filter(([, v]) => v > 0).map(([k, v]) => k + "×" + v).join(", "))}</p>` : ""}
+        <div class="hint" id="resourceAdvice"></div>
+        ${!probs.length ? `<div class="hint"><b>Nə etməli?</b><ul>
+          <li>Müəllim və ya fənn üçün bağlanmış günləri azaldın.</li>
+          <li>Sinif gündəlik limitini artırın.</li>
+          <li>“Birinci dərs qadağası”nı söndürün.</li>
+          <li>Müəllim gündəlik limitini 6 → 7 edin.</li></ul></div>` : ""}
+        <div class="toolbar">
+          <button class="btn ghost" id="btnParams">Parametrləri aç</button>
+          <button class="btn ghost" id="btnSoften">Yumşalt və yenidən sına</button>
+        </div>
+      </div>`;
+    $("results").scrollIntoView({ behavior: "smooth" });
+    renderResourceAdvice(r.last);
+    $("btnParams")?.addEventListener("click", () => showStep(2));
+    $("btnSoften")?.addEventListener("click", () => {
+      $("teacherMax").value = Math.min(8, (+$("teacherMax").value || 6) + 1);
+      $("maxSame").value = Math.min(4, (+$("maxSame").value || 2) + 1);
+      $("enforceFirst").checked = false;
+      $("globalDaily").value = 8;
+      if (MODEL) for (const c of MODEL.classes.values()) if (c.grade >= 5) CFG.maxDailyByClass[c.name] = 8;
+      generate();
+    });
+  }
+
+  function renderResults(ms) {
+    const c = STATS.conflicts;
+    $("results").style.display = "block";
+    $("results").innerHTML = `
+      <div class="card">
+        <div class="badge green">Cədvəl hazırdır</div>
+        <div class="kpis">
+          <div class="kpi"><b>${STATS.classes}</b><span>sinif</span></div>
+          <div class="kpi"><b>${STATS.lessons}</b><span>dərs</span></div>
+          <div class="kpi ${c.teacher + c.room + c.class ? "bad" : "good"}"><b>${c.teacher + c.room + c.class}</b><span>toqquşma</span></div>
+          <div class="kpi"><b>${STATS.firstViolations}</b><span>birinci dərs qadağası</span></div>
+          <div class="kpi"><b>${Math.round(STATS.quality)}</b><span>keyfiyyət /100</span></div>
+          <div class="kpi"><b>${STATS.loss.toFixed(1)}</b><span>itki</span></div>
+          <div class="kpi"><b>${(ms / 1000).toFixed(1)} s</b><span>hesablama</span></div>
+        </div>
+        <div class="toolbar">
+          <button class="btn primary" id="btnExcel">Excel yüklə</button>
+          <button class="btn ghost" id="btnExport">CSV yüklə</button>
+          <button class="btn ghost" onclick="window.print()">Çap / PDF</button>
+          <span class="muted">Sinif və müəllim üzrə yoxlayın.</span>
+        </div>
+        ${STATS.firstViolations ? `<div class="hint warn"><b>Diqqət:</b> ${STATS.firstViolations} dərs birinci saatda idman/musiqidir. Bu, yumşaq qaydadır; müəllim/otaq məhdudiyyəti səbəbindən qalır.</div>` : ""}
+        <div class="hint" id="characteristics"></div>
+        <div class="grid2">
+          <div>
+            <h3>Sinif cədvəli</h3>
+            <select id="classPick"></select>
+            <div id="classGrid" class="table-wrap"></div>
+          </div>
+          <div>
+            <h3>Müəllim cədvəli <small id="teacherTitle" class="muted"></small></h3>
+            <select id="teacherPick"></select>
+            <div id="teacherTable" class="table-wrap"></div>
+          </div>
+        </div>
+      </div>`;
+    const classes = [...new Set(SCHEDULE.map(x => x.sinif))].sort();
+    $("classPick").innerHTML = classes.map(c => `<option>${esc(c)}</option>`).join("");
+    $("classPick").addEventListener("change", renderClassGrid);
+    const teachers = [...MODEL.teachers.values()].sort((a, b) => a.name.localeCompare(b.name));
+    $("teacherPick").innerHTML = teachers.map(t => `<option value="${esc(t.phone)}">${esc(t.name)} — ${esc(t.phone)}</option>`).join("");
+    $("teacherPick").addEventListener("change", renderTeacherTable);
+    $("btnExcel").addEventListener("click", exportExcel);
+    $("btnExport").addEventListener("click", exportCSV);
+    renderClassGrid();
+    renderTeacherTable();
+    renderCharacteristics();
+    $("results").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function renderCharacteristics() {
+    const tday = {}, sday = {}, cday = {};
+    SCHEDULE.forEach(x => {
+      const k = x.muellim + "|" + x.gun;
+      tday[k] = (tday[k] || 0) + 1;
+      const ck = x.sinif + "|" + x.gun;
+      cday[ck] = (cday[ck] || 0) + 1;
+      const sk = x.sinif + "|" + x.gun + "|" + x.fen;
+      sday[sk] = (sday[sk] || 0) + 1;
+    });
+    const tmax = Math.max(0, ...Object.values(tday));
+    const cmax = Math.max(0, ...Object.values(cday));
+    const smax = Math.max(0, ...Object.values(sday));
+    const critical = [];
+    const c = STATS.conflicts;
+    if (c.teacher + c.room + c.class) critical.push(`Toqquşma: ${c.teacher + c.room + c.class}`);
+    if (STATS.firstViolations) critical.push(`1-ci dərsdə idman/musiqi: ${STATS.firstViolations}`);
+    if (STATS.lateDifficult) critical.push(`Gec dərsdə çətin fənn: ${STATS.lateDifficult}`);
+    if (tmax > CFG.teacherMax) critical.push(`Müəllim gündəlik limit aşıldı: ${tmax} > ${CFG.teacherMax}`);
+    if (smax > CFG.maxSameSubjectDay) critical.push(`Fənn gündəlik limit aşıldı: ${smax} > ${CFG.maxSameSubjectDay}`);
+    const box = $("characteristics");
+    if (!box) return;
+    box.innerHTML = `<b>Xarakteristika:</b> ${MODEL.classes.size} sinif · ${SCHEDULE.length} dərs · ${MODEL.teachers.size} müəllim · ${MODEL.rooms.size} otaq · ${DAYS.length} gün × 7 dərs<br>
+      <b>Qaydalar:</b> müəllim gündə maks. ${CFG.teacherMax} · fənn gündə maks. ${CFG.maxSameSubjectDay} · birinci dərs qadağası: ${CFG.firstBan.join(", ") || "—"}<br>
+      <b>Kritik yerlər:</b> ${critical.length ? critical.join(" · ") : "sərt qayda pozuntusu yoxdur"}`;
+  }
+
+  function renderClassGrid() {
+    const cls = $("classPick").value;
+    const rows = SCHEDULE.filter(x => x.sinif === cls);
+    const max = Math.max(...rows.map(x => x.ders), 0);
+    let html = `<table class="grid"><thead><tr><th>Gün</th>${Array.from({ length: max }, (_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody>`;
+    DAYS.forEach(d => {
+      html += `<tr><td><b>${esc(d)}</b></td>`;
+      for (let s = 1; s <= max; s++) {
+        const x = rows.find(r => r.gun === d && r.ders === s);
+        if (x) {
+          const t = MODEL.teachers.get(x.muellim);
+          html += `<td class="cell"><b>${esc(x.fen)}</b><br><small>${esc(t ? t.name : x.muellim)}</small><br><small>${esc(x.muellim)}</small><br><small>${esc(x.otaq)}</small></td>`;
+        } else {
+          html += `<td class="empty">—</td>`;
+        }
+      }
+      html += "</tr>";
+    });
+    $("classGrid").innerHTML = html + "</tbody></table>";
+  }
+
+  function renderTeacherTable() {
+    const phone = $("teacherPick").value;
+    const t = MODEL.teachers.get(phone);
+    if (t) $("teacherTitle").textContent = `— ${t.name} · ${phone}`;
+    const rows = SCHEDULE.filter(x => x.muellim === phone)
+      .sort((a, b) => DAYS.indexOf(a.gun) - DAYS.indexOf(b.gun) || a.ders - b.ders);
+    let html = `<table><thead><tr><th>Gün</th><th>Dərs</th><th>Sinif</th><th>Fənn</th><th>Otaq</th></tr></thead><tbody>`;
+    rows.forEach(x => {
+      html += `<tr><td>${esc(x.gun)}</td><td>${x.ders}</td><td><b>${esc(x.sinif)}</b></td><td>${esc(x.fen)}</td><td>${esc(x.otaq)}</td></tr>`;
+    });
+    $("teacherTable").innerHTML = html + `</tbody></table><p class="muted">${rows.length} dərs / həftə</p>`;
+  }
+
+  function exportExcel() {
+    if (typeof XLSX === "undefined") { alert("Excel yükləmək üçün internet lazımdır."); return; }
+    const wb = XLSX.utils.book_new();
+    const classes = [...new Set(SCHEDULE.map(x => x.sinif))].sort();
+    const summary = [["Sinif", "Həftəlik saat"]];
+    classes.forEach(c => summary.push([c, SCHEDULE.filter(x => x.sinif === c).length]));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summary), "Xülasə");
+    classes.forEach(cls => {
+      const rows = [["Dərs", ...DAYS]];
+      for (let d = 1; d <= 7; d++) {
+        const row = [d];
+        DAYS.forEach(day => {
+          const x = SCHEDULE.find(r => r.sinif === cls && r.gun === day && r.ders === d);
+          row.push(x ? x.fen : "");
+        });
+        rows.push(row);
+      }
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), cls.slice(0, 31));
+    });
+    XLSX.writeFile(wb, "Dərs_cədvəli.xlsx");
+  }
+
+  function exportCSV() {
+    const head = "sinif_ad,hefte_gunu,ders_no,fen_kod,muellim_telefon,otaq_ad";
+    const lines = SCHEDULE.map(x => [x.sinif, x.gun, x.ders, x.fen, x.muellim, x.otaq].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    const blob = new Blob(["\uFEFF" + head + "\n" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "12_ders_cedveli_yeni.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  // ---------------------------------------------------------------- init
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-kind]").forEach(inp => {
+      inp.addEventListener("change", async e => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const rows = await readFile(f);
+          const err = validateFile(inp.dataset.kind, rows);
+          if (err) { $("uploadMsg").textContent += `✗ ${f.name}: ${err} — YÜKLƏNMƏDİ.\n`; return; }
+          DATA[inp.dataset.kind] = rows;
+          $("uploadMsg").textContent += `✓ ${f.name} → ${inp.dataset.kind}\n`;
+          afterData();
+        } catch (err) { $("uploadMsg").textContent += `✗ ${f.name}: ${err.message}\n`; }
+      });
+    });
+    $("folderInput").addEventListener("change", e => handleFiles([...e.target.files]));
+    $("fileInput").addEventListener("change", e => handleFiles([...e.target.files]));
+    const dz = $("dropzone");
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("over"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("over"));
+    dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("over"); handleFiles([...e.dataTransfer.files]); });
+    $("btnDemo").addEventListener("click", loadDemo);
+    $("btnApplyRooms").addEventListener("click", () => {
+      if (!MODEL) { alert("Əvvəlcə məlumat yükləyin."); return; }
+      for (const n of [...MODEL.rooms.keys()]) if (n.startsWith("Əlavə-")) MODEL.rooms.delete(n);
+      const n = Math.max(0, Math.min(30, +$("extraRooms").value || 0));
+      const type = $("extraRoomType").value || "sinif";
+      for (let i = 1; i <= n; i++) MODEL.rooms.set(`Əlavə-${type}-${i}`, type);
+      updateSchoolParams();
+      generate();
+    });
+    $("btnAddTeacher").addEventListener("click", () => {
+      if (!MODEL) { alert("Əvvəlcə məlumat yükləyin."); return; }
+      const ad = $("extraTeacherAd").value.trim(), soyad = $("extraTeacherSoyad").value.trim();
+      const code = $("extraTeacherSubject").value, target = $("extraTeacherClass").value;
+      if (!ad || !soyad || !code) { alert("Ad, soyad və fənn seçin."); return; }
+      let n = 64, phone;
+      do { phone = "+994550000" + String(n).padStart(3, "0"); n++; } while (MODEL.teachers.has(phone));
+      const name = `${ad} ${soyad}`;
+      DATA.muellimler.push({ telefon: phone, ad, soyad, fenler: MODEL.subjects.get(code) || code });
+      MODEL.teachers.set(phone, { phone, name });
+      CFG.teacherMaxByPhone[phone] = CFG.teacherMax;
+      let assigned = 0;
+      for (const c of MODEL.classes.values()) {
+        if (target && c.name !== target) continue;
+        for (const l of c.lessons) if (l.code === code) { l.teacher = phone; assigned++; }
+      }
+      DATA.sinif_fen.forEach(r => {
+        if (String(r.fen_kod) === code && (!target || String(r.sinif_ad) === target)) r.muellim_telefon = phone;
+      });
+      if (!assigned) { alert(`${target || "Bu siniflərdə"} ${code} fənni yoxdur.`); return; }
+      updateSchoolParams();
+      renderAllRules();
+      generate();
+    });
+    $("globalDaily").addEventListener("change", () => {
+      if (!MODEL) return;
+      const v = Math.max(1, Math.min(8, +$("globalDaily").value || 7));
+      for (const c of MODEL.classes.values()) if (c.grade >= 5) CFG.maxDailyByClass[c.name] = v;
+      updateSchoolParams();
+    });
+    $("btnRules").addEventListener("click", () => showStep(2));
+    $("btnGenerate").addEventListener("click", generate);
+    document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showStep(+b.dataset.goto)));
+    $("btnBackData").addEventListener("click", () => showStep(1));
+    afterData();
+    // Test/istifadəçi üçün: ?demo=1 və ya ?demo=1&run=1
+    const qp = new URLSearchParams(location.search);
+    if (qp.has("demo")) {
+      loadDemo();
+      if (qp.has("ban")) {
+        const raw = qp.get("ban");
+        const i = raw.indexOf(":");
+        const phone = decodeURIComponent(raw.slice(0, i));
+        const days = raw.slice(i + 1).split(",").map(decodeURIComponent);
+        days.forEach(d => { if (CFG.teacherDays[phone]) CFG.teacherDays[phone][d] = false; });
+      }
+      if (qp.has("run")) setTimeout(generate, 150);
+    }
+  });
+
+  function showStep(n) {
+    document.querySelectorAll(".step-view").forEach(v => v.classList.toggle("active", +v.dataset.step === n));
+    document.querySelectorAll(".steps button").forEach(b => b.classList.toggle("active", +b.dataset.goto === n));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+})();
+</script>
+</body>
+</html>

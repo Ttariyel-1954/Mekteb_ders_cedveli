@@ -1,0 +1,76 @@
+{
+  "_qeyd": "Bu fayl məktəbin cədvəl üstünlüklərini müəyyən edir. Sərt qadağalar üçün qadagan_gun / qadagan_saat istifadə et.",
+  "versiya": 1,
+  "profil": "umumi",
+  "umumi": {
+    "cetin_fenler": ["RIY", "FIZ", "KIM", "BIO", "INF"],
+    "yungul_fenler": ["FIT", "MUS", "TSI", "TEX"],
+    "max_eyni_fen_gun": 2,
+    "muellim_max_gunluk": 6,
+    "ilk_ders_qadagan": ["FIT", "MUS"],
+    "son_ders_ustun": ["FIT", "MUS", "TSI", "TEX"],
+    "gun_agirligi": {
+      "Bazar ertəsi": 2,
+      "Çərşənbə axşamı": 0,
+      "Çərşənbə": 2,
+      "Cümə axşamı": 0,
+      "Cümə": -2
+    }
+  },
+  "fen_qaydalari": {
+    "RIY": {
+      "gun": {"Bazar ertəsi": 3, "Çərşənbə axşamı": 1, "Cümə": -2},
+      "saat": {"erken": 5, "orta": 2, "gec": -4}
+    },
+    "AZD": {
+      "gun": {"Bazar ertəsi": 2, "Cümə": -1},
+      "saat": {"erken": 3, "orta": 2, "gec": -2}
+    },
+    "FIZ": {
+      "gun": {"Çərşənbə axşamı": 2, "Çərşənbə": 2, "Cümə": -3},
+      "saat": {"erken": 4, "orta": 1, "gec": -4}
+    },
+    "KIM": {
+      "gun": {"Çərşənbə": 2, "Cümə": -2},
+      "saat": {"erken": 4, "orta": 1, "gec": -4}
+    },
+    "BIO": {
+      "gun": {"Çərşənbə axşamı": 1, "Cümə": -2},
+      "saat": {"erken": 3, "orta": 2, "gec": -3}
+    },
+    "FIT": {
+      "gun": {"Çərşənbə": 2, "Cümə": 2},
+      "saat": {"gec": 3, "erken": -3}
+    },
+    "MUS": {
+      "gun": {"Cümə": 2},
+      "saat": {"gec": 3, "erken": -2}
+    },
+    "TSI": {
+      "saat": {"gec": 3, "erken": -2}
+    },
+    "TEX": {
+      "saat": {"gec": 2, "erken": -2}
+    }
+  },
+  "muellim_qaydalari": {
+    "+994550000000": {
+      "gun": {"Bazar ertəsi": 2, "Cümə": -1},
+      "saat": {"erken": 3, "gec": -1},
+      "max_gunluk": 6
+    },
+    "+994550000001": {
+      "gun": {"Çərşənbə axşamı": 1},
+      "saat": {"orta": 2},
+      "max_gunluk": 6
+    }
+  },
+  "sinif_qaydalari": {
+    "1-A": {"max_gunluk": 5, "ilk_ders_qadagan": ["FIT", "MUS"], "son_ders_ustun": ["FIT", "MUS", "TSI"]},
+    "1-B": {"max_gunluk": 5, "ilk_ders_qadagan": ["FIT", "MUS"], "son_ders_ustun": ["FIT", "MUS", "TSI"]},
+    "1-C": {"max_gunluk": 5, "ilk_ders_qadagan": ["FIT", "MUS"], "son_ders_ustun": ["FIT", "MUS", "TSI"]},
+    "2-A": {"max_gunluk": 5, "ilk_ders_qadagan": ["FIT", "MUS"]},
+    "2-B": {"max_gunluk": 5, "ilk_ders_qadagan": ["FIT", "MUS"]},
+    "2-C": {"max_gunluk": 5, "ilk_ders_qadagan": ["FIT", "MUS"]}
+  }
+}
