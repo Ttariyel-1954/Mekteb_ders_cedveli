@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 Hazır_cədvəl/mekteb_*/
 Hazır_cədvəl/*/hesabat.json
+.Rhistory
+README.html
