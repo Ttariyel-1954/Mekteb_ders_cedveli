@@ -186,9 +186,21 @@ Excel faylında:
 
 Dərs vaxtları parametrlər panelindən dəyişdirilir:
 
-- dərsin başlanğıcı (default `08:30`);
+- dərsin başlanğıcı (default `08:20`);
 - dərs müddəti (default `45` dəqiqə);
-- fasilə (default `10` dəqiqə).
+- fasilələr (default `5,5,5,20,5,5,0`).
+
+Default cədvəl:
+
+| Dərs | Başlanma | Bitmə | Sonrakı fasilə |
+|---|---|---|---|
+| 1 | 08:20 | 09:05 | 5 dəq |
+| 2 | 09:10 | 09:55 | 5 dəq |
+| 3 | 10:00 | 10:45 | 5 dəq |
+| 4 | 10:50 | 11:35 | 20 dəq |
+| 5 | 11:55 | 12:40 | 5 dəq |
+| 6 | 12:45 | 13:30 | 5 dəq |
+| 7 | 13:35 | 14:20 | — |
 
 **Saxlama yeri:** Chrome/Edge `showSaveFilePicker` dəstəkləyirsə, Excel üçün
 qovluğu siz seçirsiniz. Dəstəklənmirsə, fayl brauzerin `Downloads` qovluğuna düşür.

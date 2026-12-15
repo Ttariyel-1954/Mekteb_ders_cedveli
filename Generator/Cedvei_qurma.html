@@ -191,9 +191,9 @@ td small{color:var(--muted)}
       </div>
       <div class="fields">
         <label>Gündəlik dərs (V–XI) <input id="globalDaily" type="number" min="1" max="8" value="7"></label>
-        <label>Dərsin başlanğıcı <input id="lessonStart" type="time" value="08:30"></label>
+        <label>Dərsin başlanğıcı <input id="lessonStart" type="time" value="08:20"></label>
         <label>Dərs müddəti (dəq) <input id="lessonMinutes" type="number" min="30" max="60" value="45"></label>
-        <label>Fasilə (dəq) <input id="breakMinutes" type="number" min="0" max="30" value="10"></label>
+        <label>Fasilələr (1–7, dəq) <input id="breakMinutes" type="text" value="5,5,5,20,5,5,0" placeholder="5,5,5,20,5,5,0"></label>
         <label>Axtarış cəhdi <input id="searchAttempts" type="number" min="1" max="40" value="10"></label>
         <label>Addım limiti <input id="searchSteps" type="number" min="10000" max="3000000" step="10000" value="600000"></label>
         <label style="justify-content:end"><span><input id="bestOf" type="checkbox" checked> Ən yaxşı variantı seç</span></label>
@@ -440,9 +440,9 @@ td small{color:var(--muted)}
       maxDailyByClass,
       teacherMax: 6,
       teacherMaxByPhone: teacherMax,
-      lessonStart: "08:30",
+      lessonStart: "08:20",
       lessonMinutes: 45,
-      breakMinutes: 10,
+      breakMinutes: "5,5,5,20,5,5,0",
       maxSameSubjectDay: 2,
       firstBan: ["FIT", "MUS"],
       lastPrefer: ["FIT", "MUS", "TSI", "TEX"],
@@ -1028,9 +1028,9 @@ td small{color:var(--muted)}
   function syncGeneral() {
     CFG.teacherMax = +$("teacherMax").value || 6;
     CFG.maxSameSubjectDay = +$("maxSame").value || 2;
-    CFG.lessonStart = $("lessonStart").value || "08:30";
+    CFG.lessonStart = $("lessonStart").value || "08:20";
     CFG.lessonMinutes = +$("lessonMinutes").value || 45;
-    CFG.breakMinutes = Math.max(0, +$("breakMinutes").value || 0);
+    CFG.breakMinutes = $("breakMinutes").value.trim() || "5,5,5,20,5,5,0";
     CFG.enforceFirst = $("enforceFirst").checked;
     CFG.firstBan = [...$("firstBan").querySelectorAll("input:checked")].map(x => x.value);
     CFG.lastPrefer = [...$("lastPrefer").querySelectorAll("input:checked")].map(x => x.value);
@@ -1308,12 +1308,13 @@ td small{color:var(--muted)}
   }
 
   function lessonTimes() {
-    const parts = String(CFG.lessonStart || "08:30").split(":").map(Number);
-    let cur = (parts[0] || 8) * 60 + (parts[1] || 30);
-    const dur = +CFG.lessonMinutes || 45, br = Math.max(0, +CFG.breakMinutes || 0);
-    return Array.from({ length: CedveiCore.SLOTS || 7 }, () => {
+    const parts = String(CFG.lessonStart || "08:20").split(":").map(Number);
+    let cur = (parts[0] || 8) * 60 + (parts[1] || 20);
+    const dur = +CFG.lessonMinutes || 45;
+    const brs = String(CFG.breakMinutes || "5,5,5,20,5,5,0").split(",").map(x => Math.max(0, +x || 0));
+    return Array.from({ length: CedveiCore.SLOTS || 7 }, (_, i) => {
       const o = { start: fmtMin(cur), end: fmtMin(cur + dur) };
-      cur += dur + br; return o;
+      cur += dur + (brs[i] ?? 0); return o;
     });
   }
 
