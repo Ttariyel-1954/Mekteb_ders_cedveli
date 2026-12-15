@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tətbiqin şərhi — Məktəb dərs cədvəli</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--card:#fff;--indigo:#4338ca;--indigo2:#6366f1;--green:#059669;--red:#dc2626;--soft:#eef2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#e0e7ff 0,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--indigo)}
+.hero{padding:44px 24px 34px;background:linear-gradient(135deg,#312e81,#4338ca 55%,#6366f1);color:#fff}
+.wrap{max-width:1120px;margin:0 auto}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:0 0 12px}
+.hero p{margin:0;max-width:850px;color:#e0e7ff;font-size:16px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.badge{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}
+main{max-width:1120px;margin:0 auto;padding:24px 24px 100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+h2{font-size:26px;letter-spacing:-.03em;margin:0 0 8px}
+h3{font-size:18px;margin:24px 0 8px;letter-spacing:-.01em}
+h4{font-size:14px;margin:18px 0 6px;color:#334155;text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:14px}
+.lead{font-size:17px}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.toc a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:11px;text-decoration:none;background:#fbfdff;font-weight:700;font-size:13px}
+.toc a:hover{background:var(--soft)}
+@media(max-width:720px){.toc{grid-template-columns:1fr}}
+.step{position:relative;padding-left:58px}
+.step:before{content:attr(data-n);position:absolute;left:0;top:20px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--indigo),var(--indigo2));color:#fff;font-weight:900}
+.box{position:relative;margin:12px 0;border:1px solid #c7d2fe;border-radius:14px;overflow:hidden;background:#0f172a}
+.box .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#1e293b;color:#cbd5e1;font-size:12px}
+.box pre{margin:0;padding:16px;overflow:auto;color:#e2e8f0;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.box .cmt{color:#94a3b8}
+.copy{border:1px solid #475569;background:#334155;color:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:12px;cursor:pointer}
+.copy:hover{background:#4338ca;border-color:#4338ca}
+.note{background:#eef2ff;border:1px solid #c7d2fe;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
+.bad{background:#fef2f2;border:1px solid #fecaca;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border-bottom:1px solid #eef2f7;padding:9px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#475569}
+code.inline{background:#eef2ff;padding:2px 6px;border-radius:6px;font:13px ui-monospace,Menlo,monospace}
+kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:6px;padding:2px 6px;font:12px ui-monospace,Menlo,monospace}
+.check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:14px}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--indigo)}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fbfdff}
+summary{font-weight:800;cursor:pointer}
+footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
+@media print{.copy,.toc{display:none}.card{box-shadow:none;break-inside:avoid}.box{break-inside:avoid}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Tətbiqin şərhi</h1>
+    <p class="lead">Məktəb dərs cədvəli proqramı: nə üçündür, necə işləyir, hansı fayllar lazımdır,
+    cədvəl necə qurulur, nəticə necə yoxlanılır və Excel/PDF faylları hara yazılır.
+    Bu sənəd məktəb direktoru, müavini, zavuç və katibə üçün yazılıb; texniki bilik tələb etmir.</p>
+    <div class="badges">
+      <span class="badge">Bir məktəb</span>
+      <span class="badge">40 siniflik nümunə</span>
+      <span class="badge">2 nömrəli əlavə</span>
+      <span class="badge">Excel + PDF</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Qısa xülasə</h2>
+    <p>Bu proqram məktəbin tədris planı, müəllimləri, sinifləri və otaqları haqqında Excel
+    məlumatlarını oxuyur; verilən qaydalara uyğun dərs cədvəlini qurur; nəticəni yoxlama
+    hesabatı ilə göstərir; sonra Excel və PDF kimi ixrac edir.</p>
+    <table>
+      <thead><tr><th>Nə edir?</th><th>Nəticə</th></tr></thead>
+      <tbody>
+        <tr><td>Excel fayllarını yoxlayır</td><td>Səhv fayl yüklənmir, səbəb göstərilir</td></tr>
+        <tr><td>Nazirlik və məktəb planını müqayisə edir</td><td>Fərqli sinif–fənn saatları</td></tr>
+        <tr><td>Cədvəli qurur</td><td>Bütün siniflər üçün dərs cədvəli</td></tr>
+        <tr><td>Nəticəni izah edir</td><td>Cəhd, addım, itki, keyfiyyət, zəif yerlər</td></tr>
+        <tr><td>Nəticəni saxlayır</td><td>Excel, PDF və CSV</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Ən vacib qayda:</b> proqram <b>sizin məktəbiniz üçün bir dəfə</b> qurulub;
+    başqa məktəb üçün kodu dəyişmək lazım deyil. Yalnız Excel fayllarını dəyişmək kifayətdir.</div>
+  </div>
+
+  <div class="card">
+    <h2>İçindəkilər</h2>
+    <nav class="toc">
+      <a href="#a1">1. Layihənin təyinatı</a>
+      <a href="#a2">2. Qovluq xəritəsi</a>
+      <a href="#a3">3. İşləmə prinsipi</a>
+      <a href="#a4">4. İlk dəfə açılış</a>
+      <a href="#a5">5. Lazım olan 7 Excel</a>
+      <a href="#a6">6. Mərhələ 1 — Məlumat</a>
+      <a href="#a7">7. Mərhələ 2 — Parametrlər</a>
+      <a href="#a8">8. Mərhələ 3 — Qaydalar</a>
+      <a href="#a9">9. Mərhələ 4 — Cədvəli qur</a>
+      <a href="#a10">10. Nəticəni oxu</a>
+      <a href="#a11">11. Yoxlama siyahısı</a>
+      <a href="#a12">12. Excel və PDF</a>
+      <a href="#a13">13. Plan və 2 nömrəli əlavə</a>
+      <a href="#a14">14. Avtomatik komanda sətri</a>
+      <a href="#a15">15. Səhvlər və suallar</a>
+      <a href="#a16">16. Təhlükəsizlik</a>
+      <a href="#a17">17. Sözlük</a>
+    </nav>
+  </div>
+
+  <section class="card" id="a1">
+    <h2>1. Layihənin təyinatı</h2>
+    <p>Məktəbdə dərs cədvəli qurmaq çətin işdir: hər sinif üçün həftəlik saatlar, hər müəllimin
+    günləri, otaqlar, birinci dərs qadağaları və bir-birinə uyğun olmayan tələblər eyni vaxtda
+    nəzərə alınmalıdır. Bu proqram həmin işi sistemli şəkildə yerinə yetirməyə kömək edir.</p>
+    <h3>Proqram nəyi avtomatlaşdırır?</h3>
+    <ul>
+      <li>Excel fayllarının yoxlanması;</li>
+      <li>tədris planı ilə məktəb planının müqayisəsi;</li>
+      <li>müəllim, sinif və otaq toqquşmalarının axtarılması;</li>
+      <li>qaydalara uyğun variantların yaradılması;</li>
+      <li>nəticənin keyfiyyət və itki balı ilə qiymətləndirilməsi;</li>
+      <li>Excel/PDF formatında ixrac.</li>
+    </ul>
+    <p>Proqram <b>məktəbin qərarını əvəz etmir</b>: o, qaydaları nəzərə alan variant təklif edir;
+    son sözü direktor, müavin və ya zavuç verir.</p>
+  </section>
+
+  <section class="card" id="a2">
+    <h2>2. Qovluq xəritəsi</h2>
+    <div class="box"><div class="bar"><span>Layihə qovluğu</span><button class="copy">Kopyala</button></div><pre>
+Mekteb_ders_cedveli/
+├── README.md                    qısa giriş
+├── Tətpiqin_şərhi.html         bu sənəd
+├── requirements.txt             Python kitabxanası (lazım olsa)
+├── Gələn_EXSEL/
+│   └── Gələn_EXSEL-lər/         məktəbin 7 Excel faylı
+├── Tədris_planları/              plan və PDF
+├── Generator/
+│   ├── Cedvei_qurma.html        əsas tətbiq
+│   ├── Cedveller.html           açılış səhifəsi
+│   ├── cedvel_yarat.py          komanda sətri ilə Excel
+│   └── plan_muqayise.py         plan müqayisəsi
+├── Hazır_cədvəl/                nəticə qovluğu
+└── Sənədlər/                    əlavə təlimat
+</pre></div>
+    <p>İstifadəçi üçün ən vacib fayl:</p>
+    <p><a href="Generator/Cedvei_qurma.html"><b>Generator/Cedvei_qurma.html</b></a></p>
+    <p>Bu fayl brauzerdə açılır; Python, server və ya quraşdırma tələb etmir.</p>
+  </section>
+
+  <section class="card" id="a3">
+    <h2>3. İşləmə prinsipi — sadə dildə</h2>
+    <ol>
+      <li><b>Məlumat:</b> Excel faylları yüklənir və yoxlanılır.</li>
+      <li><b>Plan:</b> Nazirliyin planı ilə məktəbin planı müqayisə edilir.</li>
+      <li><b>Qaydalar:</b> müəllim günləri, fənn günləri, gündəlik limitlər seçilir.</li>
+      <li><b>Axtarış:</b> proqram bir neçə cəhd edir, hər cəhdin itkisini hesablayır.</li>
+      <li><b>Nəticə:</b> ən aşağı itkili variant göstərilir; toqquşmalar, zəif yerlər izah olunur.</li>
+      <li><b>İxrac:</b> Excel və ya PDF kimi seçdiyiniz qovluğa yazılır.</li>
+    </ol>
+    <div class="note"><b>Itki nədir?</b> Sərt qaydalar pozula bilməz; yumşaq qaydaların pozulması
+    itki balı ilə ifadə olunur. Aşağı itki = daha yaxşı cədvəl.</div>
+  </section>
+
+  <section class="card" id="a4">
+    <h2>4. İlk dəfə açılış</h2>
+    <h3>GitHub-dan endirmə</h3>
+    <p>GitHub səhifəsində <b>Code → Download ZIP</b> edin, ZIP-i açın və
+    <code class="inline">Generator/Cedvei_qurma.html</code> faylını iki dəfə klikləyin.</p>
+    <h3>Git ilə</h3>
+    <div class="box"><div class="bar"><span>Terminal</span><button class="copy">Kopyala</button></div><pre>
+git clone https://github.com/Ttariyel-1954/Mekteb_ders_cedveli.git
+cd Mekteb_ders_cedveli
+open Generator/Cedvei_qurma.html        # macOS
+start Generator\Cedvei_qurma.html       # Windows
+</pre></div>
+    <div class="warn"><b>XLSX faylları:</b> brauzer Excel fayllarını oxumaq üçün internetə ehtiyac
+    duyur. İnternet yoxdursa, Excel-də <b>Fayl → Fərqli saxla → CSV UTF-8</b> edib CSV yükləyin.</div>
+  </section>
+
+  <section class="card" id="a5">
+    <h2>5. Lazım olan 7 Excel</h2>
+    <p>Fayllar <code class="inline">Gələn_EXSEL/Gələn_EXSEL-lər/</code> qovluğundadır (və ya
+    brauzerdə ayrı-ayrı seçilir).</p>
+    <table>
+      <thead><tr><th>Fayl</th><th>Sütunlar</th><th>Nə üçün</th></tr></thead>
+      <tbody>
+        <tr><td><b>00_mekteb.xlsx</b></td><td><code class="inline">ad, tedris_ili</code></td><td>Məktəbin adı</td></tr>
+        <tr><td><b>02_otaglar.xlsx</b></td><td><code class="inline">otaq_nomresi, mertebe, teyinat, tutum</code></td><td>Otaq və növ</td></tr>
+        <tr><td><b>03_fenler.xlsx</b></td><td><code class="inline">kod, ad</code></td><td>Fənn adları</td></tr>
+        <tr><td><b>04_muellimler.xlsx</b></td><td><code class="inline">telefon, ad, soyad, fenler, fexri_ad, elmi_derece</code></td><td>Müəllimlər</td></tr>
+        <tr><td><b>06_sinifler.xlsx</b></td><td><code class="inline">ad, grade, parallel, otaq_ad, növbə</code></td><td>Siniflər və otaqlar</td></tr>
+        <tr><td><b>12_tedris_plani_nazirlik.xlsx</b></td><td><code class="inline">sinif, fen_kod, heftelik_saat</code></td><td>Nazirliyin planı</td></tr>
+        <tr><td><b>13_mekteb_tedris_plani.xlsx</b></td><td>eyni sütunlar</td><td>Məktəbin planı</td></tr>
+      </tbody>
+    </table>
+    <p><b>11_sinif_fenleri.xlsx</b> ayrıca lazım deyil — müəllim təyinatları plan və
+    <code class="inline">04_muellimler</code> əsasında avtomatik yaradılır.</p>
+    <div class="warn"><b>Şagird və valideyn faylları tələb olunmur</b>; serifikasiya balları da
+    cədvəl üçün lazım deyil. Yalnız ad, soyad, fənn, fəxri ad və elmi dərəcə saxlanılır.</div>
+  </section>
+
+  <section class="card step" id="a6" data-n="1">
+    <h2>6. Mərhələ 1 — Məlumatı yüklə</h2>
+    <p><code class="inline">Cedvei_qurma.html</code> səhifəsində <b>1 · Məlumat</b> bölməsi açılır.</p>
+    <h3>Yükləmə yolları</h3>
+    <ul>
+      <li><b>Nümunə məlumatı yüklə</b> — 40 siniflik hazır nümunə;</li>
+      <li><b>Məktəbin qovluğunu seç</b> — bütün Excel-ləri bir qovluqdan götürür;</li>
+      <li>faylları ayrı-ayrı yükləmə sahələri ilə seçmək.</li>
+    </ul>
+    <p>Hər fayl yüklənəndə dərhal yoxlanılır:</p>
+    <ul>
+      <li>sütun varmı;</li>
+      <li>boş və ya təkrar identifikator varmı;</li>
+      <li>həftəlik saat 1–12 aralığındadırmı;</li>
+      <li>sinif, fənn, müəllim və otaq bir-birinə uyğundurmu.</li>
+    </ul>
+    <div class="bad"><b>Səhv fayl YÜKLƏNMİR.</b> Mesajda səbəb yazılır (məsələn “otaq 999 02_otaglar faylında yoxdur”).
+    Səhvi düzəldib faylı yenidən yükləyin.</div>
+    <h3>Yükləmədən sonra saylar</h3>
+    <p>Ekranda sinif, müəllim, fənn, otaq və dərs sayları görünür. Bu saylar məktəbinizin
+    fayllarından götürülür; sabit deyil.</p>
+    <h3>Plan müqayisəsi</h3>
+    <p><b>12</b> Nazirliyin, <b>13</b> məktəbin planıdır. İkisi yükləndikdə fərqlər avtomatik
+    göstərilir. Fərq yoxdursa “Tədris planları uyğundur” yazır.</p>
+  </section>
+
+  <section class="card step" id="a7" data-n="2">
+    <h2>7. Mərhələ 2 — Məktəb parametrləri</h2>
+    <p><b>2 · Qaydalar</b> səhifəsinin yuxarısındakı paneldə bütün əsas saylar bir yerdədir.</p>
+    <table>
+      <thead><tr><th>Sahə</th><th>Nə deməkdir?</th></tr></thead>
+      <tbody>
+        <tr><td>Sinif, müəllim, otaq</td><td>Excel-dən gələn saylar</td></tr>
+        <tr><td>Həftəlik dərs</td><td>Bütün siniflərin həftəlik saat cəmi</td></tr>
+        <tr><td>Gün</td><td>5 iş günü</td></tr>
+        <tr><td>Gündəlik dərs (V–XI)</td><td>Yuxarı siniflər üçün gündə maksimum dərs</td></tr>
+        <tr><td>Dərsin başlanğıcı</td><td>Məsələn 08:20</td></tr>
+        <tr><td>Dərs müddəti</td><td>Məsələn 45 dəqiqə</td></tr>
+        <tr><td>Fasilələr</td><td>Hər dərsdən sonrakı fasilə: <code class="inline">5,5,5,20,5,5,0</code></td></tr>
+        <tr><td>Axtarış cəhdi</td><td>Neçə fərqli variant sınanacaq (default 10)</td></tr>
+        <tr><td>Addım limiti</td><td>Bir cəhd üçün maksimum axtarış addımı</td></tr>
+        <tr><td>Ən yaxşı variantı seç</td><td>Bütün uğurlu cəhdləri müqayisə edir</td></tr>
+      </tbody>
+    </table>
+    <h3>Əlavə otaq</h3>
+    <p><b>Əlavə otaq sayı</b> və <b>Otaq növü</b> seçib <b>Otaqları tətbiq et</b> düyməsini basın.
+    Cədvəl yenidən qurulur. Növlər: sinif otağı, fizika, kimya, biologiya, informatika, texnologiya,
+    musiqi, idman.</p>
+    <div class="warn">Əlavə otaq yalnız sessiya üçündür. Qalıcı olması üçün
+    <code class="inline">02_otaglar.xlsx</code>-ə əlavə edin.</div>
+    <h3>Yeni müəllim</h3>
+    <p>Ad, soyad, fəxri ad, elmi dərəcə, fənn və sinif seçib <b>Müəllimi əlavə et</b> düyməsini basın.
+    Yeni müəllim seçilmiş sinifdə həmin fənnin saatlarını alır.</p>
+  </section>
+
+  <section class="card step" id="a8" data-n="3">
+    <h2>8. Mərhələ 3 — Qaydalar</h2>
+    <h3>Ümumi qaydalar</h3>
+    <ul>
+      <li><b>Müəllim gündəlik maksimum:</b> bir müəllimin gündə verə biləcəyi dərs sayı (default 6).</li>
+      <li><b>Bir fənn gündə maksimum:</b> eyni fənin gündə təkrarı (default 2).</li>
+      <li><b>Birinci dərs qadağası:</b> İdman və Musiqi birinci dərstə olmasın.</li>
+    </ul>
+    <h3>Fənn cədvəli</h3>
+    <p>Hər fənn üçün gün işarələri və saat üstünlüyü (erkən/orta/gec) seçilir.</p>
+    <h3>Müəllim cədvəli</h3>
+    <p>Hər müəllim üçün açıq günlər və gündəlik maksimum ayrıca dəyişdirilə bilər.</p>
+    <h3>Siniflər</h3>
+    <p>V–XI siniflər üçün gündəlik maksimum göstərilir. İbtidai siniflər (1–4) üçün bu seçim
+    yoxdur; onlara gündəlik limit tətbiq olunmur.</p>
+    <div class="warn"><b>3-cü sinif:</b> 2 nömrəli əlavədə AZD 9, AZD2 2 saatdır; 3-B cəmi 26 saat.
+    Buna görə ibtidai siniflərdə gündəlik limit 7 olmalıdır. <code class="inline">AZD</code> limitini 1 etməyin.</div>
+  </section>
+
+  <section class="card step" id="a9" data-n="4">
+    <h2>9. Mərhələ 4 — Cədvəl yaradılsın</h2>
+    <p><b>Cədvəl yaradılsın</b> düyməsini basın. Proqram əvvəlcə qaydaları yoxlayır; riyazi
+    mümkünsüzlük varsa, dərhal səbəbi göstərir. Sonra axtarış başlayır.</p>
+    <div class="box"><div class="bar"><span>Cədvəl qurulur</span><button class="copy">Kopyala</button></div><pre>
+Əvvəl yoxlanılır:
+  - sinif həftəlik yükü;
+  - müəllim günləri;
+  - fənn günləri;
+  - otaq növləri;
+  - birinci dərs qadağası.
+
+Sonra:
+  10 cəhd × 600 000 addım (default)
+  ən aşağı itkili variant seçilir.
+</pre></div>
+    <p>Axtarış uğurlu olarsa cədvəl göstərilir. Uğursuz olarsa “Həll tapılmadı” mesajı və
+    <b>resurs məsləhəti</b> göstərilir: müəllim, otaq, sinif və ya axtarış limiti.</p>
+  </section>
+
+  <section class="card" id="a10">
+    <h2>10. Nəticəni necə oxumalı?</h2>
+    <h3>Yuxarıdakı kartlar</h3>
+    <ul>
+      <li><b>Sinif</b> — cədvəldəki sinif sayı;</li>
+      <li><b>Dərs</b> — ümumi həftəlik dərs sayı;</li>
+      <li><b>Toqquşma</b> — müəllim/otaq/sinif toqquşması; 0 olmalıdır;</li>
+      <li><b>Birinci dərs qadağası</b> — yumşaq qayda pozuntusu;</li>
+      <li><b>Keyfiyyət /100</b> — yüksək olması yaxşıdır;</li>
+      <li><b>Itki</b> — aşağı olması yaxşıdır.</li>
+    </ul>
+    <h3>Optimallaşdırma hesabatı</h3>
+    <p>Göstərilir: neçə cəhd, neçə uğurlu, neçə addım, itki və keyfiyyət.</p>
+    <h3>Zəif yerlər</h3>
+    <ul>
+      <li>gec dərsdə çətin fənn;</li>
+      <li>birinci dərstə idman/musiqi;</li>
+      <li>müəllim/fənn limitinə yaxınlıq;</li>
+      <li>toqquşmalar.</li>
+    </ul>
+    <h3>Sinif və müəllim cədvəli</h3>
+    <p>Sinif seçin — günlər üzrə dərslər, vaxtlar, fənnlər, müəllimlər və otaqlar görünür.
+    Müəllim seçin — həmin müəllimin bütün dərsləri.</p>
+    <h3>Saxlama vəziyyəti</h3>
+    <p>Nəticə ekranında “Saxlama: …” sətri var. Excel/PDF düyməsi ilə saxladıqda yenilənir.</p>
+  </section>
+
+  <section class="card" id="a11">
+    <h2>11. Yoxlama siyahısı</h2>
+    <div class="check"><input type="checkbox"><span>Bütün siniflər siyahıda var (1-A … 11-D).</span></div>
+    <div class="check"><input type="checkbox"><span>Hər sinfin həftəlik dərs sayı plana uyğundur.</span></div>
+    <div class="check"><input type="checkbox"><span>Toqquşma sayı 0-dır.</span></div>
+    <div class="check"><input type="checkbox"><span>Müəllim cədvəlində eyni vaxtda iki dərs yoxdur.</span></div>
+    <div class="check"><input type="checkbox"><span>Birinci dərs qadağası mümkün qədər azdır.</span></div>
+    <div class="check"><input type="checkbox"><span>3-B 26 saatdır; 8, 9, 11-ci siniflər 35 saatdır.</span></div>
+    <div class="check"><input type="checkbox"><span>Zəif yerlər siyahısı oxunub.</span></div>
+    <div class="check"><input type="checkbox"><span>Excel faylı açılır və hər sinif ayrı vərəqdir.</span></div>
+    <div class="check"><input type="checkbox"><span>PDF bütün sinifləri göstərir.</span></div>
+  </section>
+
+  <section class="card" id="a12">
+    <h2>12. Excel və PDF nəticəsi</h2>
+    <h3>Excel</h3>
+    <p><b>Excel yüklə</b> düyməsi <code class="inline">Dərs_cədvəli.xlsx</code> yaradır:</p>
+    <ul>
+      <li><b>Xülasə</b> vərəqi;</li>
+      <li>hər sinif üçün ayrı vərəq;</li>
+      <li><b>İdxal</b> vərəqi — bütün dərslər bir cədvəldə.</li>
+    </ul>
+    <p>Hər sətirdə: gün, dərs, başlanma, bitmə, fənn kodu, fənn adı, müəllim, fəxri ad,
+    elmi dərəcə, otaq.</p>
+    <h3>PDF</h3>
+    <p><b>PDF yüklə</b> bütün siniflər üçün çap pəncərəsi açır. Orada
+    <b>Destination → Save as PDF</b> seçib qovluğu göstərin.</p>
+    <h3>Saxlama yeri</h3>
+    <ul>
+      <li>Chrome/Edge <b>Save As</b> pəncərəsi açırsa, qovluğu siz seçirsiniz.</li>
+      <li>Brauzer dəstəkləmirsə, fayl <b>Downloads</b> qovluğuna düşür.</li>
+      <li>PDF üçün çap pəncərəsində qovluğu seçirsiniz.</li>
+    </ul>
+    <div class="note"><b>Hazır_cədvəl:</b> brauzer avtomatik ora yazmır. Komanda sətri ilə:
+    <code class="inline">python3 Generator/cedvel_yarat.py --ad "Məktəb adı" --cixis "/qovluq" --yeniden</code>.</div>
+  </section>
+
+  <section class="card" id="a13">
+    <h2>13. Plan və 2 nömrəli əlavə</h2>
+    <p>Layihə Nazirliyin <b>07.08.2026 tarixli 3-29/3-2-428F/2026 nömrəli əmrinin
+    2 nömrəli əlavəsi</b> əsasında işləyir.</p>
+    <table>
+      <thead><tr><th>Sinif</th><th>Həftəlik saat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>23</td></tr><tr><td>2</td><td>24</td></tr><tr><td>3</td><td>26</td></tr>
+        <tr><td>4</td><td>26</td></tr><tr><td>5</td><td>27</td></tr><tr><td>6</td><td>30</td></tr>
+        <tr><td>7</td><td>33</td></tr><tr><td>8</td><td>35</td></tr><tr><td>9</td><td>35</td></tr>
+        <tr><td>10</td><td>34</td></tr><tr><td>11</td><td>35</td></tr>
+      </tbody>
+    </table>
+    <p><code class="inline">AZD</code> (Tədris dili) və <code class="inline">AZD2</code>
+    (Azərbaycan dili — dövlət dili kimi) ayrı fənnlərdir. 3-B-də 9 + 2 = 11 dil saatı,
+    ümumi 26 saatdır. 2 nömrəli əlavədə <code class="inline">LEZ</code> yoxdur.</p>
+    <div class="warn">8, 9 və 11-ci siniflərdə 35 saat = 5 gün × 7 dərs. Bu, tam yükdür; axtarış
+    uzun çəkə bilər. Müəllim/otaq əlavə etmədən əvvəl resurs məsləhətini oxuyun.</div>
+  </section>
+
+  <section class="card" id="a14">
+    <h2>14. Avtomatik komanda sətri (əlavə)</h2>
+    <p>Tətbiqin brauzer hissəsi əsasdır. Komanda sətri yalnız toplu Excel üçün lazımdır.</p>
+    <div class="box"><div class="bar"><span>Terminal — Python</span><button class="copy">Kopyala</button></div><pre>
+cd ~/Məktəb_ERP_Yeni
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 Generator/cedvel_yarat.py --ad "Məktəb adı" --cixis "/qovluq" --yeniden
+</pre></div>
+    <div class="note"><b>Homebrew xətası:</b> “externally-managed-environment” görürsünüzsə,
+    <code class="inline">--break-system-packages</code> işlətməyin; yuxarıdakı kimi <code class="inline">.venv</code> yaradın.</div>
+    <p>Plan müqayisəsi:</p>
+    <div class="box"><div class="bar"><span>Terminal — plan</span><button class="copy">Kopyala</button></div><pre>
+python3 Generator/plan_muqayise.py
+</pre></div>
+  </section>
+
+  <section class="card" id="a15">
+    <h2>15. Səhvlər və tez-tez verilən suallar</h2>
+    <details open><summary>XLSX faylı açılmır</summary><p>Brauzerin interneti yoxdursa, Excel-də CSV UTF-8 kimi saxlayıb yükləyin.</p></details>
+    <details><summary>Fayl “YÜKLƏNMƏDİ” yazır</summary><p>Mesajdakı səbəbi oxuyun: sütun, təkrar identifikator, saat və ya istinad səhvidir. Düzəldib yenidən yükləyin.</p></details>
+    <details><summary>3-B üçün “Həll tapılmadı”</summary><p>Əvvəlcə ibtidai sinif gündəlik limitinin 7 olduğunu yoxlayın. 26 saat 5×5=25-ə sığmır, 5×7=35-ə sığır. AZD limitini 1 etməyin.</p></details>
+    <details><summary>Nəticə panelləri görünmür</summary><p>Səhifəni Cmd+Shift+R ilə yeniləyin. Köhnə versiya yüklənmiş ola bilər; GitHub-dan yeni ZIP götürün.</p></details>
+    <details><summary>Müəllim və otaq sayı dəyişmir</summary><p>Onlar Excel-dən gəlir. Müvəqqəti əlavə üçün paneldəki “Yeni müəllim” və “Əlavə otaq” sahələrindən istifadə edin; qalıcı dəyişiklik üçün Excel-i yeniləyin.</p></details>
+    <details><summary>Yenə də həll alınmır</summary><p>Resurs məsləhətini oxuyun: müəllim, otaq, sinif limiti, yoxsa axtarış limiti. Axtarış cəhdini/addımı artırın; “Yumşalt və yenidən sına” düyməsini sınayın.</p></details>
+    <details><summary>Plan fərqi var</summary><p>12 Nazirliyin, 13 məktəbin planıdır. Fərqlər ekranda göstərilir; məktəb öz planını düzəldib yenidən yükləyə bilər.</p></details>
+    <details><summary>Məlumat GitHub-a gedirmi?</summary><p>Nümunə məlumatlar gedir. Real şagird/valideyn məlumatını açıq repoya yazmayın.</p></details>
+  </section>
+
+  <section class="card" id="a16">
+    <h2>16. Təhlükəsizlik və məxfilik</h2>
+    <ul>
+      <li>Şagird və valideyn şəxsi məlumatlarını repoya yerləşdirməyin.</li>
+      <li>Real məktəb məlumatları üçün ayrıca private repo və ya şifrələnmiş qovluq istifadə edin.</li>
+      <li>Müəllim telefonları yalnız cədvəl qurmaq üçün istifadə olunur.</li>
+      <li><code class="inline">.env</code>, token, parol və <code class="inline">.venv</code> repoya daxil edilmir.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="a17">
+    <h2>17. Sözlük</h2>
+    <table>
+      <thead><tr><th>Söz</th><th>Mənası</th></tr></thead>
+      <tbody>
+        <tr><td>Sinif-fənn</td><td>Hansı sinifdə hansı fənin neçə saat keçiləcəyi</td></tr>
+        <tr><td>Toqquşma</td><td>Eyni vaxtda iki dərsin eyni müəllim/otaq/sinifə düşməsi</td></tr>
+        <tr><td>İtki</td><td>Yumşaq qaydaların pozulmasının balı; aşağı olması yaxşıdır</td></tr>
+        <tr><td>Cəhd</td><td>Proqramın cədvəli fərqli təsadüfi başlanğıcla sınamağı</td></tr>
+        <tr><td>Addım</td><td>Axtarışda yoxlanılan vəziyyət sayı</td></tr>
+        <tr><td>2 nömrəli əlavə</td><td>Nazirliyin 2026–2027 tədris planı (Azərbaycan dili)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>Məktəb dərs cədvəli · Tətbiqin şərhi · 2026</footer>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const pre = btn.closest('.box').querySelector('pre');
+    try {
+      await navigator.clipboard.writeText(pre.innerText);
+      const old = btn.textContent; btn.textContent = 'Kopyalandı ✓';
+      setTimeout(() => btn.textContent = old, 1500);
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Seçildi — ⌘/Ctrl+C';
+      setTimeout(() => btn.textContent = 'Kopyala', 2000);
+    }
+  });
+});
+</script>
+</body>
+</html>

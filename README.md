@@ -1,5 +1,7 @@
 # Məktəb Dərs Cədvəli
 
+**Tam tətbiq şərhi:** [Tətpiqin_şərhi.html](Tətpiqin_şərhi.html)
+
 Bu layihə bir məktəbin dərs cədvəlini **Excel faylları əsasında** qurmaq üçün hazırdır.
 Məktəbin katibəsi ilkin Excel-ləri verir; direktor, müavin və ya zavuç brauzerdə
 tətbiqi açıb cədvəli qurur, yoxlayır və Excel kimi ixrac edir.
