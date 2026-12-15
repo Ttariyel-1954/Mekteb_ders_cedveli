@@ -159,12 +159,37 @@ Nəticədə:
 
 ### Addım 8. Yoxlayın və ixrac edin
 
-- **Excel yüklə** — `Dərs_cədvəli.xlsx`;
-- **CSV yüklə**;
-- **Çap / PDF**.
+- **Excel yüklə** — `Dərs_cədvəli.xlsx`; brauzer imkan verirsə **saxlama yerini seçirsiniz**;
+- **PDF yüklə** — bütün siniflər üçün çap/PDF pəncərəsi açılır, orada “Save as PDF” və qovluq seçirsiniz;
+- **CSV yüklə**.
 
-Excel faylında hər sinif üçün ayrı vərəq var və məktəbin elektron
-cədvəl formatına idxal üçün nəzərdə tutulub.
+### Çıxışda nə var?
+
+Hər dərs sətri üçün:
+
+- sinif otağının nömrəsi;
+- fənn kodu və fənn adı;
+- dərsin başlama və bitmə vaxtı;
+- müəllimin adı, soyadı;
+- fəxri adı;
+- elmi dərəcəsi;
+- gün və dərs nömrəsi.
+
+Excel faylında:
+
+- `Xülasə` vərəqi;
+- hər sinif üçün ayrı vərəq;
+- `İdxal` vərəqi (bütün dərslər bir cədvəldə).
+
+Dərs vaxtları parametrlər panelindən dəyişdirilir:
+
+- dərsin başlanğıcı (default `08:30`);
+- dərs müddəti (default `45` dəqiqə);
+- fasilə (default `10` dəqiqə).
+
+**Saxlama yeri:** Chrome/Edge `showSaveFilePicker` dəstəkləyirsə, Excel üçün
+qovluğu siz seçirsiniz. Dəstəklənmirsə, fayl brauzerin `Downloads` qovluğuna düşür.
+PDF üçün çap pəncərəsində `Save as PDF` və istədiyiniz qovluğu seçin.
 
 ---
 
@@ -296,6 +321,14 @@ Hazır_cədvəl/<məktəb_adı>/
 ├── Dərs_cədvəli.csv
 ├── hesabat.json
 └── README.md
+```
+
+Brauzer interfeysindən yüklədiyiniz Excel/PDF `Hazır_cədvəl` qovluğuna
+avtomatik yazılmır; onlar seçdiyiniz qovluğa və ya `Downloads`-a düşür.
+Komanda sətri ilə yazmaq üçün `--cixis` istifadə edin:
+
+```bash
+python3 Generator/cedvel_yarat.py --ad "Məktəb adı" --cixis "/istədiyiniz/qovluq" --yeniden
 ```
 
 Plan müqayisəsi:

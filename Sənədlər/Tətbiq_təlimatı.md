@@ -135,9 +135,9 @@ Nəticədə:
 
 ## 6. İxrac edin
 
-- **Excel yüklə** — məktəb formatlı `Dərs_cədvəli.xlsx`.
+- **Excel yüklə** — `Dərs_cədvəli.xlsx`; saxlanacaq qovluğu seçə bilərsiniz.
 - **CSV yüklə** — maşın oxunaqlı.
-- **Çap / PDF** — məktəb üçün.
+- **PDF yüklə** — bütün siniflər üçün çap/PDF; orada `Save as PDF` seçin.
 
 ## 7. Avtomatik Excel nəticəsi
 

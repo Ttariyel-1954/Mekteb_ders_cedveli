@@ -191,6 +191,9 @@ td small{color:var(--muted)}
       </div>
       <div class="fields">
         <label>Gündəlik dərs (V–XI) <input id="globalDaily" type="number" min="1" max="8" value="7"></label>
+        <label>Dərsin başlanğıcı <input id="lessonStart" type="time" value="08:30"></label>
+        <label>Dərs müddəti (dəq) <input id="lessonMinutes" type="number" min="30" max="60" value="45"></label>
+        <label>Fasilə (dəq) <input id="breakMinutes" type="number" min="0" max="30" value="10"></label>
         <label>Axtarış cəhdi <input id="searchAttempts" type="number" min="1" max="40" value="10"></label>
         <label>Addım limiti <input id="searchSteps" type="number" min="10000" max="3000000" step="10000" value="600000"></label>
         <label style="justify-content:end"><span><input id="bestOf" type="checkbox" checked> Ən yaxşı variantı seç</span></label>
@@ -208,6 +211,8 @@ td small{color:var(--muted)}
         <label style="justify-content:end"><span><button class="btn ghost" id="btnApplyRooms" type="button">Otaqları tətbiq et</button></span></label>
         <label>Yeni müəllim adı <input id="extraTeacherAd" type="text" placeholder="Ad"></label>
         <label>Soyadı <input id="extraTeacherSoyad" type="text" placeholder="Soyad"></label>
+        <label>Fəxri adı <input id="extraTeacherFexri" type="text" placeholder="varsa"></label>
+        <label>Elmi dərəcəsi <input id="extraTeacherElmi" type="text" placeholder="varsa"></label>
         <label>Fənn <select id="extraTeacherSubject"></select></label>
         <label>Sinif <select id="extraTeacherClass"></select></label>
         <label style="justify-content:end"><span><button class="btn ghost" id="btnAddTeacher" type="button">Müəllimi əlavə et</button></span></label>
@@ -362,6 +367,10 @@ td small{color:var(--muted)}
     muellimler.forEach(r => teachers.set(r.telefon, {
       phone: r.telefon,
       name: `${r.ad || ""} ${r.soyad || ""}`.trim() || r.telefon,
+      ad: r.ad || "",
+      soyad: r.soyad || "",
+      fexri: r.fexri_ad || "",
+      elmi: r.elmi_derece || "",
     }));
 
     const subjects = new Map();
@@ -431,6 +440,9 @@ td small{color:var(--muted)}
       maxDailyByClass,
       teacherMax: 6,
       teacherMaxByPhone: teacherMax,
+      lessonStart: "08:30",
+      lessonMinutes: 45,
+      breakMinutes: 10,
       maxSameSubjectDay: 2,
       firstBan: ["FIT", "MUS"],
       lastPrefer: ["FIT", "MUS", "TSI", "TEX"],
@@ -1008,6 +1020,9 @@ td small{color:var(--muted)}
   function syncGeneral() {
     CFG.teacherMax = +$("teacherMax").value || 6;
     CFG.maxSameSubjectDay = +$("maxSame").value || 2;
+    CFG.lessonStart = $("lessonStart").value || "08:30";
+    CFG.lessonMinutes = +$("lessonMinutes").value || 45;
+    CFG.breakMinutes = Math.max(0, +$("breakMinutes").value || 0);
     CFG.enforceFirst = $("enforceFirst").checked;
     CFG.firstBan = [...$("firstBan").querySelectorAll("input:checked")].map(x => x.value);
     CFG.lastPrefer = [...$("lastPrefer").querySelectorAll("input:checked")].map(x => x.value);
@@ -1198,8 +1213,8 @@ td small{color:var(--muted)}
         </div>
         <div class="toolbar">
           <button class="btn primary" id="btnExcel">Excel yüklə</button>
+          <button class="btn ghost" id="btnPDF">PDF yüklə</button>
           <button class="btn ghost" id="btnExport">CSV yüklə</button>
-          <button class="btn ghost" onclick="window.print()">Çap / PDF</button>
           <span class="muted">Sinif və müəllim üzrə yoxlayın.</span>
         </div>
         ${STATS.firstViolations ? `<div class="hint warn"><b>Diqqət:</b> ${STATS.firstViolations} dərs birinci saatda idman/musiqidir. Bu, yumşaq qaydadır; müəllim/otaq məhdudiyyəti səbəbindən qalır.</div>` : ""}
@@ -1224,6 +1239,7 @@ td small{color:var(--muted)}
     $("teacherPick").innerHTML = teachers.map(t => `<option value="${esc(t.phone)}">${esc(t.name)} — ${esc(t.phone)}</option>`).join("");
     $("teacherPick").addEventListener("change", renderTeacherTable);
     $("btnExcel").addEventListener("click", exportExcel);
+    $("btnPDF").addEventListener("click", exportPDF);
     $("btnExport").addEventListener("click", exportCSV);
     renderClassGrid();
     renderTeacherTable();
@@ -1258,6 +1274,21 @@ td small{color:var(--muted)}
       <b>Kritik yerlər:</b> ${critical.length ? critical.join(" · ") : "sərt qayda pozuntusu yoxdur"}`;
   }
 
+  function fmtMin(x) {
+    const h = Math.floor(x / 60), m = x % 60;
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+  }
+
+  function lessonTimes() {
+    const parts = String(CFG.lessonStart || "08:30").split(":").map(Number);
+    let cur = (parts[0] || 8) * 60 + (parts[1] || 30);
+    const dur = +CFG.lessonMinutes || 45, br = Math.max(0, +CFG.breakMinutes || 0);
+    return Array.from({ length: SLOTS }, () => {
+      const o = { start: fmtMin(cur), end: fmtMin(cur + dur) };
+      cur += dur + br; return o;
+    });
+  }
+
   function renderClassGrid() {
     const cls = $("classPick").value;
     const rows = SCHEDULE.filter(x => x.sinif === cls);
@@ -1269,7 +1300,9 @@ td small{color:var(--muted)}
         const x = rows.find(r => r.gun === d && r.ders === s);
         if (x) {
           const t = MODEL.teachers.get(x.muellim);
-          html += `<td class="cell"><b>${esc(x.fen)}</b><br><small>${esc(t ? t.name : x.muellim)}</small><br><small>${esc(x.muellim)}</small><br><small>${esc(x.otaq)}</small></td>`;
+          const tm = lessonTimes()[s - 1] || { start: "", end: "" };
+          const fname = MODEL.subjects.get(x.fen) || x.fen;
+          html += `<td class="cell"><small>${esc(tm.start)}–${esc(tm.end)}</small><br><b>${esc(fname)}</b><br><small>${esc(t ? t.name : x.muellim)}</small><br><small>${esc(t?.fexri || "")} ${esc(t?.elmi || "")}</small><br><small>Otaq: ${esc(x.otaq)}</small></td>`;
         } else {
           html += `<td class="empty">—</td>`;
         }
@@ -1282,47 +1315,98 @@ td small{color:var(--muted)}
   function renderTeacherTable() {
     const phone = $("teacherPick").value;
     const t = MODEL.teachers.get(phone);
-    if (t) $("teacherTitle").textContent = `— ${t.name} · ${phone}`;
+    if (t) $("teacherTitle").textContent = `— ${t.name} · ${t.fexri || ""} ${t.elmi || ""} · ${phone}`;
     const rows = SCHEDULE.filter(x => x.muellim === phone)
       .sort((a, b) => DAYS.indexOf(a.gun) - DAYS.indexOf(b.gun) || a.ders - b.ders);
-    let html = `<table><thead><tr><th>Gün</th><th>Dərs</th><th>Sinif</th><th>Fənn</th><th>Otaq</th></tr></thead><tbody>`;
+    let html = `<table><thead><tr><th>Gün</th><th>Dərs</th><th>Başlanğıc</th><th>Bitmə</th><th>Sinif</th><th>Fənn</th><th>Otaq</th></tr></thead><tbody>`;
     rows.forEach(x => {
-      html += `<tr><td>${esc(x.gun)}</td><td>${x.ders}</td><td><b>${esc(x.sinif)}</b></td><td>${esc(x.fen)}</td><td>${esc(x.otaq)}</td></tr>`;
+      const tm = lessonTimes()[x.ders - 1] || { start: "", end: "" };
+      html += `<tr><td>${esc(x.gun)}</td><td>${x.ders}</td><td>${esc(tm.start)}</td><td>${esc(tm.end)}</td><td><b>${esc(x.sinif)}</b></td><td>${esc(MODEL.subjects.get(x.fen) || x.fen)}</td><td>${esc(x.otaq)}</td></tr>`;
     });
     $("teacherTable").innerHTML = html + `</tbody></table><p class="muted">${rows.length} dərs / həftə</p>`;
   }
 
-  function exportExcel() {
+  async function saveBlob(blob, name, desc, accept) {
+    if (window.showSaveFilePicker) {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: desc, accept }] });
+        const w = await h.createWritable(); await w.write(blob); await w.close(); return;
+      } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function detailRows(cls) {
+    return SCHEDULE.filter(x => x.sinif === cls).sort((a, b) =>
+      DAYS.indexOf(a.gun) - DAYS.indexOf(b.gun) || a.ders - b.ders);
+  }
+
+  async function exportExcel() {
     if (typeof XLSX === "undefined") { alert("Excel yükləmək üçün internet lazımdır."); return; }
     const wb = XLSX.utils.book_new();
     const classes = [...new Set(SCHEDULE.map(x => x.sinif))].sort();
-    const summary = [["Sinif", "Həftəlik saat"]];
+    const summary = [["Sinif", "Həftəlik dərs"]];
     classes.forEach(c => summary.push([c, SCHEDULE.filter(x => x.sinif === c).length]));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summary), "Xülasə");
+    const importRows = [["Sinif","Gün","Dərs","Başlanğıc","Bitmə","Fənn kodu","Fənn","Müəllim","Fəxri ad","Elmi dərəcə","Otaq"]];
     classes.forEach(cls => {
-      const rows = [["Dərs", ...DAYS]];
-      for (let d = 1; d <= 7; d++) {
-        const row = [d];
-        DAYS.forEach(day => {
-          const x = SCHEDULE.find(r => r.sinif === cls && r.gun === day && r.ders === d);
-          row.push(x ? x.fen : "");
-        });
-        rows.push(row);
-      }
+      const rows = [["Gün","Dərs","Başlanğıc","Bitmə","Fənn kodu","Fənn","Müəllim","Fəxri ad","Elmi dərəcə","Otaq"]];
+      detailRows(cls).forEach(x => {
+        const t = MODEL.teachers.get(x.muellim) || {};
+        const tm = lessonTimes()[x.ders - 1] || { start: "", end: "" };
+        rows.push([x.gun, x.ders, tm.start, tm.end, x.fen, MODEL.subjects.get(x.fen) || x.fen,
+                   t.name || x.muellim, t.fexri || "", t.elmi || "", x.otaq]);
+        importRows.push([x.sinif, x.gun, x.ders, tm.start, tm.end, x.fen, MODEL.subjects.get(x.fen) || x.fen,
+                         t.name || x.muellim, t.fexri || "", t.elmi || "", x.otaq]);
+      });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), cls.slice(0, 31));
     });
-    XLSX.writeFile(wb, "Dərs_cədvəli.xlsx");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(importRows), "İdxal");
+    const buf = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    await saveBlob(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }),
+      "Dərs_cədvəli.xlsx", "Excel cədvəli", { "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"] });
   }
 
-  function exportCSV() {
-    const head = "sinif_ad,hefte_gunu,ders_no,fen_kod,muellim_telefon,otaq_ad";
-    const lines = SCHEDULE.map(x => [x.sinif, x.gun, x.ders, x.fen, x.muellim, x.otaq].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-    const blob = new Blob(["\uFEFF" + head + "\n" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "12_ders_cedveli_yeni.csv";
-    a.click();
-    URL.revokeObjectURL(a.href);
+  async function exportCSV() {
+    const head = "sinif_ad,hefte_gunu,ders_no,baslama,bitme,fen_kod,fen_ad,muellim_telefon,muellim_ad,soyad,fexri_ad,elmi_derece,otaq_ad";
+    const lines = SCHEDULE.map(x => {
+      const t = MODEL.teachers.get(x.muellim) || {};
+      const tm = lessonTimes()[x.ders - 1] || { start: "", end: "" };
+      return [x.sinif, x.gun, x.ders, tm.start, tm.end, x.fen, MODEL.subjects.get(x.fen) || x.fen,
+        x.muellim, t.ad || "", t.soyad || "", t.fexri || "", t.elmi || "", x.otaq]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+    });
+    await saveBlob(new Blob(["\uFEFF" + head + "\n" + lines.join("\n")], { type: "text/csv;charset=utf-8" }),
+      "Dərs_cədvəli.csv", "CSV cədvəli", { "text/csv": [".csv"] });
+  }
+
+  function exportPDF() {
+    const classes = [...new Set(SCHEDULE.map(x => x.sinif))].sort();
+    const times = lessonTimes();
+    let body = `<h1>Məktəb dərs cədvəli</h1><p>${MODEL.classes.size} sinif · ${SCHEDULE.length} dərs</p>`;
+    classes.forEach(cls => {
+      body += `<h2>${esc(cls)}</h2><table><thead><tr>
+        <th>Gün</th><th>Dərs</th><th>Başlanğıc</th><th>Bitmə</th><th>Fənn</th><th>Müəllim</th><th>Fəxri ad</th><th>Elmi dərəcə</th><th>Otaq</th>
+        </tr></thead><tbody>`;
+      detailRows(cls).forEach(x => {
+        const t = MODEL.teachers.get(x.muellim) || {};
+        const tm = times[x.ders - 1] || { start: "", end: "" };
+        body += `<tr><td>${esc(x.gun)}</td><td>${x.ders}</td><td>${esc(tm.start)}</td><td>${esc(tm.end)}</td>
+          <td>${esc(MODEL.subjects.get(x.fen) || x.fen)}</td><td>${esc(t.name || x.muellim)}</td>
+          <td>${esc(t.fexri || "")}</td><td>${esc(t.elmi || "")}</td><td>${esc(x.otaq)}</td></tr>`;
+      });
+      body += "</tbody></table>";
+    });
+    const w = window.open("", "_blank");
+    if (!w) { alert("Brauzer pop-up pəncərəsini blokladı. İcazə verin və yenidən cəhd edin."); return; }
+    w.document.open();
+    w.document.write(`<!doctype html><html lang="az"><head><meta charset="utf-8"><title>Dərs cədvəli</title>
+      <style>body{font-family:system-ui,Arial;padding:20px;color:#111}h1{font-size:22px}h2{margin-top:24px;font-size:18px}
+      table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #999;padding:4px;text-align:left}
+      th{background:#eee}@media print{body{padding:0}h2{page-break-before:always}th{background:#ddd}}</style></head><body>${body}</body></html>`);
+    w.document.close(); w.focus();
+    setTimeout(() => w.print(), 600);
   }
 
   // ---------------------------------------------------------------- init
@@ -1364,8 +1448,10 @@ td small{color:var(--muted)}
       let n = 64, phone;
       do { phone = "+994550000" + String(n).padStart(3, "0"); n++; } while (MODEL.teachers.has(phone));
       const name = `${ad} ${soyad}`;
-      DATA.muellimler.push({ telefon: phone, ad, soyad, fenler: MODEL.subjects.get(code) || code });
-      MODEL.teachers.set(phone, { phone, name });
+      DATA.muellimler.push({ telefon: phone, ad, soyad, fenler: MODEL.subjects.get(code) || code,
+        fexri_ad: $("extraTeacherFexri").value.trim(), elmi_derece: $("extraTeacherElmi").value.trim() });
+      MODEL.teachers.set(phone, { phone, name, ad, soyad,
+        fexri: $("extraTeacherFexri").value.trim(), elmi: $("extraTeacherElmi").value.trim() });
       CFG.teacherMaxByPhone[phone] = CFG.teacherMax;
       let assigned = 0;
       for (const c of MODEL.classes.values()) {
