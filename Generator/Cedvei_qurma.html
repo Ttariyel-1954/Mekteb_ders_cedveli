@@ -1311,7 +1311,7 @@ td small{color:var(--muted)}
     const parts = String(CFG.lessonStart || "08:30").split(":").map(Number);
     let cur = (parts[0] || 8) * 60 + (parts[1] || 30);
     const dur = +CFG.lessonMinutes || 45, br = Math.max(0, +CFG.breakMinutes || 0);
-    return Array.from({ length: SLOTS }, () => {
+    return Array.from({ length: CedveiCore.SLOTS || 7 }, () => {
       const o = { start: fmtMin(cur), end: fmtMin(cur + dur) };
       cur += dur + br; return o;
     });
