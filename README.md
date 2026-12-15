@@ -150,6 +150,9 @@ python3 Generator/plan_muqayise.py
 
 Nəticədə:
 
+- **optimallaşdırma hesabatı** — neçə cəhd, neçə addım, uğurlu cəhdlər;
+- **itki funksiyasının nəticəsi** — itki və keyfiyyət balı;
+- **zəif yerlər** — kritik qaydalar və resurs çatışmazlıqları;
 - sinif cədvəli;
 - müəllim cədvəli;
 - toqquşma sayı;

@@ -564,6 +564,7 @@ td small{color:var(--muted)}
     }
 
     const rand = rng(seed);
+    let totalSteps = 0;
     const grid = new Map();
     const classes = [...model.classes.values()].sort((a, b) => b.total - a.total);
     let last = null;
@@ -641,12 +642,13 @@ td small{color:var(--muted)}
       }
 
       const ok = rec(0);
+      totalSteps += steps;
       return ok;
     }
 
     for (const cls of classes) {
       if (!solveClass(cls)) {
-        return { ok: false, reason: `Həll tapılmadı: ${cls.name}`, last };
+        return { ok: false, reason: `Həll tapılmadı: ${cls.name}`, last, steps: totalSteps };
       }
     }
 
@@ -662,25 +664,31 @@ td small{color:var(--muted)}
       }
     }
     schedule.sort((a, b) => a.sinif.localeCompare(b.sinif) || DAYS.indexOf(a.gun) - DAYS.indexOf(b.gun) || a.ders - b.ders);
-    return { ok: true, schedule };
+    return { ok: true, schedule, steps: totalSteps };
   }
 
   function solve(model, cfg, opts = {}) {
     const attempts = opts.attempts || 10;
     const maxSteps = opts.maxSteps || 300000;
-    let last = null, best = null;
+    let last = null, best = null, totalSteps = 0, successful = 0;
     for (let i = 0; i < attempts; i++) {
       const r = solveOnce(model, cfg, 1000 + i * 77, maxSteps);
+      totalSteps += r.steps || 0;
       if (r.ok) {
-        if (!opts.bestOf) return r;
+        successful++;
+        if (!opts.bestOf) { r.metrics = { attempts: i + 1, totalSteps, successful: 1, maxSteps }; return r; }
         const st = stats(model, r.schedule, cfg);
         if (!best || st.quality > best.quality) best = { r, quality: st.quality };
       } else {
         last = r;
       }
     }
-    if (best) return best.r;
-    return { ok: false, reason: last?.reason || "Həll tapılmadı", last: last?.last };
+    if (best) {
+      best.r.metrics = { attempts: attempts, totalSteps, successful, maxSteps, quality: best.quality, loss: 100 - best.quality };
+      return best.r;
+    }
+    return { ok: false, reason: last?.reason || "Həll tapılmadı", last: last?.last,
+      metrics: { attempts: attempts, totalSteps, successful, maxSteps } };
   }
 
   function stats(model, schedule, cfg) {
@@ -1085,6 +1093,8 @@ td small{color:var(--muted)}
     return probs;
   }
 
+  let LAST_METRICS = null, LAST_SAVED = "";
+
   function generate() {
     if (!MODEL) { alert("Əvvəlcə məlumat yükləyin."); return; }
     syncGeneral();
@@ -1116,6 +1126,7 @@ td small{color:var(--muted)}
       }
       SCHEDULE = r.schedule;
       STATS = CedveiCore.stats(MODEL, SCHEDULE, CFG);
+      LAST_METRICS = r.metrics || null;
       renderResults(Date.now() - t);
     }, 60);
   }
@@ -1218,7 +1229,9 @@ td small{color:var(--muted)}
           <span class="muted">Sinif və müəllim üzrə yoxlayın.</span>
         </div>
         ${STATS.firstViolations ? `<div class="hint warn"><b>Diqqət:</b> ${STATS.firstViolations} dərs birinci saatda idman/musiqidir. Bu, yumşaq qaydadır; müəllim/otaq məhdudiyyəti səbəbindən qalır.</div>` : ""}
+        <div class="hint" id="optimizationReport"></div>
         <div class="hint" id="characteristics"></div>
+        <div class="hint" id="saveInfo"></div>
         <div class="grid2">
           <div>
             <h3>Sinif cədvəli</h3>
@@ -1243,8 +1256,23 @@ td small{color:var(--muted)}
     $("btnExport").addEventListener("click", exportCSV);
     renderClassGrid();
     renderTeacherTable();
+    renderOptimization();
     renderCharacteristics();
+    renderSaveInfo();
     $("results").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function renderSaveInfo() {
+    const box = $("saveInfo"); if (!box) return;
+    box.innerHTML = `<b>Saxlama:</b> ${LAST_SAVED ? esc(LAST_SAVED) : "hələ saxlanmayıb"} · Excel/PDF düymələri ilə qovluğu seçə bilərsiniz.`;
+  }
+
+  function renderOptimization() {
+    const box = $("optimizationReport"); if (!box) return;
+    const m = LAST_METRICS || {};
+    const loss = m.loss ?? STATS?.loss ?? 0;
+    box.innerHTML = `<b>Optimallaşdırma hesabatı:</b> ${m.attempts ?? 0} cəhd · ${m.successful ?? 0} uğurlu · ${m.totalSteps ?? 0} addım baxıldı · itki ${Number(loss).toFixed(1)} / keyfiyyət ${Math.round(STATS?.quality ?? 0)} / 100<br>
+      <b>İtki funksiyası:</b> 10×(müəllim/otaq/sinif toqquşması) + 2×birinci dərs qadağası + 0.5×gec dərsdə çətin fənn`;
   }
 
   function renderCharacteristics() {
@@ -1330,11 +1358,13 @@ td small{color:var(--muted)}
     if (window.showSaveFilePicker) {
       try {
         const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: desc, accept }] });
-        const w = await h.createWritable(); await w.write(blob); await w.close(); return;
+        const w = await h.createWritable(); await w.write(blob); await w.close();
+        LAST_SAVED = h.name || name; renderSaveInfo(); return;
       } catch (e) { if (e.name === "AbortError") return; }
     }
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    LAST_SAVED = name + " (Downloads)"; renderSaveInfo();
   }
 
   function detailRows(cls) {
@@ -1406,6 +1436,7 @@ td small{color:var(--muted)}
       table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #999;padding:4px;text-align:left}
       th{background:#eee}@media print{body{padding:0}h2{page-break-before:always}th{background:#ddd}}</style></head><body>${body}</body></html>`);
     w.document.close(); w.focus();
+    LAST_SAVED = "PDF çap pəncərəsi — Save as PDF ilə qovluq seçin"; renderSaveInfo();
     setTimeout(() => w.print(), 600);
   }
 
