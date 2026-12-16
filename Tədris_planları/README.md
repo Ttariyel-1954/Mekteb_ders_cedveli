@@ -1,9 +1,11 @@
 # Tədris planları
 
-- `Nazirlik_2026-2027_tedris_planlari.pdf` — rəsmi planın mətni əsasında
-  hazırlanmış **mətn nüsxəsi**; imzalı orijinal PDF deyil.
-  Orijinal üçün aşağıdakı rəsmi linkə keçin.
-- `nazirlik_tedris_plani_2026_2027.csv` — generatorun oxuduğu rəsmi plan.
+- `Nazirlik_2026-2027_tedris_planlari.pdf` — Nazirliyin rəsmi əmrinin
+  **2 nömrəli əlavəsi** (tədris Azərbaycan dilində) səhifəsidir; rəsmi PDF-dən
+  götürülüb. Tam sənəd və imzalı orijinal üçün aşağıdakı linklərə keçin.
+- `nazirlik_tedris_plani_2026_2027.csv` — generatorun oxuduğu fənn saatları.
+  Rəsmi cədvəldəki **Dərsdənkənar məşğələlər** sətri ayrıdır; generator yalnız
+  fənn saatlarını (`Cəmi`) istifadə edir.
 - `mekteb_tedris_plani.csv` — məktəbin öz planı (müqayisə üçün).
 
 Rəsmi mənbə (Nazirlik əmri):

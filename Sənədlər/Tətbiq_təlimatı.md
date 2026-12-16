@@ -10,7 +10,7 @@ və ya `Generator/index.html`.
 
 ## 2. Məlumatı yükləyin
 
-- **Nümunə məlumatı yüklə** — 40 siniflik hazır model.
+- **Nümunə məlumatı yüklə** — 40 sinif, 64 müəllim, 516 sinif-fənn və 1 131 həftəlik saatlıq hazır model.
 - **Məktəbin qovluğunu seç** — katibənin bütün Excel-ləri bir qovluqdan.
 - və ya ayrı-ayrı 7 Excel seçin:
   - `02_otaglar.xlsx`
@@ -72,11 +72,62 @@ Burada dəyişmək mümkündür:
 - addım limiti;
 - ən yaxşı variant rejimi.
 
-**Əlavə otaq:** say və növ seçib **«Otaqları tətbiq et»** düyməsini basın; cədvəl yenidən qurulur.
+### 2.4. Müəllimlər fənn üzrə
 
-**Yeni müəllim:** ad, soyad, fənn və sinif seçib **«Müəllimi əlavə et»** düyməsini basın. Müəllim həmin fənn üzrə seçilmiş sinifə təyin olunur və cədvəl yenidən qurulur.
+**“Müəllimlər fənn üzrə”** kartında hər fənn üçün ayrıca alt-kart var:
 
-**Otaq və müəllim sayı** Excel fayllarından gəlir; sayı dəyişmək üçün
+- başlıqda `AZD_say=11` kimi müəllim sayı;
+- müəllimlərin adı, soyadı, fəxri adı, elmi dərəcəsi, həftəlik yükü və sinif sayı;
+- **“＋ Müəllim əlavə et”** — ad, soyad, fəxri ad və elmi dərəcə daxil edilir;
+- **“Sil”** — müəllimi həmin fənnin siyahısından çıxarır.
+
+Dəyişiklikdən sonra həmin fənnin dərs təyinatları mövcud müəllimlər arasında
+avtomatik balanslaşdırılır. Müəllim başqa fənlərdə qalırsa, orada qalır;
+heç bir fənndə qalmırsa, siyahıdan tam çıxarılır. Yüksək yükü olan fənn
+qrupları kartın yuxarısındakı “Müəllim yükü” cədvəlində göstərilir. Kartdakı
+müəllim sayları rəsmi planın fənnləri əsasında, hər fənn üçün ayrıca sayılır.
+
+### 2.5. Otaqlar
+
+**“Otaqlar”** kartında otaqlar növünə görə qruplaşdırılır:
+
+- **“İbtidai sinif otaqlarını qur”** — ibtidai siniflər üçün `I-A-sinfi`,
+  `I-B-sinfi`, `II-A-sinfi` ... adlarını yaradır və sinfi həmin otağa bağlayır;
+- **“2 kimya · 2 fizika · 1 biologiya · 1 h/h”** — xüsusi otaq saylarını
+  hədəf həddə gətirir;
+- hər otaq kartındakı **“Sil”** otağı silir; otaq sinfin otağıdırsa, sinif
+  boş başqa sinif otağına keçir. Boş otaq yoxdursa, silmə bloklanır;
+- **“＋ Otaq əlavə et”** — ad, növ, mərtəbə və tutum tələb edir.
+
+I–IV sinifləri öz otaqlarına bağlıdır; onların otaqları ayrılır. V–XI sinifləri
+sabit otağa bağlanmır — onların dərsləri I–IV otaqlarından başqa boş otaqlardan
+dinamik seçilir. Buna görə `06_sinifler.xlsx`-də `otaq_ad` yalnız ibtidai
+siniflərdə doldurulur.
+
+“**Xüsusi otaq tapılmayanda adi sinif otağından istifadə et**” seçimi default
+aktivdir. Tətbiq əvvəlcə xüsusi otağı seçməyə çalışır, çatışmazlıq olarsa dərsi
+adi sinif otağında yerləşdirir. Sərt rejim üçün işarəni söndürün.
+
+Nümunədə 2 kimya, 2 fizika, 1 biologiya və 1 h/h otağı var. Rəsmi plan üzrə
+40 sinif üçün biologiya 44 həftəlik saatdır; 1 otaq həftədə 35 dərs qəbul
+edir. Fallback default aktiv olduğundan nümunə 1 biologiya otağı ilə də qurulur;
+nəzəri minimum 9, solver 11 biologiya dərsi adi sinifdə göstərir; sərt rejimdə
+ikinci biologiya otağı lazımdır.
+
+### 2.6. Tənəffüs diaqramı
+
+**“Dərs vaxtları diaqramı”**nda hər dərsin başlanğıcı/bitməsi və ondan sonrakı
+tənəffüs göstərilir. Tənəffüsü seçdikcə növbəti dərslərin vaxtı avtomatik
+yenilənir; bu seçim Excel/PDF çıxışına da tətbiq olunur.
+
+### 2.7. Plan cədvəli
+
+**“Nazirliyin 2 nömrəli əlavəsi — fənnlər və həftəlik saatlar”** bölməsində
+rəsmi plan fənn × sinif matrisi kimi göstərilir. Rəsmi plan yüklənməyibsə,
+xəbərdarlıq verilir. Müəllim kartlarında həftəlik saatlar məhz bu plan əsasında
+göstərilir.
+
+Otaq və müəllim dəyişiklikləri sessiya üçündür; qalıcı etmək üçün
 `02_otaglar.xlsx` və `04_muellimler.xlsx` fayllarını dəyişib yenidən yükləyin.
 
 Cədvəl tapılmadıqda:
@@ -116,11 +167,11 @@ Hər müəllim üçün:
 
 Hər sinif üçün gündəlik maksimum.
 
-## 4. Cədvəl yaradılsınun
+## 4. Cədvəl yaradılsın
 
 **“Cədvəl yaradılsın”** düyməsi.
 
-Nəticədə:
+Cədvəl üç mərhələdə qurulur: sərbəst sinif cədvəli, min-conflicts tənzimləməsi və yumşaq keyfiyyətin yaxşılaşdırılması. Nəticədə:
 
 - sinif üzrə cədvəl;
 - müəllim üzrə cədvəl;
@@ -164,3 +215,5 @@ idxal üçün nəzərdə tutulub.
 | XLSX açılmır | İnternet yoxdur | Excel-də CSV UTF-8 kimi saxlayın |
 | Sinif yoxdur | Tədris planı yüklənməyib | `12` planını yükləyin |
 | Müəllim görünmür | `04_muellimler` səhvdir | `telefon, ad, soyad` sütunlarını yoxlayın |
+| “Otaq tutumu” xəbərdarlığı | Xüsusi otaq sayı azdır | “Otaqlar” kartından həmin növdə otaq əlavə edin |
+| Müəllim yükü 85%-dən yuxarı | Həmin fənn qrupunda müəllim azdır | “Müəllimlər fənn üzrə” kartından həmin fənnə müəllim əlavə edin |

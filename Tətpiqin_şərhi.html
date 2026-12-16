@@ -194,13 +194,17 @@ start Generator\Cedvei_qurma.html       # Windows
         <tr><td><b>02_otaglar.xlsx</b></td><td><code class="inline">otaq_nomresi, mertebe, teyinat, tutum</code></td><td>Otaq və növ</td></tr>
         <tr><td><b>03_fenler.xlsx</b></td><td><code class="inline">kod, ad</code></td><td>Fənn adları</td></tr>
         <tr><td><b>04_muellimler.xlsx</b></td><td><code class="inline">telefon, ad, soyad, fenler, fexri_ad, elmi_derece</code></td><td>Müəllimlər</td></tr>
-        <tr><td><b>06_sinifler.xlsx</b></td><td><code class="inline">ad, grade, parallel, otaq_ad, növbə</code></td><td>Siniflər və otaqlar</td></tr>
+        <tr><td><b>06_sinifler.xlsx</b></td><td><code class="inline">ad, grade, parallel, otaq_ad, növbə</code></td><td>Siniflər; yalnız I–IV-də otaq_ad</td></tr>
         <tr><td><b>12_tedris_plani_nazirlik.xlsx</b></td><td><code class="inline">sinif, fen_kod, heftelik_saat</code></td><td>Nazirliyin planı</td></tr>
         <tr><td><b>13_mekteb_tedris_plani.xlsx</b></td><td>eyni sütunlar</td><td>Məktəbin planı</td></tr>
       </tbody>
     </table>
     <p><b>11_sinif_fenleri.xlsx</b> ayrıca lazım deyil — müəllim təyinatları plan və
     <code class="inline">04_muellimler</code> əsasında avtomatik yaradılır.</p>
+    <div class="warn"><b>Otaq qaydası:</b> <code class="inline">06_sinifler.xlsx</code>-də
+    <code class="inline">otaq_ad</code> yalnız I–IV siniflərində doldurulur (məsələn
+    <code class="inline">I-A-sinfi</code>). V–XI sinifləri sabit otağa bağlanmır; onların
+    dərsləri ibtidai sinif otaqlarından başqa boş otaqlardan dinamik seçilir.</div>
     <div class="warn"><b>Şagird və valideyn faylları tələb olunmur</b>; serifikasiya balları da
     cədvəl üçün lazım deyil. Yalnız ad, soyad, fənn, fəxri ad və elmi dərəcə saxlanılır.</div>
   </section>
@@ -243,21 +247,45 @@ start Generator\Cedvei_qurma.html       # Windows
         <tr><td>Gündəlik dərs (V–XI)</td><td>Yuxarı siniflər üçün gündə maksimum dərs</td></tr>
         <tr><td>Dərsin başlanğıcı</td><td>Məsələn 08:20</td></tr>
         <tr><td>Dərs müddəti</td><td>Məsələn 45 dəqiqə</td></tr>
-        <tr><td>Fasilələr</td><td>Hər dərsdən sonrakı fasilə: <code class="inline">5,5,5,20,5,5,0</code></td></tr>
+        <tr><td>Tənəffüs diaqramı</td><td>Hər dərsdən sonrakı tənəffüs; cədvəldə seçilir</td></tr>
         <tr><td>Axtarış cəhdi</td><td>Neçə fərqli variant sınanacaq (default 10)</td></tr>
         <tr><td>Addım limiti</td><td>Bir cəhd üçün maksimum axtarış addımı</td></tr>
         <tr><td>Ən yaxşı variantı seç</td><td>Bütün uğurlu cəhdləri müqayisə edir</td></tr>
       </tbody>
     </table>
-    <h3>Əlavə otaq</h3>
-    <p><b>Əlavə otaq sayı</b> və <b>Otaq növü</b> seçib <b>Otaqları tətbiq et</b> düyməsini basın.
-    Cədvəl yenidən qurulur. Növlər: sinif otağı, fizika, kimya, biologiya, informatika, texnologiya,
-    musiqi, idman.</p>
-    <div class="warn">Əlavə otaq yalnız sessiya üçündür. Qalıcı olması üçün
-    <code class="inline">02_otaglar.xlsx</code>-ə əlavə edin.</div>
-    <h3>Yeni müəllim</h3>
-    <p>Ad, soyad, fəxri ad, elmi dərəcə, fənn və sinif seçib <b>Müəllimi əlavə et</b> düyməsini basın.
-    Yeni müəllim seçilmiş sinifdə həmin fənnin saatlarını alır.</p>
+    <h3>Tənəffüs diaqramı</h3>
+    <p><b>Dərs vaxtları diaqramı</b>nda hər dərsin başlanğıcı, bitməsi və ondan sonrakı tənəffüs
+    göstərilir. Tənəffüsü seçdikcə növbəti dərslərin vaxtı avtomatik yenilənir; bu seçim Excel/PDF
+    çıxışına da tətbiq olunur.</p>
+    <h3>Müəllimlər fənn üzrə</h3>
+    <p>Hər fənn üçün ayrıca kart var. Kartın başında <code class="inline">AZD_say=11</code> kimi
+    müəllim sayı, altında ad, soyad, fəxri ad, elmi dərəcə, həftəlik yük və sinif sayı göstərilir.
+    <b>＋ Müəllim əlavə et</b> ilə müəllim əlavə edilir, <b>Sil</b> ilə həmin fənndən çıxarılır.
+    Dəyişiklikdən sonra fənnin dərs təyinatları mövcud müəllimlər arasında avtomatik
+    balanslaşdırılır. Kartın yuxarısındakı “Müəllim yükü” cədvəli yüksək yüklü fənn qruplarını göstərir.</p>
+    <h3>Otaqlar</h3>
+    <p>Otaqlar növünə görə qruplaşdırılır:</p>
+    <ul>
+      <li><b>İbtidai sinif otaqlarını qur</b> — ibtidai siniflər üçün <code class="inline">I-A-sinfi</code>,
+        <code class="inline">I-B-sinfi</code>, <code class="inline">II-A-sinfi</code> ... adlarını yaradır
+        və sinfi həmin otağa bağlayır;</li>
+      <li><b>2 kimya · 2 fizika · 1 biologiya · 1 h/h</b> — xüsusi otaq saylarını hədəf həddə gətirir;</li>
+      <li>hər otaq kartındakı <b>Sil</b> otağı silir; otaq sinfin otağıdırsa, sinif boş başqa sinif
+        otağına keçir. Boş otaq yoxdursa, silmə bloklanır;</li>
+      <li><b>＋ Otaq əlavə et</b> — ad, növ, mərtəbə və tutum tələb edir.</li>
+    </ul>
+    <p>I–IV sinifləri öz otaqlarına bağlıdır. V–XI sinifləri sabit otağa bağlanmır; onlar I–IV
+    otaqlarından başqa boş otaqlardan (ilk növbədə ümumi sinif otaqlarından) dinamik istifadə edirlər.</p>
+    <p>“<b>Xüsusi otaq tapılmayanda adi sinif otağından istifadə et</b>” seçimi default aktivdir.
+    Tətbiq əvvəlcə xüsusi otağı (laboratoriya, idman, musiqi və s.) seçməyə çalışır; çatışmazlıq
+    olarsa dərsi adi sinif otağında yerləşdirir. Sərt rejim üçün işarəni söndürün.</p>
+    <div class="warn">Nümunədə 2 kimya, 2 fizika, 1 biologiya və 1 h/h otağı var. Rəsmi plan üzrə
+    40 sinif üçün biologiya 44 həftəlik saatdır; 1 otaq həftədə 5 × 7 = 35 dərs qəbul edir.
+    Fallback default aktiv olduğundan nümunədə nəzəri minimum 9; solver 11 biologiya dərsi adi sinifdə göstərir.
+    Sərt rejimdə ikinci biologiya otağı lazımdır.</div>
+    <div class="warn">Otaq və müəllim dəyişiklikləri sessiya üçündür; qalıcı etmək üçün
+    <code class="inline">02_otaglar.xlsx</code> və <code class="inline">04_muellimler.xlsx</code>
+    fayllarını yeniləyin.</div>
   </section>
 
   <section class="card step" id="a8" data-n="3">
@@ -275,8 +303,7 @@ start Generator\Cedvei_qurma.html       # Windows
     <h3>Siniflər</h3>
     <p>V–XI siniflər üçün gündəlik maksimum göstərilir. İbtidai siniflər (1–4) üçün bu seçim
     yoxdur; onlara gündəlik limit tətbiq olunmur.</p>
-    <div class="warn"><b>3-cü sinif:</b> 2 nömrəli əlavədə AZD 9, AZD2 2 saatdır; 3-B cəmi 26 saat.
-    Buna görə ibtidai siniflərdə gündəlik limit 7 olmalıdır. <code class="inline">AZD</code> limitini 1 etməyin.</div>
+    <div class="warn"><b>3-cü sinif:</b> 2 nömrəli əlavədə AZD 9 saatdır; 3-B cəmi 24 saatdır (Dərsdənkənar 1 ayrıca). 24 saat 5 gün × 7 = 35-ə sığır. <code class="inline">AZD</code> limitini 1 etməyin.</div>
   </section>
 
   <section class="card step" id="a9" data-n="4">
@@ -292,8 +319,11 @@ start Generator\Cedvei_qurma.html       # Windows
   - birinci dərs qadağası.
 
 Sonra:
-  10 cəhd × 600 000 addım (default)
-  ən aşağı itkili variant seçilir.
+  1) hər sinif üçün sərbəst cədvəl qurulur;
+  2) min-conflicts tənzimləməsi ilə toqquşmalar aradan qaldırılır;
+  3) xüsusi otaqlar mümkün qədər istifadə edilir;
+  4) sərt qaydalar saxlanmaqla yumşaq keyfiyyət yaxşılaşdırılır.
+  10 cəhd × 600 000 addım (default); ən yaxşı nəticə seçilir.
 </pre></div>
     <p>Axtarış uğurlu olarsa cədvəl göstərilir. Uğursuz olarsa “Həll tapılmadı” mesajı və
     <b>resurs məsləhəti</b> göstərilir: müəllim, otaq, sinif və ya axtarış limiti.</p>
@@ -311,7 +341,7 @@ Sonra:
       <li><b>Itki</b> — aşağı olması yaxşıdır.</li>
     </ul>
     <h3>Optimallaşdırma hesabatı</h3>
-    <p>Göstərilir: neçə cəhd, neçə uğurlu, neçə addım, itki və keyfiyyət.</p>
+    <p>Göstərilir: neçə cəhd, neçə uğurlu, neçə addım, metod (tənzimləmə / DFS ehtiyat), itki və keyfiyyət.</p>
     <h3>Zəif yerlər</h3>
     <ul>
       <li>gec dərsdə çətin fənn;</li>
@@ -333,7 +363,7 @@ Sonra:
     <div class="check"><input type="checkbox"><span>Toqquşma sayı 0-dır.</span></div>
     <div class="check"><input type="checkbox"><span>Müəllim cədvəlində eyni vaxtda iki dərs yoxdur.</span></div>
     <div class="check"><input type="checkbox"><span>Birinci dərs qadağası mümkün qədər azdır.</span></div>
-    <div class="check"><input type="checkbox"><span>3-B 26 saatdır; 8, 9, 11-ci siniflər 35 saatdır.</span></div>
+    <div class="check"><input type="checkbox"><span>3-B 24 saatdır; 8-ci 32, 9-cu 33, 11-ci 32 saatdır (Yekun 34/35/34).</span></div>
     <div class="check"><input type="checkbox"><span>Zəif yerlər siyahısı oxunub.</span></div>
     <div class="check"><input type="checkbox"><span>Excel faylı açılır və hər sinif ayrı vərəqdir.</span></div>
     <div class="check"><input type="checkbox"><span>PDF bütün sinifləri göstərir.</span></div>
@@ -368,19 +398,29 @@ Sonra:
     <p>Layihə Nazirliyin <b>07.08.2026 tarixli 3-29/3-2-428F/2026 nömrəli əmrinin
     2 nömrəli əlavəsi</b> əsasında işləyir.</p>
     <table>
-      <thead><tr><th>Sinif</th><th>Həftəlik saat</th></tr></thead>
+      <thead><tr><th>Sinif</th><th>Fənn saatları (Cəmi)</th><th>Dərsdənkənar</th><th>Yekun</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>23</td></tr><tr><td>2</td><td>24</td></tr><tr><td>3</td><td>26</td></tr>
-        <tr><td>4</td><td>26</td></tr><tr><td>5</td><td>27</td></tr><tr><td>6</td><td>30</td></tr>
-        <tr><td>7</td><td>33</td></tr><tr><td>8</td><td>35</td></tr><tr><td>9</td><td>35</td></tr>
-        <tr><td>10</td><td>34</td></tr><tr><td>11</td><td>35</td></tr>
+        <tr><td>1</td><td>22</td><td>1</td><td>23</td></tr>
+        <tr><td>2</td><td>23</td><td>1</td><td>24</td></tr>
+        <tr><td>3</td><td>24</td><td>1</td><td>25</td></tr>
+        <tr><td>4</td><td>24</td><td>1</td><td>25</td></tr>
+        <tr><td>5</td><td>25</td><td>1</td><td>26</td></tr>
+        <tr><td>6</td><td>28</td><td>1</td><td>29</td></tr>
+        <tr><td>7</td><td>31</td><td>1</td><td>32</td></tr>
+        <tr><td>8</td><td>32</td><td>2</td><td>34</td></tr>
+        <tr><td>9</td><td>33</td><td>2</td><td>35</td></tr>
+        <tr><td>10</td><td>32</td><td>2</td><td>34</td></tr>
+        <tr><td>11</td><td>32</td><td>2</td><td>34</td></tr>
       </tbody>
     </table>
-    <p><code class="inline">AZD</code> (Tədris dili) və <code class="inline">AZD2</code>
-    (Azərbaycan dili — dövlət dili kimi) ayrı fənnlərdir. 3-B-də 9 + 2 = 11 dil saatı,
-    ümumi 26 saatdır. 2 nömrəli əlavədə <code class="inline">LEZ</code> yoxdur.</p>
-    <div class="warn">8, 9 və 11-ci siniflərdə 35 saat = 5 gün × 7 dərs. Bu, tam yükdür; axtarış
-    uzun çəkə bilər. Müəllim/otaq əlavə etmədən əvvəl resurs məsləhətini oxuyun.</div>
+    <p>Tətbiq yalnız <b>fənn saatlarını (Cəmi)</b> cədvələ salır. Rəsmi əlavədəki
+    <b>Dərsdənkənar məşğələlər</b> ayrıca sətirdir və dərs cədvəlinə daxil edilmir.</p>
+    <p><code class="inline">AZD</code> — Azərbaycan dili; 2 nömrəli əlavədə 3-cü sinifdə
+    9 saatdır. 3-B-də ümumi 24 saatdır. <code class="inline">AZD2</code> 3 nömrəli
+    (digər dillər) əlavəsindədir; 2 nömrəli əlavədə yoxdur.
+    <code class="inline">LEZ</code> də yoxdur.</p>
+    <div class="warn">8-ci sinif 32, 9-cu 33, 11-ci 32 saatdır (Yekun 34/35/34).
+    5 gün × 7 dərs = 35. Müəllim/otaq əlavə etmədən əvvəl resurs məsləhətini oxuyun.</div>
   </section>
 
   <section class="card" id="a14">
@@ -405,9 +445,10 @@ python3 Generator/plan_muqayise.py
     <h2>15. Səhvlər və tez-tez verilən suallar</h2>
     <details open><summary>XLSX faylı açılmır</summary><p>Brauzerin interneti yoxdursa, Excel-də CSV UTF-8 kimi saxlayıb yükləyin.</p></details>
     <details><summary>Fayl “YÜKLƏNMƏDİ” yazır</summary><p>Mesajdakı səbəbi oxuyun: sütun, təkrar identifikator, saat və ya istinad səhvidir. Düzəldib yenidən yükləyin.</p></details>
-    <details><summary>3-B üçün “Həll tapılmadı”</summary><p>Əvvəlcə ibtidai sinif gündəlik limitinin 7 olduğunu yoxlayın. 26 saat 5×5=25-ə sığmır, 5×7=35-ə sığır. AZD limitini 1 etməyin.</p></details>
+    <details><summary>3-B üçün “Həll tapılmadı”</summary><p>3-B 24 saatdır; 5 gün × 7 = 35-ə sığır. Əsas səbəb müəllim/otaq resursu və ya sinif limitidir. AZD limitini 1 etməyin.</p></details>
     <details><summary>Nəticə panelləri görünmür</summary><p>Səhifəni Cmd+Shift+R ilə yeniləyin. Köhnə versiya yüklənmiş ola bilər; GitHub-dan yeni ZIP götürün.</p></details>
-    <details><summary>Müəllim və otaq sayı dəyişmir</summary><p>Onlar Excel-dən gəlir. Müvəqqəti əlavə üçün paneldəki “Yeni müəllim” və “Əlavə otaq” sahələrindən istifadə edin; qalıcı dəyişiklik üçün Excel-i yeniləyin.</p></details>
+    <details><summary>Müəllim və otaq sayını necə dəyişim?</summary><p>Onlar Excel-dən gəlir, amma tətbiqdə “Müəllimlər fənn üzrə” və “Otaqlar” kartlarından sessiya içində dəyişdirilə bilər. Qalıcı dəyişiklik üçün <code class="inline">02_otaglar.xlsx</code> / <code class="inline">04_muellimler.xlsx</code> fayllarını yeniləyin.</p></details>
+    <details><summary>Nümunədə 1 biologiya otağı ilə cədvəl qurulurmu?</summary><p>Bəli. Fallback rejimi aktiv olduqda cədvəl qurulur; nəzəri minimum 9, nümunə yoxlamasında 11 biologiya dərsi adi sinifdə, qalanı laboratoriyada olur. Sərt rejim üçün fallback seçimini söndürün; o zaman ikinci biologiya otağı lazımdır.</p></details>
     <details><summary>Yenə də həll alınmır</summary><p>Resurs məsləhətini oxuyun: müəllim, otaq, sinif limiti, yoxsa axtarış limiti. Axtarış cəhdini/addımı artırın; “Yumşalt və yenidən sına” düyməsini sınayın.</p></details>
     <details><summary>Plan fərqi var</summary><p>12 Nazirliyin, 13 məktəbin planıdır. Fərqlər ekranda göstərilir; məktəb öz planını düzəldib yenidən yükləyə bilər.</p></details>
     <details><summary>Məlumat GitHub-a gedirmi?</summary><p>Nümunə məlumatlar gedir. Real şagird/valideyn məlumatını açıq repoya yazmayın.</p></details>
@@ -462,11 +503,11 @@ python3 Generator/plan_muqayise.py
       <li>Cədvəl qurulmadan əvvəl tədris planının təsdiq olunduğunu yoxlayır.</li>
       <li>Tətbiqi açır və 7 faylın yükləndiyini təsdiqləyir.</li>
       <li>Plan müqayisəsində Azərbaycan dili planı ilə məktəb planının uyğunluğuna baxır.</li>
-      <li>3-cü siniflərdə AZD və AZD2 saatlarını ayrıca yoxlayır.</li>
+      <li>3-cü siniflərdə AZD 9 saatını yoxlayır.</li>
       <li>Müəllimlərin fəxri adı və elmi dərəcəsinin düzgün olduğunu təsdiqləyir.</li>
       <li>Cədvəlin həftəlik dərs yükünün təsdiq olunmuş plana uyğunluğuna baxır.</li>
       <li>Birinci siniflərdə gündəlik limit olmadığını yoxlayır.</li>
-      <li>8, 9 və 11-ci siniflərdə 35 saatın 5 günə bölündüyünü bilir.</li>
+      <li>8-ci 32, 9-cu 33, 11-ci 32 saatın 5 günə bölündüyünü bilir (Yekun 34/35/34).</li>
       <li>8 və 9-cu siniflərdə boş dərs qalmadığını anlayır.</li>
       <li>Müəllim və otaq çatışmazlığı mesajını resurs rəhbərinə ötürür.</li>
       <li>Optimal variantın neçə cəhdlə tapıldığına baxır.</li>
@@ -505,24 +546,21 @@ python3 Generator/plan_muqayise.py
     <table><thead><tr><th>Sahə</th><th>İzah</th><th>Nümunə</th></tr></thead><tbody>
       <tr><td>Sinif</td><td>Cədvəldə iştirak edən siniflərin sayı</td><td>40</td></tr>
       <tr><td>Müəllim</td><td>Müəllimlər faylındakı unikal telefon sayı</td><td>64</td></tr>
-      <tr><td>Otaq</td><td>Otaqlar faylındakı unikal otaq sayı</td><td>62</td></tr>
+      <tr><td>Otaq</td><td>Otaqlar faylındakı unikal otaq sayı</td><td>59</td></tr>
       <tr><td>Həftəlik dərs</td><td>Bütün siniflərin həftəlik saatlarının cəmi</td><td>plan əsasında</td></tr>
       <tr><td>Gün</td><td>Həftədə iş günü sayı</td><td>5</td></tr>
       <tr><td>Gündəlik dərs (V–XI)</td><td>Yuxarı siniflər üçün gündəlik maksimum</td><td>7</td></tr>
       <tr><td>Dərsin başlanğıcı</td><td>Birinci dərsin başlama vaxtı</td><td>08:20</td></tr>
       <tr><td>Dərs müddəti</td><td>Bir dərsin uzunluğu (dəqiqə)</td><td>45</td></tr>
-      <tr><td>Fasilələr</td><td>Hər dərsdən sonrakı fasilələr</td><td>5,5,5,20,5,5,0</td></tr>
+      <tr><td>Tənəffüs diaqramı</td><td>Hər dərsdən sonrakı tənəffüs</td><td>seçilir</td></tr>
+      <tr><td>Xüsusi otaq fallback</td><td>Xüsusi otaq boş deyilsə adi sinif otağından istifadə</td><td>işarəli</td></tr>
       <tr><td>Axtarış cəhdi</td><td>Neçə fərqli başlanğıc sınanacaq</td><td>10</td></tr>
       <tr><td>Addım limiti</td><td>Bir cəhd üçün maksimum addım</td><td>600000</td></tr>
       <tr><td>Ən yaxşı variantı seç</td><td>Bütün uğurlu cəhdləri müqayisə et</td><td>işarəli</td></tr>
-      <tr><td>Əlavə otaq sayı</td><td>Sessiya üçün əlavə otaqların sayı</td><td>0–30</td></tr>
-      <tr><td>Otaq növü</td><td>Əlavə otağın növü</td><td>fizika</td></tr>
-      <tr><td>Yeni müəllim adı</td><td>Əlavə müəllimin adı</td><td>Aysel</td></tr>
-      <tr><td>Yeni müəllim soyadı</td><td>Əlavə müəllimin soyadı</td><td>Quliyeva</td></tr>
+      <tr><td>Müəllimlər fənn üzrə</td><td>Hər fənn üçün müəllim sayı, ad, soyad, titul, elmi dərəcə; əlavə/sil</td><td>AZD_say=11</td></tr>
+      <tr><td>Otaqlar</td><td>Növ üzrə otaqlar; I–IV öz otaqları, V–XI üçün dinamik otaq; əlavə/sil</td><td>I-A-sinfi</td></tr>
       <tr><td>Fəxri ad</td><td>Müəllimin fəxri adı</td><td>Əməkdar müəllim</td></tr>
       <tr><td>Elmi dərəcə</td><td>Müəllimin elmi dərəcəsi</td><td>Fizika üzrə fəlsəfə doktoru</td></tr>
-      <tr><td>Fənn</td><td>Yeni müəllimin tədris edəcəyi fənn</td><td>RIY</td></tr>
-      <tr><td>Sinif</td><td>Yeni müəllimin təyin olunacağı sinif</td><td>3-B</td></tr>
       <tr><td>Müəllim gündəlik maksimum</td><td>Bir müəllimin gündəlik dərs limiti</td><td>6</td></tr>
       <tr><td>Bir fənn gündə maksimum</td><td>Eyni fənnin gündəlik təkrar limiti</td><td>2</td></tr>
       <tr><td>Birinci dərs qadağası</td><td>Birinci dərsdə olmamalı fənlər</td><td>FIT, MUS</td></tr>
@@ -563,30 +601,30 @@ python3 Generator/plan_muqayise.py
       <li><b>Səhv qovluq:</b> Fayllar başqa qovluqdan seçilib.</li>
       <li><b>Köhnə versiya:</b> Brauzer keşi köhnə faylı göstərir.</li>
       <li><b>Panellər görünmür:</b> Səhifəni Cmd+Shift+R ilə yeniləyin.</li>
-      <li><b>Yeni müəllim təyin olunmadı:</b> Seçilmiş sinifdə həmin fənn yoxdur.</li>
+      <li><b>Fənn üçün müəllim yoxdur:</b> Həmin fənnin müəllim siyahısı boşdur; “Müəllimlər fənn üzrə” kartından müəllim əlavə edin.</li>
     </ul>
     <h3>Ətraflı sual-cavab</h3>
     <details><summary>Brauzer tətbiqi üçün Python lazımdır?</summary><p>Xeyr. Tətbiq HTML/JavaScript-dir; yalnız komanda sətri üçün Python lazımdır.</p></details>
     <details><summary>Nə üçün XLSX üçün internet tələb olunur?</summary><p>Brauzer Excel faylını SheetJS kitabxanası ilə oxuyur; kitabxana CDN-dən yüklənir.</p></details>
     <details><summary>İnternet yoxdursa nə etməli?</summary><p>Excel-də CSV UTF-8 kimi saxlayıb faylı CSV kimi yükləyin.</p></details>
-    <details><summary>Nümunə məlumat nədir?</summary><p>Proqramın içində 40 siniflik yoxlama məlumatıdır; real məktəb deyil.</p></details>
+    <details><summary>Nümunə məlumat nədir?</summary><p>Proqramın içində 40 sinif, 64 müəllim və rəsmi plana uyğun 1 131 həftəlik saatlıq yoxlama məlumatıdır; real məktəb deyil.</p></details>
     <details><summary>Real məlumatı necə yükləyirəm?</summary><p>Məktəbin 7 Excel faylını qovluğa qoyub “Məktəbin qovluğunu seç” düyməsini basın.</p></details>
     <details><summary>Fayl niyə yüklənmir?</summary><p>Sütun, təkrar identifikator, saat və ya istinad səhvidir; mesajdakı səbəbi düzəldin.</p></details>
     <details><summary>11_sinif_fenleri niyə yoxdur?</summary><p>Bu fayl plan və müəllimlərdən avtomatik yaradılır; ayrıca lazım deyil.</p></details>
     <details><summary>Planı necə müqayisə edirəm?</summary><p>12 və 13 fayllarını yükləyin; fərqlər avtomatik göstərilir.</p></details>
     <details><summary>Nazirliyin hansı əlavəsi istifadə olunur?</summary><p>07.08.2026 tarixli əmrin 2 nömrəli əlavəsi.</p></details>
     <details><summary>3 nömrəli əlavəni niyə istifadə etmirik?</summary><p>O, başqa dil variantıdır; bu layihə 2 nömrəli Azərbaycan dili planı üçündür.</p></details>
-    <details><summary>3-B neçə saatdır?</summary><p>AZD 9 + AZD2 2 + digər fənlər = 26 saat.</p></details>
-    <details><summary>8-ci sinif neçə saatdır?</summary><p>35 saat.</p></details>
-    <details><summary>9-cu sinif neçə saatdır?</summary><p>35 saat.</p></details>
-    <details><summary>11-ci sinif neçə saatdır?</summary><p>35 saat.</p></details>
-    <details><summary>Niyə 35 saat 5 günə sığır?</summary><p>5 gün × 7 dərs = 35.</p></details>
+    <details><summary>3-B neçə saatdır?</summary><p>AZD 9 + digər fənlər = 24 saat (Yekun 25).</p></details>
+    <details><summary>8-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
+    <details><summary>9-cu sinif neçə saatdır?</summary><p>33 saat (Yekun 35).</p></details>
+    <details><summary>11-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
+    <details><summary>Niyə 32/33 saat 5 günə sığır?</summary><p>5 gün × 7 dərs = 35; ən yüksək 33 (Yekun 35).</p></details>
     <details><summary>İbtidai siniflərdə limit varmı?</summary><p>Xeyr; interfeysdə limit seçimi yoxdur.</p></details>
     <details><summary>AZD limitini 1 etsək?</summary><p>3-cü sinifdə 9 saat 5 günə sığmaz; etməyin.</p></details>
     <details><summary>Müəllim limitini niyə artırım?</summary><p>Yalnız resurs məsləhəti müəllim çatışmazlığı göstərirsə.</p></details>
     <details><summary>Otaq lazımdır, yoxsa müəllim?</summary><p>Nəticə ekranındakı “Resurs məsləhəti” bunu ayrıca göstərir.</p></details>
-    <details><summary>Əlavə otaq qalıcıdır?</summary><p>Xeyr; sessiya üçündür. Qalıcı üçün 02_otaglar.xlsx-i dəyişin.</p></details>
-    <details><summary>Yeni müəllim qalıcıdır?</summary><p>Xeyr; sessiya üçündür. Qalıcı üçün 04_muellimler.xlsx-i dəyişin.</p></details>
+    <details><summary>Otaq dəyişikliyi qalıcıdır?</summary><p>Xeyr; sessiya üçündür. Qalıcı üçün 02_otaglar.xlsx-i dəyişin.</p></details>
+    <details><summary>Müəllim dəyişikliyi qalıcıdır?</summary><p>Xeyr; sessiya üçündür. Qalıcı üçün 04_muellimler.xlsx-i dəyişin.</p></details>
     <details><summary>Cədvəl neçə cəhdlə qurulur?</summary><p>Default 10 cəhd; panelde dəyişdirilir.</p></details>
     <details><summary>Itki nə qədər olmalıdır?</summary><p>Aşağı olması yaxşıdır; 0 ideal, amma yumşaq qaydalar səbəbilə 12.5 kimi ola bilər.</p></details>
     <details><summary>Keyfiyyət 100 nədir?</summary><p>100 − itki.</p></details>
@@ -600,162 +638,157 @@ python3 Generator/plan_muqayise.py
     <h3>Nazirliyin 2 nömrəli əlavəsi — bütün sətirlər</h3>
     <p class="muted">Bu cədvəl plan faylındakı bütün sinif–fənn saatlarını göstərir.</p>
     <table><thead><tr><th>Sinif</th><th>Fənn kodu</th><th>Həftəlik saat</th><th>Sinif cəmi</th></tr></thead><tbody>
-      <tr><td>1</td><td>AZD</td><td>8</td><td>23</td></tr>
-      <tr><td>1</td><td>AZD2</td><td>2</td><td>23</td></tr>
-      <tr><td>1</td><td>XAR</td><td>1</td><td>23</td></tr>
-      <tr><td>1</td><td>RIY</td><td>5</td><td>23</td></tr>
-      <tr><td>1</td><td>INF</td><td>1</td><td>23</td></tr>
-      <tr><td>1</td><td>HAY</td><td>1</td><td>23</td></tr>
-      <tr><td>1</td><td>TEX</td><td>1</td><td>23</td></tr>
-      <tr><td>1</td><td>TSI</td><td>1</td><td>23</td></tr>
-      <tr><td>1</td><td>MUS</td><td>1</td><td>23</td></tr>
-      <tr><td>1</td><td>FIT</td><td>2</td><td>23</td></tr>
-      <tr><td>2</td><td>AZD</td><td>9</td><td>24</td></tr>
-      <tr><td>2</td><td>AZD2</td><td>2</td><td>24</td></tr>
-      <tr><td>2</td><td>XAR</td><td>1</td><td>24</td></tr>
-      <tr><td>2</td><td>RIY</td><td>5</td><td>24</td></tr>
-      <tr><td>2</td><td>INF</td><td>1</td><td>24</td></tr>
-      <tr><td>2</td><td>HAY</td><td>1</td><td>24</td></tr>
-      <tr><td>2</td><td>TEX</td><td>1</td><td>24</td></tr>
-      <tr><td>2</td><td>TSI</td><td>1</td><td>24</td></tr>
-      <tr><td>2</td><td>MUS</td><td>1</td><td>24</td></tr>
-      <tr><td>2</td><td>FIT</td><td>2</td><td>24</td></tr>
-      <tr><td>3</td><td>AZD</td><td>9</td><td>26</td></tr>
-      <tr><td>3</td><td>AZD2</td><td>2</td><td>26</td></tr>
-      <tr><td>3</td><td>XAR</td><td>1</td><td>26</td></tr>
-      <tr><td>3</td><td>RIY</td><td>5</td><td>26</td></tr>
-      <tr><td>3</td><td>INF</td><td>1</td><td>26</td></tr>
-      <tr><td>3</td><td>HAY</td><td>2</td><td>26</td></tr>
-      <tr><td>3</td><td>TEX</td><td>2</td><td>26</td></tr>
-      <tr><td>3</td><td>TSI</td><td>1</td><td>26</td></tr>
-      <tr><td>3</td><td>MUS</td><td>1</td><td>26</td></tr>
-      <tr><td>3</td><td>FIT</td><td>2</td><td>26</td></tr>
-      <tr><td>4</td><td>AZD</td><td>9</td><td>26</td></tr>
-      <tr><td>4</td><td>AZD2</td><td>2</td><td>26</td></tr>
-      <tr><td>4</td><td>XAR</td><td>1</td><td>26</td></tr>
-      <tr><td>4</td><td>RIY</td><td>5</td><td>26</td></tr>
-      <tr><td>4</td><td>INF</td><td>1</td><td>26</td></tr>
-      <tr><td>4</td><td>HAY</td><td>2</td><td>26</td></tr>
-      <tr><td>4</td><td>TEX</td><td>2</td><td>26</td></tr>
-      <tr><td>4</td><td>TSI</td><td>1</td><td>26</td></tr>
-      <tr><td>4</td><td>MUS</td><td>1</td><td>26</td></tr>
-      <tr><td>4</td><td>FIT</td><td>2</td><td>26</td></tr>
-      <tr><td>5</td><td>AZD</td><td>5</td><td>27</td></tr>
-      <tr><td>5</td><td>EDB</td><td>2</td><td>27</td></tr>
-      <tr><td>5</td><td>AZD2</td><td>3</td><td>27</td></tr>
-      <tr><td>5</td><td>XAR</td><td>2</td><td>27</td></tr>
-      <tr><td>5</td><td>RIY</td><td>5</td><td>27</td></tr>
-      <tr><td>5</td><td>INF</td><td>1</td><td>27</td></tr>
-      <tr><td>5</td><td>ATA</td><td>2</td><td>27</td></tr>
-      <tr><td>5</td><td>TEB</td><td>2</td><td>27</td></tr>
-      <tr><td>5</td><td>TEX</td><td>1</td><td>27</td></tr>
-      <tr><td>5</td><td>TSI</td><td>1</td><td>27</td></tr>
-      <tr><td>5</td><td>MUS</td><td>1</td><td>27</td></tr>
-      <tr><td>5</td><td>FIT</td><td>2</td><td>27</td></tr>
-      <tr><td>6</td><td>AZD</td><td>4</td><td>30</td></tr>
-      <tr><td>6</td><td>EDB</td><td>2</td><td>30</td></tr>
-      <tr><td>6</td><td>AZD2</td><td>3</td><td>30</td></tr>
-      <tr><td>6</td><td>XAR</td><td>3</td><td>30</td></tr>
-      <tr><td>6</td><td>RIY</td><td>5</td><td>30</td></tr>
-      <tr><td>6</td><td>INF</td><td>1</td><td>30</td></tr>
-      <tr><td>6</td><td>ATA</td><td>1</td><td>30</td></tr>
-      <tr><td>6</td><td>UMT</td><td>1</td><td>30</td></tr>
-      <tr><td>6</td><td>COG</td><td>2</td><td>30</td></tr>
-      <tr><td>6</td><td>TEB</td><td>3</td><td>30</td></tr>
-      <tr><td>6</td><td>TEX</td><td>1</td><td>30</td></tr>
-      <tr><td>6</td><td>TSI</td><td>1</td><td>30</td></tr>
-      <tr><td>6</td><td>MUS</td><td>1</td><td>30</td></tr>
-      <tr><td>6</td><td>FIT</td><td>2</td><td>30</td></tr>
-      <tr><td>7</td><td>AZD</td><td>4</td><td>33</td></tr>
-      <tr><td>7</td><td>EDB</td><td>2</td><td>33</td></tr>
-      <tr><td>7</td><td>AZD2</td><td>3</td><td>33</td></tr>
-      <tr><td>7</td><td>XAR</td><td>3</td><td>33</td></tr>
-      <tr><td>7</td><td>RIY</td><td>5</td><td>33</td></tr>
-      <tr><td>7</td><td>INF</td><td>1</td><td>33</td></tr>
-      <tr><td>7</td><td>ATA</td><td>1</td><td>33</td></tr>
-      <tr><td>7</td><td>UMT</td><td>1</td><td>33</td></tr>
-      <tr><td>7</td><td>FIZ</td><td>2</td><td>33</td></tr>
-      <tr><td>7</td><td>KIM</td><td>2</td><td>33</td></tr>
-      <tr><td>7</td><td>BIO</td><td>2</td><td>33</td></tr>
-      <tr><td>7</td><td>COG</td><td>2</td><td>33</td></tr>
-      <tr><td>7</td><td>TEX</td><td>1</td><td>33</td></tr>
-      <tr><td>7</td><td>TSI</td><td>1</td><td>33</td></tr>
-      <tr><td>7</td><td>MUS</td><td>1</td><td>33</td></tr>
-      <tr><td>7</td><td>FIT</td><td>2</td><td>33</td></tr>
-      <tr><td>8</td><td>AZD</td><td>3</td><td>35</td></tr>
-      <tr><td>8</td><td>EDB</td><td>2</td><td>35</td></tr>
-      <tr><td>8</td><td>AZD2</td><td>4</td><td>35</td></tr>
-      <tr><td>8</td><td>XAR</td><td>3</td><td>35</td></tr>
-      <tr><td>8</td><td>RIY</td><td>5</td><td>35</td></tr>
-      <tr><td>8</td><td>INF</td><td>1</td><td>35</td></tr>
-      <tr><td>8</td><td>ATA</td><td>2</td><td>35</td></tr>
-      <tr><td>8</td><td>UMT</td><td>1</td><td>35</td></tr>
-      <tr><td>8</td><td>FIZ</td><td>2</td><td>35</td></tr>
-      <tr><td>8</td><td>KIM</td><td>2</td><td>35</td></tr>
-      <tr><td>8</td><td>BIO</td><td>3</td><td>35</td></tr>
-      <tr><td>8</td><td>COG</td><td>2</td><td>35</td></tr>
-      <tr><td>8</td><td>TEX</td><td>1</td><td>35</td></tr>
-      <tr><td>8</td><td>TSI</td><td>1</td><td>35</td></tr>
-      <tr><td>8</td><td>MUS</td><td>1</td><td>35</td></tr>
-      <tr><td>8</td><td>FIT</td><td>2</td><td>35</td></tr>
-      <tr><td>9</td><td>AZD</td><td>3</td><td>35</td></tr>
-      <tr><td>9</td><td>EDB</td><td>2</td><td>35</td></tr>
-      <tr><td>9</td><td>AZD2</td><td>3</td><td>35</td></tr>
-      <tr><td>9</td><td>XAR</td><td>3</td><td>35</td></tr>
-      <tr><td>9</td><td>RIY</td><td>5</td><td>35</td></tr>
-      <tr><td>9</td><td>INF</td><td>1</td><td>35</td></tr>
-      <tr><td>9</td><td>ATA</td><td>2</td><td>35</td></tr>
-      <tr><td>9</td><td>UMT</td><td>1</td><td>35</td></tr>
-      <tr><td>9</td><td>FIZ</td><td>3</td><td>35</td></tr>
-      <tr><td>9</td><td>KIM</td><td>3</td><td>35</td></tr>
-      <tr><td>9</td><td>BIO</td><td>2</td><td>35</td></tr>
-      <tr><td>9</td><td>COG</td><td>2</td><td>35</td></tr>
-      <tr><td>9</td><td>TEX</td><td>1</td><td>35</td></tr>
-      <tr><td>9</td><td>TSI</td><td>1</td><td>35</td></tr>
-      <tr><td>9</td><td>MUS</td><td>1</td><td>35</td></tr>
-      <tr><td>9</td><td>FIT</td><td>2</td><td>35</td></tr>
-      <tr><td>10</td><td>AZD</td><td>3</td><td>34</td></tr>
-      <tr><td>10</td><td>EDB</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>AZD2</td><td>3</td><td>34</td></tr>
-      <tr><td>10</td><td>XAR</td><td>4</td><td>34</td></tr>
-      <tr><td>10</td><td>RIY</td><td>5</td><td>34</td></tr>
-      <tr><td>10</td><td>INF</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>ATA</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>UMT</td><td>1</td><td>34</td></tr>
-      <tr><td>10</td><td>FIZ</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>KIM</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>BIO</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>COG</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>FIT</td><td>2</td><td>34</td></tr>
-      <tr><td>10</td><td>CAH</td><td>2</td><td>34</td></tr>
-      <tr><td>11</td><td>AZD</td><td>3</td><td>35</td></tr>
-      <tr><td>11</td><td>EDB</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>AZD2</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>XAR</td><td>4</td><td>35</td></tr>
-      <tr><td>11</td><td>IXAR</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>RIY</td><td>5</td><td>35</td></tr>
-      <tr><td>11</td><td>INF</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>ATA</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>UMT</td><td>1</td><td>35</td></tr>
-      <tr><td>11</td><td>FIZ</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>KIM</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>BIO</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>COG</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>FIT</td><td>2</td><td>35</td></tr>
-      <tr><td>11</td><td>CAH</td><td>2</td><td>35</td></tr>
+      <tr><td>1</td><td>AZD</td><td>8</td><td>22</td></tr>
+      <tr><td>1</td><td>XAR</td><td>2</td><td>22</td></tr>
+      <tr><td>1</td><td>RIY</td><td>5</td><td>22</td></tr>
+      <tr><td>1</td><td>INF</td><td>1</td><td>22</td></tr>
+      <tr><td>1</td><td>HAY</td><td>1</td><td>22</td></tr>
+      <tr><td>1</td><td>TEX</td><td>1</td><td>22</td></tr>
+      <tr><td>1</td><td>TSI</td><td>1</td><td>22</td></tr>
+      <tr><td>1</td><td>MUS</td><td>1</td><td>22</td></tr>
+      <tr><td>1</td><td>FIT</td><td>2</td><td>22</td></tr>
+      <tr><td>2</td><td>AZD</td><td>9</td><td>23</td></tr>
+      <tr><td>2</td><td>XAR</td><td>2</td><td>23</td></tr>
+      <tr><td>2</td><td>RIY</td><td>5</td><td>23</td></tr>
+      <tr><td>2</td><td>INF</td><td>1</td><td>23</td></tr>
+      <tr><td>2</td><td>HAY</td><td>1</td><td>23</td></tr>
+      <tr><td>2</td><td>TEX</td><td>1</td><td>23</td></tr>
+      <tr><td>2</td><td>TSI</td><td>1</td><td>23</td></tr>
+      <tr><td>2</td><td>MUS</td><td>1</td><td>23</td></tr>
+      <tr><td>2</td><td>FIT</td><td>2</td><td>23</td></tr>
+      <tr><td>3</td><td>AZD</td><td>9</td><td>24</td></tr>
+      <tr><td>3</td><td>XAR</td><td>1</td><td>24</td></tr>
+      <tr><td>3</td><td>RIY</td><td>5</td><td>24</td></tr>
+      <tr><td>3</td><td>INF</td><td>1</td><td>24</td></tr>
+      <tr><td>3</td><td>HAY</td><td>2</td><td>24</td></tr>
+      <tr><td>3</td><td>TEX</td><td>2</td><td>24</td></tr>
+      <tr><td>3</td><td>TSI</td><td>1</td><td>24</td></tr>
+      <tr><td>3</td><td>MUS</td><td>1</td><td>24</td></tr>
+      <tr><td>3</td><td>FIT</td><td>2</td><td>24</td></tr>
+      <tr><td>4</td><td>AZD</td><td>9</td><td>24</td></tr>
+      <tr><td>4</td><td>XAR</td><td>1</td><td>24</td></tr>
+      <tr><td>4</td><td>RIY</td><td>5</td><td>24</td></tr>
+      <tr><td>4</td><td>INF</td><td>1</td><td>24</td></tr>
+      <tr><td>4</td><td>HAY</td><td>2</td><td>24</td></tr>
+      <tr><td>4</td><td>TEX</td><td>2</td><td>24</td></tr>
+      <tr><td>4</td><td>TSI</td><td>1</td><td>24</td></tr>
+      <tr><td>4</td><td>MUS</td><td>1</td><td>24</td></tr>
+      <tr><td>4</td><td>FIT</td><td>2</td><td>24</td></tr>
+      <tr><td>5</td><td>AZD</td><td>5</td><td>25</td></tr>
+      <tr><td>5</td><td>EDB</td><td>2</td><td>25</td></tr>
+      <tr><td>5</td><td>XAR</td><td>2</td><td>25</td></tr>
+      <tr><td>5</td><td>IXAR</td><td>1</td><td>25</td></tr>
+      <tr><td>5</td><td>RIY</td><td>5</td><td>25</td></tr>
+      <tr><td>5</td><td>INF</td><td>1</td><td>25</td></tr>
+      <tr><td>5</td><td>ATA</td><td>2</td><td>25</td></tr>
+      <tr><td>5</td><td>TEB</td><td>2</td><td>25</td></tr>
+      <tr><td>5</td><td>TEX</td><td>1</td><td>25</td></tr>
+      <tr><td>5</td><td>TSI</td><td>1</td><td>25</td></tr>
+      <tr><td>5</td><td>MUS</td><td>1</td><td>25</td></tr>
+      <tr><td>5</td><td>FIT</td><td>2</td><td>25</td></tr>
+      <tr><td>6</td><td>AZD</td><td>4</td><td>28</td></tr>
+      <tr><td>6</td><td>EDB</td><td>2</td><td>28</td></tr>
+      <tr><td>6</td><td>XAR</td><td>3</td><td>28</td></tr>
+      <tr><td>6</td><td>IXAR</td><td>1</td><td>28</td></tr>
+      <tr><td>6</td><td>RIY</td><td>5</td><td>28</td></tr>
+      <tr><td>6</td><td>INF</td><td>1</td><td>28</td></tr>
+      <tr><td>6</td><td>ATA</td><td>1</td><td>28</td></tr>
+      <tr><td>6</td><td>UMT</td><td>1</td><td>28</td></tr>
+      <tr><td>6</td><td>COG</td><td>2</td><td>28</td></tr>
+      <tr><td>6</td><td>TEB</td><td>3</td><td>28</td></tr>
+      <tr><td>6</td><td>TEX</td><td>1</td><td>28</td></tr>
+      <tr><td>6</td><td>TSI</td><td>1</td><td>28</td></tr>
+      <tr><td>6</td><td>MUS</td><td>1</td><td>28</td></tr>
+      <tr><td>6</td><td>FIT</td><td>2</td><td>28</td></tr>
+      <tr><td>7</td><td>AZD</td><td>4</td><td>31</td></tr>
+      <tr><td>7</td><td>EDB</td><td>2</td><td>31</td></tr>
+      <tr><td>7</td><td>XAR</td><td>3</td><td>31</td></tr>
+      <tr><td>7</td><td>IXAR</td><td>1</td><td>31</td></tr>
+      <tr><td>7</td><td>RIY</td><td>5</td><td>31</td></tr>
+      <tr><td>7</td><td>INF</td><td>1</td><td>31</td></tr>
+      <tr><td>7</td><td>ATA</td><td>1</td><td>31</td></tr>
+      <tr><td>7</td><td>UMT</td><td>1</td><td>31</td></tr>
+      <tr><td>7</td><td>FIZ</td><td>2</td><td>31</td></tr>
+      <tr><td>7</td><td>KIM</td><td>2</td><td>31</td></tr>
+      <tr><td>7</td><td>BIO</td><td>2</td><td>31</td></tr>
+      <tr><td>7</td><td>COG</td><td>2</td><td>31</td></tr>
+      <tr><td>7</td><td>TEX</td><td>1</td><td>31</td></tr>
+      <tr><td>7</td><td>TSI</td><td>1</td><td>31</td></tr>
+      <tr><td>7</td><td>MUS</td><td>1</td><td>31</td></tr>
+      <tr><td>7</td><td>FIT</td><td>2</td><td>31</td></tr>
+      <tr><td>8</td><td>AZD</td><td>3</td><td>32</td></tr>
+      <tr><td>8</td><td>EDB</td><td>2</td><td>32</td></tr>
+      <tr><td>8</td><td>XAR</td><td>3</td><td>32</td></tr>
+      <tr><td>8</td><td>IXAR</td><td>1</td><td>32</td></tr>
+      <tr><td>8</td><td>RIY</td><td>5</td><td>32</td></tr>
+      <tr><td>8</td><td>INF</td><td>1</td><td>32</td></tr>
+      <tr><td>8</td><td>ATA</td><td>2</td><td>32</td></tr>
+      <tr><td>8</td><td>UMT</td><td>1</td><td>32</td></tr>
+      <tr><td>8</td><td>FIZ</td><td>2</td><td>32</td></tr>
+      <tr><td>8</td><td>KIM</td><td>2</td><td>32</td></tr>
+      <tr><td>8</td><td>BIO</td><td>3</td><td>32</td></tr>
+      <tr><td>8</td><td>COG</td><td>2</td><td>32</td></tr>
+      <tr><td>8</td><td>TEX</td><td>1</td><td>32</td></tr>
+      <tr><td>8</td><td>TSI</td><td>1</td><td>32</td></tr>
+      <tr><td>8</td><td>MUS</td><td>1</td><td>32</td></tr>
+      <tr><td>8</td><td>FIT</td><td>2</td><td>32</td></tr>
+      <tr><td>9</td><td>AZD</td><td>3</td><td>33</td></tr>
+      <tr><td>9</td><td>EDB</td><td>2</td><td>33</td></tr>
+      <tr><td>9</td><td>XAR</td><td>3</td><td>33</td></tr>
+      <tr><td>9</td><td>IXAR</td><td>1</td><td>33</td></tr>
+      <tr><td>9</td><td>RIY</td><td>5</td><td>33</td></tr>
+      <tr><td>9</td><td>INF</td><td>1</td><td>33</td></tr>
+      <tr><td>9</td><td>ATA</td><td>2</td><td>33</td></tr>
+      <tr><td>9</td><td>UMT</td><td>1</td><td>33</td></tr>
+      <tr><td>9</td><td>FIZ</td><td>3</td><td>33</td></tr>
+      <tr><td>9</td><td>KIM</td><td>3</td><td>33</td></tr>
+      <tr><td>9</td><td>BIO</td><td>2</td><td>33</td></tr>
+      <tr><td>9</td><td>COG</td><td>2</td><td>33</td></tr>
+      <tr><td>9</td><td>TEX</td><td>1</td><td>33</td></tr>
+      <tr><td>9</td><td>TSI</td><td>1</td><td>33</td></tr>
+      <tr><td>9</td><td>MUS</td><td>1</td><td>33</td></tr>
+      <tr><td>9</td><td>FIT</td><td>2</td><td>33</td></tr>
+      <tr><td>10</td><td>AZD</td><td>3</td><td>32</td></tr>
+      <tr><td>10</td><td>EDB</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>XAR</td><td>3</td><td>32</td></tr>
+      <tr><td>10</td><td>IXAR</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>RIY</td><td>5</td><td>32</td></tr>
+      <tr><td>10</td><td>INF</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>ATA</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>UMT</td><td>1</td><td>32</td></tr>
+      <tr><td>10</td><td>FIZ</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>KIM</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>BIO</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>COG</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>FIT</td><td>2</td><td>32</td></tr>
+      <tr><td>10</td><td>CAH</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>AZD</td><td>3</td><td>32</td></tr>
+      <tr><td>11</td><td>EDB</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>XAR</td><td>3</td><td>32</td></tr>
+      <tr><td>11</td><td>IXAR</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>RIY</td><td>5</td><td>32</td></tr>
+      <tr><td>11</td><td>INF</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>ATA</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>UMT</td><td>1</td><td>32</td></tr>
+      <tr><td>11</td><td>FIZ</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>KIM</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>BIO</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>COG</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>FIT</td><td>2</td><td>32</td></tr>
+      <tr><td>11</td><td>CAH</td><td>2</td><td>32</td></tr>
     </tbody></table>
     <h3>Nümunə müəllimlər</h3>
     <table><thead><tr><th>Ad</th><th>Soyad</th><th>Fənn</th><th>Fəxri ad</th><th>Elmi dərəcə</th></tr></thead><tbody>
-      <tr><td>Aysel</td><td>Quliyeva</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td>Əməkdar müəllim</td><td>Fizika üzrə fəlsəfə doktoru</td></tr>
-      <tr><td>Günel</td><td>İbrahimova</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Kəmalə</td><td>Abbasova</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Vüqar</td><td>Qasımova</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Rəna</td><td>Cəfərova</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Səmayə</td><td>Süleymanova</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Afaq</td><td>Vəliyeva</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Sevil</td><td>Nəcəfova</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Sevinc</td><td>Həsənli</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
-      <tr><td>Ayan</td><td>Rzayeva</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
+      <tr><td>Aysel</td><td>Quliyeva</td><td>Azərbaycan dili</td><td>Əməkdar müəllim</td><td>Fizika üzrə fəlsəfə doktoru</td></tr>
+      <tr><td>Günel</td><td>İbrahimova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Kəmalə</td><td>Abbasova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Vüqar</td><td>Qasımova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Rəna</td><td>Cəfərova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Səmayə</td><td>Süleymanova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Afaq</td><td>Vəliyeva</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Sevil</td><td>Nəcəfova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Sevinc</td><td>Həsənli</td><td>Azərbaycan dili</td><td></td><td></td></tr>
+      <tr><td>Ayan</td><td>Rzayeva</td><td>Azərbaycan dili</td><td></td><td></td></tr>
       <tr><td>Səbinə</td><td>Quliyeva</td><td>Xarici dil</td><td></td><td></td></tr>
       <tr><td>Afət</td><td>İbrahimova</td><td>Xarici dil</td><td></td><td></td></tr>
       <tr><td>İlham</td><td>Abbasova</td><td>Xarici dil</td><td></td><td></td></tr>
@@ -809,22 +842,22 @@ python3 Generator/plan_muqayise.py
       <tr><td>Elvin</td><td>Məmmədov</td><td>Biologiya</td><td></td><td></td></tr>
       <tr><td>Rəşad</td><td>Nəbiyev</td><td>Biologiya</td><td></td><td></td></tr>
       <tr><td>Zeynəb</td><td>Rzayeva</td><td>Çağırışaqədərki hazırlıq</td><td></td><td></td></tr>
-      <tr><td>Kamran</td><td>Nəsirov</td><td>Azərbaycan dili, Azərbaycan dili - dövlət dili kimi</td><td></td><td></td></tr>
+      <tr><td>Kamran</td><td>Nəsirov</td><td>Azərbaycan dili</td><td></td><td></td></tr>
     </tbody></table>
     <h3>Nümunə otaqlar</h3>
     <table><thead><tr><th>Nömrə</th><th>Mərtəbə</th><th>Təyinat</th><th>Tutum</th></tr></thead><tbody>
-      <tr><td>101</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>102</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>103</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>104</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>105</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>106</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>107</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>108</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>109</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>110</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>111</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>112</td><td>2</td><td>sinif</td><td>30</td></tr>
+      <tr><td>I-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>I-B-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>I-C-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>II-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>II-B-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>II-C-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>III-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>III-B-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>III-C-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>IV-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
+      <tr><td>IV-B-sinfi</td><td>2</td><td>sinif</td><td>30</td></tr>
+      <tr><td>IV-C-sinfi</td><td>2</td><td>sinif</td><td>30</td></tr>
       <tr><td>113</td><td>2</td><td>sinif</td><td>30</td></tr>
       <tr><td>114</td><td>2</td><td>sinif</td><td>30</td></tr>
       <tr><td>115</td><td>2</td><td>sinif</td><td>30</td></tr>
@@ -855,13 +888,9 @@ python3 Generator/plan_muqayise.py
       <tr><td>140</td><td>4</td><td>sinif</td><td>30</td></tr>
       <tr><td>FIZ-1</td><td>1</td><td>fizika</td><td>30</td></tr>
       <tr><td>FIZ-2</td><td>1</td><td>fizika</td><td>30</td></tr>
-      <tr><td>FIZ-3</td><td>1</td><td>fizika</td><td>30</td></tr>
       <tr><td>KIM-1</td><td>1</td><td>kimya</td><td>30</td></tr>
       <tr><td>KIM-2</td><td>1</td><td>kimya</td><td>30</td></tr>
-      <tr><td>KIM-3</td><td>1</td><td>kimya</td><td>30</td></tr>
       <tr><td>BIO-1</td><td>1</td><td>biologiya</td><td>30</td></tr>
-      <tr><td>BIO-2</td><td>1</td><td>biologiya</td><td>30</td></tr>
-      <tr><td>BIO-3</td><td>1</td><td>biologiya</td><td>30</td></tr>
       <tr><td>INF-1</td><td>1</td><td>informatika</td><td>30</td></tr>
       <tr><td>INF-2</td><td>1</td><td>informatika</td><td>30</td></tr>
       <tr><td>INF-3</td><td>1</td><td>informatika</td><td>30</td></tr>
@@ -875,49 +904,50 @@ python3 Generator/plan_muqayise.py
       <tr><td>FIT-2</td><td>0</td><td>idman</td><td>45</td></tr>
       <tr><td>FIT-3</td><td>0</td><td>idman</td><td>45</td></tr>
       <tr><td>FIT-4</td><td>0</td><td>idman</td><td>45</td></tr>
+      <tr><td>Gənclərin ibtidai h/h otağı</td><td>1</td><td>herbi</td><td>30</td></tr>
     </tbody></table>
-    <h3>Nümunə siniflər</h3>
+<h3>Nümunə siniflər</h3>
     <table><thead><tr><th>Sinif</th><th>Səviyyə</th><th>Otaq</th><th>Növbə</th></tr></thead><tbody>
-      <tr><td>1-A</td><td>1</td><td>101</td><td>I</td></tr>
-      <tr><td>1-B</td><td>1</td><td>102</td><td>I</td></tr>
-      <tr><td>1-C</td><td>1</td><td>103</td><td>I</td></tr>
-      <tr><td>2-A</td><td>2</td><td>104</td><td>I</td></tr>
-      <tr><td>2-B</td><td>2</td><td>105</td><td>I</td></tr>
-      <tr><td>2-C</td><td>2</td><td>106</td><td>I</td></tr>
-      <tr><td>3-A</td><td>3</td><td>107</td><td>I</td></tr>
-      <tr><td>3-B</td><td>3</td><td>108</td><td>I</td></tr>
-      <tr><td>3-C</td><td>3</td><td>109</td><td>I</td></tr>
-      <tr><td>4-A</td><td>4</td><td>110</td><td>I</td></tr>
-      <tr><td>4-B</td><td>4</td><td>111</td><td>I</td></tr>
-      <tr><td>4-C</td><td>4</td><td>112</td><td>I</td></tr>
-      <tr><td>5-A</td><td>5</td><td>113</td><td>I</td></tr>
-      <tr><td>5-B</td><td>5</td><td>114</td><td>I</td></tr>
-      <tr><td>5-C</td><td>5</td><td>115</td><td>I</td></tr>
-      <tr><td>5-D</td><td>5</td><td>116</td><td>I</td></tr>
-      <tr><td>6-A</td><td>6</td><td>117</td><td>I</td></tr>
-      <tr><td>6-B</td><td>6</td><td>118</td><td>I</td></tr>
-      <tr><td>6-C</td><td>6</td><td>119</td><td>I</td></tr>
-      <tr><td>6-D</td><td>6</td><td>120</td><td>I</td></tr>
-      <tr><td>7-A</td><td>7</td><td>121</td><td>I</td></tr>
-      <tr><td>7-B</td><td>7</td><td>122</td><td>I</td></tr>
-      <tr><td>7-C</td><td>7</td><td>123</td><td>I</td></tr>
-      <tr><td>7-D</td><td>7</td><td>124</td><td>I</td></tr>
-      <tr><td>8-A</td><td>8</td><td>125</td><td>I</td></tr>
-      <tr><td>8-B</td><td>8</td><td>126</td><td>I</td></tr>
-      <tr><td>8-C</td><td>8</td><td>127</td><td>I</td></tr>
-      <tr><td>8-D</td><td>8</td><td>128</td><td>I</td></tr>
-      <tr><td>9-A</td><td>9</td><td>129</td><td>I</td></tr>
-      <tr><td>9-B</td><td>9</td><td>130</td><td>I</td></tr>
-      <tr><td>9-C</td><td>9</td><td>131</td><td>I</td></tr>
-      <tr><td>9-D</td><td>9</td><td>132</td><td>I</td></tr>
-      <tr><td>10-A</td><td>10</td><td>133</td><td>I</td></tr>
-      <tr><td>10-B</td><td>10</td><td>134</td><td>I</td></tr>
-      <tr><td>10-C</td><td>10</td><td>135</td><td>I</td></tr>
-      <tr><td>10-D</td><td>10</td><td>136</td><td>I</td></tr>
-      <tr><td>11-A</td><td>11</td><td>137</td><td>I</td></tr>
-      <tr><td>11-B</td><td>11</td><td>138</td><td>I</td></tr>
-      <tr><td>11-C</td><td>11</td><td>139</td><td>I</td></tr>
-      <tr><td>11-D</td><td>11</td><td>140</td><td>I</td></tr>
+      <tr><td>1-A</td><td>1</td><td>I-A-sinfi</td><td>I</td></tr>
+      <tr><td>1-B</td><td>1</td><td>I-B-sinfi</td><td>I</td></tr>
+      <tr><td>1-C</td><td>1</td><td>I-C-sinfi</td><td>I</td></tr>
+      <tr><td>2-A</td><td>2</td><td>II-A-sinfi</td><td>I</td></tr>
+      <tr><td>2-B</td><td>2</td><td>II-B-sinfi</td><td>I</td></tr>
+      <tr><td>2-C</td><td>2</td><td>II-C-sinfi</td><td>I</td></tr>
+      <tr><td>3-A</td><td>3</td><td>III-A-sinfi</td><td>I</td></tr>
+      <tr><td>3-B</td><td>3</td><td>III-B-sinfi</td><td>I</td></tr>
+      <tr><td>3-C</td><td>3</td><td>III-C-sinfi</td><td>I</td></tr>
+      <tr><td>4-A</td><td>4</td><td>IV-A-sinfi</td><td>I</td></tr>
+      <tr><td>4-B</td><td>4</td><td>IV-B-sinfi</td><td>I</td></tr>
+      <tr><td>4-C</td><td>4</td><td>IV-C-sinfi</td><td>I</td></tr>
+      <tr><td>5-A</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>5-B</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>5-C</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>5-D</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>6-A</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>6-B</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>6-C</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>6-D</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>7-A</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>7-B</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>7-C</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>7-D</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>8-A</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>8-B</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>8-C</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>8-D</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>9-A</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>9-B</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>9-C</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>9-D</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>10-A</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>10-B</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>10-C</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>10-D</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>11-A</td><td>11</td><td></td><td>I</td></tr>
+      <tr><td>11-B</td><td>11</td><td></td><td>I</td></tr>
+      <tr><td>11-C</td><td>11</td><td></td><td>I</td></tr>
+      <tr><td>11-D</td><td>11</td><td></td><td>I</td></tr>
     </tbody></table>
     <h3>Əlavə yoxlama siyahısı</h3>
     <div class="check"><input type="checkbox"><span>Faylların adları dəyişdirilməyib.</span></div>
@@ -928,10 +958,10 @@ python3 Generator/plan_muqayise.py
     <div class="check"><input type="checkbox"><span>03-də hər fənn kodu bir dəfə var.</span></div>
     <div class="check"><input type="checkbox"><span>12 və 13 faylları eyni sütunlara malikdir.</span></div>
     <div class="check"><input type="checkbox"><span>Plan fərqi ekranda yoxlanıb.</span></div>
-    <div class="check"><input type="checkbox"><span>AZD və AZD2 ayrıdır.</span></div>
+    <div class="check"><input type="checkbox"><span>AZD2 2 nömrəli əlavədə yoxdur.</span></div>
     <div class="check"><input type="checkbox"><span>LEZ 2 nömrəli əlavədə yoxdur.</span></div>
-    <div class="check"><input type="checkbox"><span>3-B 26 saatdır.</span></div>
-    <div class="check"><input type="checkbox"><span>8, 9, 11-ci siniflər 35 saatdır.</span></div>
+    <div class="check"><input type="checkbox"><span>3-B 24 saatdır (Yekun 25).</span></div>
+    <div class="check"><input type="checkbox"><span>8-ci 32, 9-cu 33, 11-ci 32 saatdır (Yekun 34/35/34).</span></div>
     <div class="check"><input type="checkbox"><span>Sinif gündəlik limiti ibtidai üçün 7-dir.</span></div>
     <div class="check"><input type="checkbox"><span>AZD gündəlik limiti 2-dir.</span></div>
     <div class="check"><input type="checkbox"><span>Müəllim gündəlik limiti 6-dır.</span></div>
@@ -1120,14 +1150,14 @@ python3 Generator/plan_muqayise.py
     </ol></details>
     <details><summary>3-B həlli</summary><ol>
       <li>3-B planını yoxlayın.</li>
-      <li>AZD=9, AZD2=2 yoxlayın.</li>
+      <li>AZD=9 yoxlayın.</li>
       <li>Sinif limitinin 7 olduğunu yoxlayın.</li>
       <li>Cədvəli qurun.</li>
       <li>Müəllim yükünü yoxlayın.</li>
       <li>Nəticəni təsdiqləyin.</li>
     </ol></details>
     <details><summary>8-ci sinif</summary><ol>
-      <li>8-ci sinfin 35 saatını yoxlayın.</li>
+      <li>8-ci sinfin 32 saatını yoxlayın.</li>
       <li>Gündə 7 dərsin planlaşdırıldığını görün.</li>
       <li>Müəllim və otaq resursunu yoxlayın.</li>
       <li>Cədvəli qurun.</li>
@@ -1136,13 +1166,13 @@ python3 Generator/plan_muqayise.py
     <details><summary>Müəllim çatışmazlığı</summary><ol>
       <li>Resurs məsləhətini oxuyun.</li>
       <li>Müəllimin həftəlik yükünü yoxlayın.</li>
-      <li>Yeni müəllim əlavə edin.</li>
+      <li>“Müəllimlər fənn üzrə” kartından həmin fənnə müəllim əlavə edin.</li>
       <li>Cədvəli yenidən qurun.</li>
       <li>Yükü yenidən yoxlayın.</li>
     </ol></details>
     <details><summary>Otaq çatışmazlığı</summary><ol>
       <li>Fənn üçün tələb olunan növü müəyyən edin.</li>
-      <li>Əlavə otaq yaradın.</li>
+      <li>“Otaqlar” kartından həmin növdə otaq əlavə edin.</li>
       <li>Cədvəli yenidən qurun.</li>
       <li>Otaq toqquşmasını yoxlayın.</li>
     </ol></details>
@@ -1174,19 +1204,18 @@ python3 Generator/plan_muqayise.py
     <details><summary>Niyə sertifikasiya balı yoxdur?</summary><p>Sertifikasiya cədvəl qurma qaydası deyil.</p></details>
     <details><summary>Planı hansı fayl saxlayır?</summary><p>12 Nazirliyin, 13 məktəbin planıdır.</p></details>
     <details><summary>Məktəb planı 0 fərqdir?</summary><p>Bəli, 13 düzgün olduqda.</p></details>
-    <details><summary>3-B neçə saatdır?</summary><p>26 saat.</p></details>
+    <details><summary>3-B neçə saatdır?</summary><p>24 saat (Yekun 25).</p></details>
     <details><summary>3-B-də AZD neçə saatdır?</summary><p>9 saat.</p></details>
-    <details><summary>3-B-də AZD2 neçə saatdır?</summary><p>2 saat.</p></details>
-    <details><summary>8-ci sinif neçə saatdır?</summary><p>35 saat.</p></details>
-    <details><summary>9-cu sinif neçə saatdır?</summary><p>35 saat.</p></details>
-    <details><summary>11-ci sinif neçə saatdır?</summary><p>35 saat.</p></details>
-    <details><summary>10-cu sinif neçə saatdır?</summary><p>34 saat.</p></details>
-    <details><summary>6-cı sinif neçə saatdır?</summary><p>30 saat.</p></details>
-    <details><summary>5-ci sinif neçə saatdır?</summary><p>27 saat.</p></details>
-    <details><summary>1-ci sinif neçə saatdır?</summary><p>23 saat.</p></details>
-    <details><summary>2-ci sinif neçə saatdır?</summary><p>24 saat.</p></details>
-    <details><summary>3-cü sinif neçə saatdır?</summary><p>26 saat.</p></details>
-    <details><summary>4-cü sinif neçə saatdır?</summary><p>26 saat.</p></details>
+    <details><summary>8-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
+    <details><summary>9-cu sinif neçə saatdır?</summary><p>33 saat (Yekun 35).</p></details>
+    <details><summary>11-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
+    <details><summary>10-cu sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
+    <details><summary>6-cı sinif neçə saatdır?</summary><p>28 saat (Yekun 29).</p></details>
+    <details><summary>5-ci sinif neçə saatdır?</summary><p>25 saat (Yekun 26).</p></details>
+    <details><summary>1-ci sinif neçə saatdır?</summary><p>22 saat (Yekun 23).</p></details>
+    <details><summary>2-ci sinif neçə saatdır?</summary><p>23 saat (Yekun 24).</p></details>
+    <details><summary>3-cü sinif neçə saatdır?</summary><p>24 saat (Yekun 25).</p></details>
+    <details><summary>4-cü sinif neçə saatdır?</summary><p>24 saat (Yekun 25).</p></details>
     <details><summary>Gündəlik dərs nədir?</summary><p>Günün dərs sayı; V–XI üçün 7.</p></details>
     <details><summary>İbtidai limiti nədir?</summary><p>Yoxdur; 7 kimi işlədilir.</p></details>
     <details><summary>Müəllim limiti nədir?</summary><p>Default 6.</p></details>
@@ -1199,8 +1228,8 @@ python3 Generator/plan_muqayise.py
     <details><summary>Toqquşma nədir?</summary><p>Eyni vaxtda iki dərsin bir resursa düşməsi.</p></details>
     <details><summary>Toqquşma 0 olmalıdır?</summary><p>Bəli.</p></details>
     <details><summary>Birinci dərs qadağası 0 olmalıdır?</summary><p>Yumşaqdır, mümkün qədər az olmalıdır.</p></details>
-    <details><summary>Əlavə otaq qalıcıdır?</summary><p>Xeyr, sessiya üçündür.</p></details>
-    <details><summary>Əlavə müəllim qalıcıdır?</summary><p>Xeyr, sessiya üçündür.</p></details>
+    <details><summary>Otaq dəyişikliyi qalıcıdır?</summary><p>Xeyr, sessiya üçündür.</p></details>
+    <details><summary>Müəllim dəyişikliyi qalıcıdır?</summary><p>Xeyr, sessiya üçündür.</p></details>
     <details><summary>Cədvəl neçə cəhd edir?</summary><p>Default 10.</p></details>
     <details><summary>Ən yaxşı variant nədir?</summary><p>Uğurlu cəhdlərin ən aşağı itkilisini seçir.</p></details>
     <details><summary>Exceldə hər sinif varmı?</summary><p>Bəli, ayrı vərəq.</p></details>
@@ -1220,46 +1249,46 @@ python3 Generator/plan_muqayise.py
     <details><summary>Fayl yüklənmir?</summary><p>Mesajı oxuyub sütun/identifikator/ saatı düzəldin.</p></details>
     <h3>Bütün siniflər</h3>
     <table><thead><tr><th>Sinif</th><th>Səviyyə</th><th>Otaq</th><th>Növbə</th></tr></thead><tbody>
-      <tr><td>1-A</td><td>1</td><td>101</td><td>I</td></tr>
-      <tr><td>1-B</td><td>1</td><td>102</td><td>I</td></tr>
-      <tr><td>1-C</td><td>1</td><td>103</td><td>I</td></tr>
-      <tr><td>2-A</td><td>2</td><td>104</td><td>I</td></tr>
-      <tr><td>2-B</td><td>2</td><td>105</td><td>I</td></tr>
-      <tr><td>2-C</td><td>2</td><td>106</td><td>I</td></tr>
-      <tr><td>3-A</td><td>3</td><td>107</td><td>I</td></tr>
-      <tr><td>3-B</td><td>3</td><td>108</td><td>I</td></tr>
-      <tr><td>3-C</td><td>3</td><td>109</td><td>I</td></tr>
-      <tr><td>4-A</td><td>4</td><td>110</td><td>I</td></tr>
-      <tr><td>4-B</td><td>4</td><td>111</td><td>I</td></tr>
-      <tr><td>4-C</td><td>4</td><td>112</td><td>I</td></tr>
-      <tr><td>5-A</td><td>5</td><td>113</td><td>I</td></tr>
-      <tr><td>5-B</td><td>5</td><td>114</td><td>I</td></tr>
-      <tr><td>5-C</td><td>5</td><td>115</td><td>I</td></tr>
-      <tr><td>5-D</td><td>5</td><td>116</td><td>I</td></tr>
-      <tr><td>6-A</td><td>6</td><td>117</td><td>I</td></tr>
-      <tr><td>6-B</td><td>6</td><td>118</td><td>I</td></tr>
-      <tr><td>6-C</td><td>6</td><td>119</td><td>I</td></tr>
-      <tr><td>6-D</td><td>6</td><td>120</td><td>I</td></tr>
-      <tr><td>7-A</td><td>7</td><td>121</td><td>I</td></tr>
-      <tr><td>7-B</td><td>7</td><td>122</td><td>I</td></tr>
-      <tr><td>7-C</td><td>7</td><td>123</td><td>I</td></tr>
-      <tr><td>7-D</td><td>7</td><td>124</td><td>I</td></tr>
-      <tr><td>8-A</td><td>8</td><td>125</td><td>I</td></tr>
-      <tr><td>8-B</td><td>8</td><td>126</td><td>I</td></tr>
-      <tr><td>8-C</td><td>8</td><td>127</td><td>I</td></tr>
-      <tr><td>8-D</td><td>8</td><td>128</td><td>I</td></tr>
-      <tr><td>9-A</td><td>9</td><td>129</td><td>I</td></tr>
-      <tr><td>9-B</td><td>9</td><td>130</td><td>I</td></tr>
-      <tr><td>9-C</td><td>9</td><td>131</td><td>I</td></tr>
-      <tr><td>9-D</td><td>9</td><td>132</td><td>I</td></tr>
-      <tr><td>10-A</td><td>10</td><td>133</td><td>I</td></tr>
-      <tr><td>10-B</td><td>10</td><td>134</td><td>I</td></tr>
-      <tr><td>10-C</td><td>10</td><td>135</td><td>I</td></tr>
-      <tr><td>10-D</td><td>10</td><td>136</td><td>I</td></tr>
-      <tr><td>11-A</td><td>11</td><td>137</td><td>I</td></tr>
-      <tr><td>11-B</td><td>11</td><td>138</td><td>I</td></tr>
-      <tr><td>11-C</td><td>11</td><td>139</td><td>I</td></tr>
-      <tr><td>11-D</td><td>11</td><td>140</td><td>I</td></tr>
+      <tr><td>1-A</td><td>1</td><td>I-A-sinfi</td><td>I</td></tr>
+      <tr><td>1-B</td><td>1</td><td>I-B-sinfi</td><td>I</td></tr>
+      <tr><td>1-C</td><td>1</td><td>I-C-sinfi</td><td>I</td></tr>
+      <tr><td>2-A</td><td>2</td><td>II-A-sinfi</td><td>I</td></tr>
+      <tr><td>2-B</td><td>2</td><td>II-B-sinfi</td><td>I</td></tr>
+      <tr><td>2-C</td><td>2</td><td>II-C-sinfi</td><td>I</td></tr>
+      <tr><td>3-A</td><td>3</td><td>III-A-sinfi</td><td>I</td></tr>
+      <tr><td>3-B</td><td>3</td><td>III-B-sinfi</td><td>I</td></tr>
+      <tr><td>3-C</td><td>3</td><td>III-C-sinfi</td><td>I</td></tr>
+      <tr><td>4-A</td><td>4</td><td>IV-A-sinfi</td><td>I</td></tr>
+      <tr><td>4-B</td><td>4</td><td>IV-B-sinfi</td><td>I</td></tr>
+      <tr><td>4-C</td><td>4</td><td>IV-C-sinfi</td><td>I</td></tr>
+      <tr><td>5-A</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>5-B</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>5-C</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>5-D</td><td>5</td><td></td><td>I</td></tr>
+      <tr><td>6-A</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>6-B</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>6-C</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>6-D</td><td>6</td><td></td><td>I</td></tr>
+      <tr><td>7-A</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>7-B</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>7-C</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>7-D</td><td>7</td><td></td><td>I</td></tr>
+      <tr><td>8-A</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>8-B</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>8-C</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>8-D</td><td>8</td><td></td><td>I</td></tr>
+      <tr><td>9-A</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>9-B</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>9-C</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>9-D</td><td>9</td><td></td><td>I</td></tr>
+      <tr><td>10-A</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>10-B</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>10-C</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>10-D</td><td>10</td><td></td><td>I</td></tr>
+      <tr><td>11-A</td><td>11</td><td></td><td>I</td></tr>
+      <tr><td>11-B</td><td>11</td><td></td><td>I</td></tr>
+      <tr><td>11-C</td><td>11</td><td></td><td>I</td></tr>
+      <tr><td>11-D</td><td>11</td><td></td><td>I</td></tr>
     </tbody></table>
     <h3>Terminlər (100)</h3>
     <table><thead><tr><th>Termin</th><th>İzah</th></tr></thead><tbody>
@@ -1267,8 +1296,7 @@ python3 Generator/plan_muqayise.py
       <tr><td>Tədris planı</td><td>Sinif-fənn və həftəlik saatların siyahısı</td></tr>
       <tr><td>2 nömrəli əlavə</td><td>Nazirliyin 2026–2027 Azərbaycan dili planı</td></tr>
       <tr><td>3 nömrəli əlavə</td><td>Digər dillər üzrə plan (bu layihədə yox)</td></tr>
-      <tr><td>AZD</td><td>Tədris dili</td></tr>
-      <tr><td>AZD2</td><td>Azərbaycan dili — dövlət dili kimi</td></tr>
+      <tr><td>AZD</td><td>Azərbaycan dili</td></tr>
       <tr><td>LEZ</td><td>Ləzgi dili (2 nömrəli əlavədə yoxdur)</td></tr>
       <tr><td>RIY</td><td>Riyaziyyat</td></tr>
       <tr><td>XAR</td><td>Xarici dil</td></tr>
@@ -1305,6 +1333,7 @@ python3 Generator/plan_muqayise.py
       <tr><td>Optimallaşdırma</td><td>Ən aşağı itkini seçmə</td></tr>
       <tr><td>Best-of</td><td>Uğurlu cəhdlərin ən yaxşısını seçmə</td></tr>
       <tr><td>Random restart</td><td>Fərqli təsadüfi başlanğıclarla təkrar</td></tr>
+      <tr><td>Min-conflicts</td><td>Münaqişələri tədricən azaldan yerli tənzimləmə</td></tr>
       <tr><td>Həll tapılmadı</td><td>Bu cəhdlərdə uyğun variant tapılmadı</td></tr>
       <tr><td>Resurs məsləhəti</td><td>Müəllim/otaq/sinif çatışmazlığı izahı</td></tr>
       <tr><td>Plan fərqi</td><td>12 ilə 13 arasındakı saat fərqi</td></tr>
@@ -1416,24 +1445,24 @@ python3 Generator/plan_muqayise.py
       <li>04_muellimler faylında telefonlar unikaldırmı?</li>
       <li>04-də fəxri ad və elmi dərəcə saxlanılıbmı?</li>
       <li>06_sinifler faylında sinif adları unikaldırmı?</li>
-      <li>06-da otaq_ad doldurulubmu?</li>
+      <li>06-da I–IV siniflərində otaq_ad doldurulubmu, V–XI üçün boşdurmu?</li>
       <li>06-da növbə göstərilibmi?</li>
       <li>12_tedris_plani faylı Nazirliyin planıdırmı?</li>
       <li>13_mekteb_tedris_plani faylı məktəbin planıdırmı?</li>
       <li>12 ilə 13 arasında fərq qalıbmı?</li>
       <li>Fərq 0-dırmı?</li>
-      <li>3-B 26 saatdırmı?</li>
-      <li>8-ci sinif 35 saatdırmı?</li>
-      <li>9-cu sinif 35 saatdırmı?</li>
-      <li>11-ci sinif 35 saatdırmı?</li>
-      <li>1-ci sinif 23 saatdırmı?</li>
-      <li>2-ci sinif 24 saatdırmı?</li>
-      <li>4-cü sinif 26 saatdırmı?</li>
-      <li>5-ci sinif 27 saatdırmı?</li>
-      <li>6-cı sinif 30 saatdırmı?</li>
-      <li>7-ci sinif 33 saatdırmı?</li>
-      <li>10-cu sinif 34 saatdırmı?</li>
-      <li>AZD və AZD2 ayrı fənlərdirmi?</li>
+      <li>3-B 24 saatdırmı?</li>
+      <li>8-ci sinif 32 saatdırmı?</li>
+      <li>9-cu sinif 33 saatdırmı?</li>
+      <li>11-ci sinif 32 saatdırmı?</li>
+      <li>1-ci sinif 22 saatdırmı?</li>
+      <li>2-ci sinif 23 saatdırmı?</li>
+      <li>4-cü sinif 24 saatdırmı?</li>
+      <li>5-ci sinif 25 saatdırmı?</li>
+      <li>6-cı sinif 28 saatdırmı?</li>
+      <li>7-ci sinif 31 saatdırmı?</li>
+      <li>10-cu sinif 32 saatdırmı?</li>
+      <li>AZD2 2 nömrəli əlavədə yoxdurmu?</li>
       <li>LEZ 2 nömrəli əlavədə yoxdurmu?</li>
       <li>Gündəlik dərs 7-dirmi?</li>
       <li>Müəllim limiti 6-dırmı?</li>
@@ -1532,13 +1561,13 @@ python3 Generator/plan_muqayise.py
       <li>Real məlumatı repoya qoymayın.</li>
       <li>Plan fərqini yoxlayın.</li>
       <li>0 fərqi təsdiqləyin.</li>
-      <li>3-B 26 saatdır.</li>
-      <li>8-ci sinif 35 saatdır.</li>
-      <li>9-cu sinif 35 saatdır.</li>
-      <li>11-ci sinif 35 saatdır.</li>
+      <li>3-B 24 saatdır (Yekun 25).</li>
+      <li>8-ci sinif 32 saatdır (Yekun 34).</li>
+      <li>9-cu sinif 33 saatdır (Yekun 35).</li>
+      <li>11-ci sinif 32 saatdır (Yekun 34).</li>
       <li>İbtidai limiti yoxdur.</li>
       <li>AZD limiti 2 qalsın.</li>
-      <li>AZD2 ayrı fənn olsun.</li>
+      <li>AZD2 istifadə etməyin.</li>
       <li>LEZ istifadə etməyin.</li>
       <li>Gündəlik dərs 7 olsun.</li>
       <li>Dərsin başlanğıcı 08:20 olsun.</li>
@@ -1551,8 +1580,8 @@ python3 Generator/plan_muqayise.py
       <li>İtki və keyfiyyəti oxuyun.</li>
       <li>Zəif yerləri oxuyun.</li>
       <li>Resurs məsləhətini oxuyun.</li>
-      <li>Əlavə otaq sessiyadadır.</li>
-      <li>Yeni müəllim sessiyadadır.</li>
+      <li>Otaq dəyişiklikləri sessiyadadır.</li>
+      <li>Müəllim dəyişiklikləri sessiyadadır.</li>
       <li>Qalıcı dəyişikliyi Excel-də edin.</li>
       <li>Excel yüklə ilə saxlayın.</li>
       <li>PDF yüklə ilə saxlayın.</li>

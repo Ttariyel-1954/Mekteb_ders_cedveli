@@ -58,12 +58,17 @@ Fayllar `Gələn_EXSEL/Gələn_EXSEL-lər/` qovluğuna qoyulur.
 | `02_otaglar.xlsx` | Otaq nömrəsi, mərtəbə, təyinat, tutum | `otaq_nomresi, mertebe, teyinat, tutum` |
 | `03_fenler.xlsx` | Fənn kodları və adları | `kod, ad` |
 | `04_muellimler.xlsx` | Müəllimlər | `telefon, ad, soyad, fenler, fexri_ad, elmi_derece` |
-| `06_sinifler.xlsx` | Siniflər, sinif otağı, növbə | `ad, grade, parallel, otaq_ad, növbə` |
+| `06_sinifler.xlsx` | Siniflər, ibtidai sinif otağı, növbə | `ad, grade, parallel, otaq_ad, növbə` |
 | `12_tedris_plani_nazirlik.xlsx` | nazirliyin planı | `sinif, fen_kod, heftelik_saat` |
 | `13_mekteb_tedris_plani.xlsx` | Məktəbin öz planı | eyni sütunlar |
 
 `11_sinif_fenleri.xlsx` ayrıca lazım deyil: müəllim təyinatları plan və
 `04_muellimler` əsasında avtomatik yaradılır.
+
+> **Otaq qaydası:** `06_sinifler.xlsx`-də `otaq_ad` yalnız I–IV siniflərində
+> doldurulur (məsələn `I-A-sinfi`). V–XI sinifləri sabit otağa bağlanmır;
+> `otaq_ad` boş buraxılır. Tətbiq V–XI dərslərini cədvəl qurarkən ibtidai
+> sinif otaqlarından başqa boş otaqlardan dinamik seçir.
 
 **Sertifikasiya balları, şagird və valideyn məlumatı tələb olunmur.**
 
@@ -77,7 +82,7 @@ Fayllar `Gələn_EXSEL/Gələn_EXSEL-lər/` qovluğuna qoyulur.
 
 ### Addım 2. Məlumatı yükləyin
 
-- **“Nümunə məlumatı yüklə”** — 40 siniflik nümunə;
+- **“Nümunə məlumatı yüklə”** — 40 sinif, 64 müəllim, 516 sinif-fənn, 1 131 həftəlik saat (rəsmi plan əsasında);
 - **“Məktəbin qovluğunu seç”** — katibənin bütün Excel-ləri bir qovluqdan;
 - və ya faylları ayrı-ayrı seçin.
 
@@ -117,13 +122,55 @@ Buradan dəyişmək olar:
 - addım limiti;
 - “Ən yaxşı variantı seç”.
 
-**Əlavə otaq:** say və növ seçib **“Otaqları tətbiq et”** basın.
+**Tənəffüs diaqramı:** “Dərs vaxtları diaqramı”nda hər dərsin başlanğıcı, bitməsi
+və ondan sonrakı tənəffüs göstərilir. Tənəffüsü seçdikcə növbəti dərslərin vaxtı
+avtomatik yenilənir və bu seçim Excel/PDF çıxışına da tətbiq olunur.
 
-**Yeni müəllim:** ad, soyad, fənn və sinif seçib **“Müəllimi əlavə et”** basın.
+**Müəllimlər fənn üzrə:** hər fənn üçün ayrıca kart var. Kartın başında
+`AZD_say=11` kimi müəllim sayı, altında ad, soyad, fəxri ad, elmi dərəcə,
+həftəlik yük və sinif sayı göstərilir. “＋ Müəllim əlavə et” forması ilə müəllim
+əlavə edilir, “Sil” düyməsi ilə həmin fənndən çıxarılır. Dəyişiklikdən sonra
+fənnin sinif-fənn təyinatları mövcud müəllimlər arasında avtomatik
+balanslaşdırılır. Silinən müəllim başqa fənlərdə qalırsa, orada qalır; heç bir
+fəndə qalmırsa, müəllim siyahısından tam çıxarılır.
 
-> Otaq və müəllim sayları Excel-dən gəlir. Əlavə otaq/müəllim sessiya
-> üçün yaradılır; qalıcı olması üçün `02_otaglar.xlsx` / `04_muellimler.xlsx`
-> fayllarını dəyişin.
+**Otaqlar:** otaqlar növünə görə qruplaşdırılır. Düymələr:
+
+- **“İbtidai sinif otaqlarını qur”** — hər ibtidai sinif üçün otağı
+  `I-A-sinfi`, `I-B-sinfi`, `II-A-sinfi` və s. adlandırır və sinfi həmin otağa bağlayır.
+- **“2 kimya · 2 fizika · 1 biologiya · 1 h/h”** — xüsusi otaq saylarını
+  standart hədəfə gətirir.
+- Hər otaq kartındakı **“Sil”** otağı silir; otaq bir sinfin otağıdırsa, sinif
+  avtomatik boş başqa sinif otağına keçir. Boş otaq yoxdursa, silmə bloklanır.
+- **“＋ Otaq əlavə et”** ilə ad, növ, mərtəbə və tutum verilir.
+
+**Ibtidai siniflər (I–IV)** öz otaqlarına bağlıdır və həmin otaqlar onlar üçün
+ayrılır. **V–XI sinifləri** sabit otağa bağlanmır; onlar I–IV otaqlarından başqa
+boş otaqlardan (ilk növbədə ümumi sinif otaqlarından) dinamik istifadə edirlər.
+Buna görə cədvəldə V–XI sinfinin otağı dərsdən dərsə dəyişir.
+
+“**Xüsusi otaq tapılmayanda adi sinif otağından istifadə et**” seçimi
+default olaraq aktivdir. Tətbiq əvvəlcə xüsusi otağı (laboratoriya, idman,
+musiqi və s.) yerləşdirməyə çalışır; otaq çatışmazlığı olarsa, dərsi adi
+sinif otağında yerləşdirir. Nəticədə “Otaq istifadəsi” sətri neçə dərsin
+xüsusi otaq əvəzinə adi sinifdə keçdiyini göstərir. Sərt rejim üçün işarəni
+söndürün; onda xüsusi otaq çatışmazlığı cədvəli bloklayır.
+
+Rəsmi plan fənnləri və həftəlik saatları “Nazirliyin 2 nömrəli əlavəsi” plan
+cədvəlində (fənn × sinif) göstərilir; müəllim kartlarında da həmin saatlar
+istifadə olunur.
+
+> Otaq və müəllim dəyişiklikləri sessiya üçündür; qalıcı etmək üçün
+> `02_otaglar.xlsx` / `04_muellimler.xlsx` fayllarını yeniləyin. Otaq çatışmazlığı
+> (məsələn, 1 biologiya otağı ilə 44 həftəlik biologiya saatı) cədvəl qurmadan
+> əvvəl avtomatik xəbərdarlıq kimi göstərilir.
+
+> **Nümunə barədə qeyd:** nümunə məlumatında 2 kimya, 2 fizika, 1 biologiya və
+> 1 h/h otağı var. Rəsmi plan üzrə 40 sinif üçün biologiya 44 həftəlik saatdır;
+> 1 otaq həftədə 5 × 7 = 35 dərs qəbul edir. Fallback rejimi default aktiv
+> olduğundan nümunə 1 biologiya otağı ilə də cədvəl qurur: nəzəri minimum 9 biologiya
+> dərsi adi sinifdədir; solver bu nümunədə 11 biologiya dərsini adi sinifdə göstərir, qalanı laboratoriyada. Sərt rejimdə isə ikinci
+> biologiya otağı tələb olunur.
 
 ### Addım 5. Planı yoxlayın
 
@@ -233,7 +280,7 @@ Düymələr:
 - **Yumşalt və yenidən sına** — müəllim limiti, fənn limiti və birinci dərs
   qadağası yumşaldılır.
 
-Məqsəd **minimum resursla** uyğun cədvəl qurmaqdır. Yeni müəllim/otaq əlavə
+Məqsəd **minimum resursla** uyğun cədvəl qurmaqdır. Müəllim və ya otaq əlavə
 etməzdən əvvəl resurs məsləhətini oxuyun.
 
 ---
@@ -245,27 +292,30 @@ Bu layihə **Elm və Təhsil Nazirliyinin 07.08.2026 tarixli
 
 Rəsmi plan:
 
-| Sinif | Həftəlik saat |
-|---|---:|
-| 1 | 23 |
-| 2 | 24 |
-| 3 | 26 |
-| 4 | 26 |
-| 5 | 27 |
-| 6 | 30 |
-| 7 | 33 |
-| 8 | 35 |
-| 9 | 35 |
-| 10 | 34 |
-| 11 | 35 |
+| Sinif | Fənn saatları (Cəmi) | Dərsdənkənar | Yekun |
+|---|---:|---:|---:|
+| 1 | 22 | 1 | 23 |
+| 2 | 23 | 1 | 24 |
+| 3 | 24 | 1 | 25 |
+| 4 | 24 | 1 | 25 |
+| 5 | 25 | 1 | 26 |
+| 6 | 28 | 1 | 29 |
+| 7 | 31 | 1 | 32 |
+| 8 | 32 | 2 | 34 |
+| 9 | 33 | 2 | 35 |
+| 10 | 32 | 2 | 34 |
+| 11 | 32 | 2 | 34 |
 
-- 3-cü sinifdə `AZD` 9, `AZD2` 2 saatdir.
-- 3-B: **26 saat**.
-- 8, 9, 11-ci siniflər: **35 saat = 5 gün × 7 dərs**.
+Tətbiq yalnız **fənn saatlarını (Cəmi)** cədvələ salır. Rəsmi əlavədəki
+**Dərsdənkənar məşğələlər** ayrıca sətirdir və dərs cədvəlinə daxil edilmir.
+
+- 3-cü sinifdə `AZD` 9; fənn saatlarının cəmi **24** (Yekun 25).
+- 3-B: **24 saat** (Yekun 25).
+- 8-ci: **32**, 9-cu: **33**, 11-ci: **32** (Yekun 34/35/34); 5 gün × 7 = 35.
 - İbtidai siniflərdə gündəlik maksimum seçimi yoxdur.
 - `AZD` üçün gündəlik maksimum **2** qalmalıdır; `1` etsəniz 3-cü sinif
-  riyaziyyat deyil, ana dili saatları sığmaz.
-- `AZD2` ayrı fənn kimi qalmalıdır.
+  ana dili saatları sığmaz.
+- `AZD2` 2 nömrəli əlavədə yoxdur; 3 nömrəli (digər dillər) əlavəsindədir.
 - 2 nömrəli əlavədə `LEZ` yoxdur.
 
 Rəsmi mənbə:
@@ -276,11 +326,19 @@ Rəsmi mənbə:
 
 ## 7. Optimallaşdırma
 
-Solver təsadüfi restartlarla işləyir:
+Cədvəl üç mərhələdə qurulur:
 
-- **10 cəhd** (dəyişdirilə bilər);
-- hər cəhd üçün **itki funksiyası** hesablanır;
-- ən aşağı itki seçilir.
+1. Hər sinif üçün sərbəst cədvəl (müəllim toqquşması olmadan) qurulur.
+2. **Min-conflicts tənzimləməsi** ilə müəllim/otaq/gün toqquşmaları və müəllimin
+   gündəlik limiti qlobal səviyyədə aradan qaldırılır.
+3. Xüsusi otaqlar (laboratoriya, idman, musiqi və s.) mümkün qədər istifadə
+   edilir; fallback rejimində çatışmayan dərslər adi sinfə keçir.
+4. Sərt qaydalar saxlanmaqla yumşaq keyfiyyət yaxşılaşdırılır (çətin fənlərin
+   erkən dərslərə yığılması, fənn üçün seçilmiş saat üstünlüyü və s.).
+
+**10 cəhd** (dəyişdirilə bilər) müxtəlif təsadüfi tənzimləmə yolları sınayır;
+“Ən yaxşı variantı seç” işarəlidirsə, ən yüksək keyfiyyətli nəticə saxlanılır.
+“Addım limiti” hər cəhd üçün tənzimləmə addımlarının üst həddidir.
 
 ```
 itki =
@@ -291,8 +349,9 @@ itki =
 
 `keyfiyyət = 100 − itki`.
 
-Bu, neyroşəbəkə deyil; random-restart + itki minimallaşdırmasıdır. Tam qlobal
-optimal zəmanəti yoxdur, amma cəhdləri artırmaq daha yaxşı nəticə verə bilər.
+Bu, neyroşəbəkə deyil; yoxlama + min-conflicts tənzimləməsi + itki
+minimallaşdırmasıdır. Tam qlobal optimal zəmanəti yoxdur, amma cəhdləri artırmaq
+daha yaxşı nəticə verə bilər.
 
 ---
 
@@ -354,6 +413,15 @@ Plan müqayisəsi:
 python3 Generator/plan_muqayise.py
 ```
 
+Nümunə məlumatını Excel fayllarından və rəsmi tədris planından yenidən yaratmaq:
+
+```bash
+python3 Generator/demo_yenile.py
+```
+
+Bu skript `Generator/Cedvei_qurma.html` içindəki nümunə məlumatını yeniləyir;
+rəsmi planı, sinif-fənn təyinatlarını və müəllim məlumatlarını götürür.
+
 ---
 
 ## 9. Qovluq strukturu
@@ -377,6 +445,7 @@ Mekteb_ders_cedveli/
 │   ├── 02b_cedvel_qur.py
 │   ├── cedvel_yarat.py
 │   ├── plan_muqayise.py
+│   ├── demo_yenile.py
 │   └── qaydalar/
 ├── Hazır_cədvəl/             generator çıxışı
 └── Sənədlər/
@@ -395,15 +464,21 @@ Səbəb mesajını oxuyun: sütun, təkrar identifikator, saat və ya istinad s�
 Düzəldib yenidən yükləyin.
 
 **3-B üçün “Həll tapılmadı” yazır.**
-Əvvəlcə ibtidai sinif gündəlik limitinin **7** olduğunu yoxlayın. 26 saat
-5×5=25-ə sığmır, 5×7=35-ə sığır. `AZD` limitini 1 etməyin.
+3-B 24 saatdır; 5 gün × 7 = 35-ə sığır. `AZD` limitini 1 etməyin.
 
 **Məktəb planı fərqlidir.**
 `12` Nazirliyin, `13` məktəbin planıdır. Fərqlər avtomatik göstərilir.
 
-**Müəllim və otaq sayı niyə dəyişmir?**
-Onlar Excel-dən gəlir. Müvəqqəti əlavə üçün paneldəki “Yeni müəllim” və
-“Əlavə otaq” sahələrindən istifadə edin; qalıcı dəyişiklik üçün Excel-i yeniləyin.
+**Müəllim və otaq sayını necə dəyişim?**
+Onlar Excel-dən gəlir, amma tətbiqdə “Müəllimlər fənn üzrə” və “Otaqlar”
+kartlarından sessiya içində dəyişdirilə bilər. Qalıcı dəyişiklik üçün
+`02_otaglar.xlsx` / `04_muellimler.xlsx` fayllarını yeniləyin.
+
+**Nümunədə 1 biologiya otağı ilə cədvəl qurulurmu?**
+Bəli. “Xüsusi otaq tapılmayanda adi sinif otağından istifadə et” seçimi aktiv
+olduqda nümunə 1 biologiya otağı ilə də cədvəl qurulur; nəzəri minimum 9 biologiya
+dərsi adi sinifdədir; solver bu nümunədə 11 biologiya dərsini adi sinifdə göstərir, qalanı laboratoriya otağında. Sərt rejim üçün seçimi
+söndürün — o zaman ikinci biologiya otağı tələb olunur.
 
 **Məlumatlar GitHub-a gedirmi?**
 Repoda yalnız nümunə məlumatlar var. Real şagird/valideyn məlumatı yazmayın.
