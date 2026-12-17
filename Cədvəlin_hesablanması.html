@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cədvəlin hesablanması — texniki təlimat</title>
+<style>
+:root{
+  --blue:#1d4ed8; --ink:#172033; --muted:#5f6b7f; --line:#d9e2f2; --bg:#f5f8ff;
+  --green:#0f766e; --green-bg:#ecfdf5; --amber:#92400e; --amber-bg:#fffbeb;
+  --red:#b91c1c; --red-bg:#fef2f2; --purple:#6d28d9; --purple-bg:#f5f3ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:17px}
+a{color:var(--blue)}
+code{font-family:Consolas,Menlo,monospace;background:#eef3ff;padding:1px 5px;border-radius:5px;font-size:.92em;word-break:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#172033,#312e81);color:#fff;padding:34px 0 30px}
+.hero .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin-bottom:8px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 10px}
+.hero .lead{font-size:19px;margin:0 0 16px;color:#e0e7ff}
+.hero .small{font-size:14px;color:#c7d2fe;margin:8px 0 0}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{display:inline-block;text-decoration:none;padding:10px 15px;border-radius:10px;font-weight:700;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.1)}
+.btn.primary{background:#fff;color:#172033;border-color:#fff}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 8px 30px rgba(16,42,96,.05)}
+h2{font-size:25px;line-height:1.25;margin:0 0 12px;color:#172033}
+h3{font-size:19px;margin:20px 0 8px;color:#1e3a8a}
+h4{font-size:17px;margin:14px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 12px;padding-left:24px}
+li{margin:5px 0}
+.small{font-size:14px;color:var(--muted)}
+.summary{background:linear-gradient(135deg,#172033,#1e3a8a);color:#fff;border-radius:16px;padding:24px 26px;margin:18px 0}
+.summary h2{color:#fff;margin-top:0}
+.summary a{color:#bfdbfe}
+.summary li{margin:7px 0}
+.summary code{background:rgba(255,255,255,.14);color:#fff}
+.note{background:#f4f8ff;border-left:5px solid var(--blue);padding:12px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.note.green{background:var(--green-bg);border-left-color:var(--green);color:#134e4a}
+.note.amber{background:var(--amber-bg);border-left-color:#d97706;color:#78350f}
+.note.red{background:var(--red-bg);border-left-color:var(--red);color:#7f1d1d}
+.note.purple{background:var(--purple-bg);border-left-color:var(--purple);color:#4c1d95}
+.finding{border-left:5px solid #d97706;background:#fffaf0;border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.finding h3{margin-top:0}
+.proposal{border-left:5px solid var(--green);background:#f4fffb;border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.tag.current{background:#e0ebff;color:#1d4ed8}
+.tag.finding{background:#ffedd5;color:#9a3412}
+.tag.proposal{background:#d1fae5;color:#065f46}
+.tag.warn{background:#fee2e2;color:#991b1b}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15.5px}
+th,td{border:1px solid #dbe4f3;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef4ff;color:#172033;font-weight:700}
+tr:nth-child(even) td{background:#fbfdff}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:14px 0 6px}
+.toc a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:#172033;font-weight:600}
+.toc a:hover{background:#eef5ff}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+pre code{background:transparent;color:inherit;padding:0}
+.formula{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.7;overflow-x:auto}
+.flow{background:#f8faff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;font-family:Consolas,Menlo,monospace;font-size:13.5px;line-height:1.7;overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:#1e3a8a}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px;background:#fff}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}body{font-size:16px}.card{padding:18px}}
+@media print{.hero{padding:18px 0}.btn{display:none}.card{box-shadow:none;break-inside:avoid}.toc{display:none}a{color:#000;text-decoration:none}.summary{background:#fff;color:#000;border:1px solid #000}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Məktəb ERP · Cədvəl studiyası · Texniki sənəd</div>
+    <h1>Cədvəlin hesablanması</h1>
+    <p class="lead">Excel-dən hazır cədvələ: hazırkı alqoritm, dar boğazlar və təkmilləşdirmə təlimatı</p>
+    <p class="small">16 dekabr 2026 · 40 siniflik nümunə üzərində yoxlanılıb · Bu sənəd məktəb rəhbərliyi və texniki komanda üçündür</p>
+    <div class="actions">
+      <a class="btn primary" href="Generator/Cedvei_qurma.html">Tətbiqi aç</a>
+      <a class="btn" href="Tətpiqin_şərhi.html">Sadə təlimat</a>
+      <a class="btn" href="README.md">README</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="summary" id="qisa">
+    <h2>Qısa cavab</h2>
+    <ol>
+      <li><b>Hazırda nə baş verir:</b> Excel → model → hər sinif üçün sərbəst cədvəl → min-conflicts təmir → otaq optimallaşdırması → yumşaq keyfiyyət. Default <b>10 cəhd</b>.</li>
+      <li><b>“10 random” dəqiq deyil:</b> 10 cəhd <b>determinist</b> psevdo-təsadüfi başlanğıclarla işləyir; eyni məlumat və parametrlərlə eyni nəticə alınır. Cəhdlər gün paylanmasını və müəllim təyinatını dəyişmir.</li>
+      <li><b>“İtki” axtarışın birbaşa hədəfi deyil:</b> axtarış müəllim/otaq/gün kostunu azaldır; hesabatdaki itki sonradan ayrıca hesablanır. Otaq fallback-i seçimdə ayrıca prioritetdir.</li>
+      <li><b>Ən böyük dar boğaz:</b> hər sinfin gün üzrə dərs sayı <code>dayCapacities</code> ilə əvvəlcədən təyin olunur. Axtarış yalnız mövcud yuvalar arasında fənnləri dəyişir; gün paylanmasını dəyişmir.</li>
+      <li><b>Nümunə:</b> 1 biologiya otağı, 44 saat, nəzəri minimum 9 sinif otağı fallback-i; solver 11 verir. 50 cəhd də 11 verir. 2 biologiya otağı → 0.</li>
+      <li><b>Gradient descent</b> birbaşa uyğun deyil: qərarlar diskretdir, məhdudiyyətlər məntiqi, itki sıçrayışlıdır. Uyğun metodlar: <b>LNS, Tabu, SA, CP-SAT</b>.</li>
+      <li><b>Əsas təklif:</b> gün paylanmasını sərbəst burax; LNS/Tabu/SA əlavə et; müəllim qrupu tutumunu əvvəlcədən yoxla; CP-SAT-ı ehtiyat variant kimi saxla.</li>
+    </ol>
+  </section>
+
+  <nav class="toc" aria-label="Mündəricat">
+    <a href="#problem">1. Problem və məhdudiyyətlər</a>
+    <a href="#hazirliq">2. Excel-dən sonra hazırlıq</a>
+    <a href="#alqoritm">3. Hazırkı alqoritm addım-addım</a>
+    <a href="#tecrube">4. Təcrübə nəticələri</a>
+    <a href="#bogaz">5. Dar boğazlar</a>
+    <a href="#metodlar">6. Alternativ metodlar</a>
+    <a href="#teklif">7. Təklif etdiyim metod</a>
+    <a href="#prioritet">8. Prioritetlər və test planı</a>
+    <a href="#xerite">9. Kod xəritəsi</a>
+    <a href="#luget">10. Lüğət</a>
+  </nav>
+
+  <section class="card" id="problem">
+    <h2>1. Problem və məhdudiyyətlər</h2>
+    <p>Məktəb dərs cədvəli üç resursu — <b>sinif, müəllim, otaq</b> — 5 gün × 7 dərs = <b>35 vaxt yuvasına</b> yerləşdirməkdir. Hər sinif–fənn cütünün həftəlik saatı, müəllimi və bəzi hallarda tələb olunan otaq növü var.</p>
+    <p>Bu, adi “cədvəl doldurmaq” deyil: eyni vaxtda müəllim, sinif və otaq toqquşması olmamalıdır; müəllim və sinfin gündəlik limitləri, fənnin gündəlik təkrar limiti, bağlı günlər, birinci dərs qadağası, otaq növləri və keyfiyyət üstünlükləri nəzərə alınmalıdır. Riyazi olaraq bu, <b>kombinatoriya məhdudiyyət problemi</b>dir (timetabling / constraint satisfaction).</p>
+
+    <h3>1.1. Sərt və yumşaq məhdudiyyətlər</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Məhdudiyyət</th><th>Növ</th><th>Kodda yoxlama</th><th>Qeyd</th></tr></thead>
+        <tbody>
+          <tr><td>Eyni müəllim eyni vaxtda iki sinifdə</td><td>Sərt</td><td><code>slotCounts</code>, <code>validSwap</code>, <code>swapDelta</code></td><td>Təmir mərhələsinin əsas kostu.</td></tr>
+          <tr><td>Eyni sinif eyni vaxtda iki dərs</td><td>Sərt</td><td>Sinif üçün bir node/yuva</td><td>Yer kuponu sabitdir.</td></tr>
+          <tr><td>Eyni otaq eyni vaxtda iki dərs</td><td>Sərt</td><td>Son yerləşdirmə <code>busy</code></td><td>Axtarışda otaq növü səviyyəsində; konkret otaq sonda verilir.</td></tr>
+          <tr><td>Müəllimin gündəlik maksimumu</td><td>Sərt</td><td><code>dayCounts</code>, <code>canPlace</code></td><td>Preflight yalnız bağlı günlər olduqda həftəlik tutumu yoxlayır.</td></tr>
+          <tr><td>Sinfin gündəlik maksimumu</td><td>Sərt</td><td><code>dayCapacities</code></td><td>Hazırda bu, maksimum deyil, <b>dəqiq gün sayıdır</b>.</td></tr>
+          <tr><td>Bir fənn gündə maksimum 2</td><td>Sərt</td><td><code>canPlace</code>, <code>validSwap</code></td><td>Default 2; dəyişdirilə bilər.</td></tr>
+          <tr><td>Fənnin bağlı günləri</td><td>Sərt</td><td><code>subjectDays</code></td><td>Preflight yalnız bağlı gün varsa saat tutumunu yoxlayır.</td></tr>
+          <tr><td>Müəllimin bağlı günləri</td><td>Sərt</td><td><code>teacherDays</code></td><td>Preflight həftəlik tutumu yoxlayır.</td></tr>
+          <tr><td>Birinci dərs qadağası</td><td>Sərt (seçim aktivdirsə)</td><td><code>enforceFirst</code>, <code>firstBan</code></td><td><code>enforceFirst</code> söndürüldükdə yumşaq olur; hesabatda <code>firstViolations</code> kimi sayılır.</td></tr>
+          <tr><td>Xüsusi otaq növü</td><td>Sərt / siyasət</td><td><code>roomLimit</code>, <code>roomFallback</code></td><td>Fallback aktivdirsə, axtarışda otaq kostu ∞; sonda adi otağa keçir.</td></tr>
+          <tr><td>Çətin fənlərin erkən olması</td><td>Yumşaq</td><td><code>score</code>, <code>softAt</code></td><td>Hesabat itkisində yoxdur.</td></tr>
+          <tr><td>Yüngül fənlərin gec olması</td><td>Yumşaq</td><td><code>score</code>, <code>softAt</code></td><td>Hesabat itkisində yoxdur.</td></tr>
+          <tr><td>Saat üstünlüyü, son dərs üstünlüyü</td><td>Yumşaq</td><td><code>subjectTime</code>, <code>lastPrefer</code></td><td>Hesabat itkisində yoxdur.</td></tr>
+          <tr><td>Gün yükü</td><td>Yumşaq / qismən</td><td><code>dayWeights</code></td><td>Yalnız bölgü qalığına təsir edir; aşağıda izah olunur.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1.2. Məhdud resurs nə deməkdir?</h3>
+    <p>Resurs çatışmazlığı iki formada olur:</p>
+    <ul>
+      <li><b>Həftəlik çatışmazlıq:</b> müəllim və ya otaq sayı ümumi tələbatı ödəmir. Məsələn, 44 biologiya saatı və 1 otaq: 35 yuva var, 9 saat yer yoxdur.</li>
+      <li><b>Gün/saat səviyyəsində çatışmazlıq:</b> ümumi tutum çatır, amma dərsləri konkret günlərə/saatlara yerləşdirmək mümkün olmur (müəllim günləri, gündəlik limitlər, bağlı günlər, fənn təkrar limiti).</li>
+    </ul>
+    <div class="formula">
+      Zəruri şərtlər (mümkünlük üçün):
+      • sinif c:  total(c) ≤ 5 × classMax(c)
+      • sinif–fənn:  hours(c,s) ≤ (icazəli günlər) × maxSameSubjectDay
+      • müəllim qrupu g:  demand(g) ≤ Σ_t (iş günləri_t × teacherMax_t)
+      • otaq növü r:  demand(r) ≤ roomCount(r) × 35          (fallback icazə verilmirsə)
+      • müəllim t:  weeklyHours(t) ≤ iş günləri_t × teacherMax_t
+    </div>
+    <p>Bu şərtlər <b>zəruridir, kafi deyil</b>. Onlar pozulursa, heç bir axtarış həll tapa bilməz; yalnız resurs əlavə etmək, limiti artırmaq və ya fallback-i aktiv etmək lazımdır. Şərtlər ödənəndə belə, slot səviyyəsində uyğunsuzluqlar qala bilər; buna <b>kombinatoriya səbəbi</b> deyilir.</p>
+  </section>
+
+  <section class="card" id="hazirliq">
+    <h2>2. Excel-dən sonra hazırlıq</h2>
+
+    <h3>2.1. Modelin qurulması</h3>
+    <p><code>buildModel</code> Excel sətirlərindən aşağıdaki obyektləri yaradır: siniflər (fənn–müəllim–saat), müəllimlər (telefon, fənnlər, titul, dərəcə), otaqlar (ad → növ), fənlər, plan və məktəb planı. Müəllim təyinatı <code>11_sinif_fenleri</code> varsa oradan, yoxdursa <code>autoAssign</code>/<code>balanceSubject</code> vasitəsilə plan və müəllim ixtisasına görə yaradılır.</p>
+    <div class="note amber"><b>Vacib:</b> Axtarış müəllim təyinatını dəyişmir. Hansı müəllimin hansı sinif–fənn cütünə təyinatı <b>giriş məlumatıdır</b>; solver yalnız bu təyinatı cədvələ yerləşdirir.</div>
+
+    <h3>2.2. <code>dayCapacities</code> — gün paylanması</h3>
+    <p>Hər sinif üçün həftəlik dərs sayı 5 günə aşağıdaki kimi bölünür:</p>
+    <div class="formula">
+      b = floor(total / 5)         ; q = total mod 5
+      days = [b, b, b, b, b]
+      günlər <code>dayWeights</code> üzrə azalan sıraya düzülür
+      ilk q günün dəyərinə +1 əlavə olunur
+      hər gün ≤ classMax yoxlanılır
+    </div>
+    <p>Nəticə: sinfin hər gün üçün <b>dəqiq dərs sayı</b> müəyyən olunur. Bu say həftəlik cəminə bərabərdir, yəni sinfin 5 gün × maksimum yuvalarından istifadə edilmir; yalnız bu dəqiq sayda yuva yaradılır. <code>solveOnce</code> bu yuvaların hamısını doldurur.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nümunə sinif</th><th>Həftəlik dərs</th><th>Gün üzrə dərs sayı</th><th>Mənanı</th></tr></thead>
+        <tbody>
+          <tr><td>1-A</td><td>22</td><td>5, 4, 5, 4, 4</td><td>B.e. və Ç. bir qədər yüklü.</td></tr>
+          <tr><td>3-B</td><td>24</td><td>5, 5, 5, 5, 4</td><td>Dörd gün 5, Cümə 4.</td></tr>
+          <tr><td>5-A</td><td>25</td><td>5, 5, 5, 5, 5</td><td>Bütün günlər bərabər.</td></tr>
+          <tr><td>9-A</td><td>33</td><td>7, 7, 7, 6, 6</td><td>Maksimum 7-yə yaxın.</td></tr>
+          <tr><td>11-D</td><td>32</td><td>7, 6, 7, 6, 6</td><td>Gün sayıları əvvəlcədən sabitdir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note red"><b>Ən mühüm tapıntı:</b> Bu gün sayları axtarışdan əvvəl təyin olunur və <b>bütün cəhdlər üçün eynidir</b>. 10 cəhd yalnız fənnlərin bu yuvalar arasında sırasını və təmir yolunu dəyişir; gün sayını dəyişmir. 5-A üçün Cümə günü “-1” yükü belə 5-dən 4-ə endirmir, çünki b=5 və q=0-dır.</div>
+    <p><b>Gün yükü parametrinin real təsiri:</b> <code>dayWeights</code> yalnız <code>q</code> qalığının hansı günlərə əlavə olunacağını seçir. Baza <code>b</code> dəyişmir. Ona görə “Cüməni yüngülləşdir” və ya “B.e.-ni ağırlaşdır” kimi ciddi fərqlər bu gün sayı modeli ilə alınmır. <code>score</code> funksiyasında gün yükü fənn seçimini təsir edir, amma gün sayını yox.</p>
+    <p>Bu, məhdud resurslar üçün ən vacib məhdudiyyətdir: müəllim günləri və gündəlik limitlər bəzən sinfin gün sayını dəyişməyi tələb edir, amma hazırkı solver bunu edə bilmir.</p>
+
+    <h3>2.3. Preflight nəyi yoxlayır, nəyi yoxlamır?</h3>
+    <div class="grid2">
+      <div>
+        <h4>Yoxlanılır</h4>
+        <ul>
+          <li>Müəllimlərin bağlı günləri ilə həftəlik yükü.</li>
+          <li>Fənnin bağlı günləri olan siniflərdə saat tutumu.</li>
+          <li>Sinfin həftəlik yükü vs gündəlik maksimum × 5.</li>
+          <li><code>roomFallback</code> söndürüldükdə xüsusi otaq tutumu.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Yoxlanılmır (boşluqlar)</h4>
+        <ul>
+          <li>Müəllim qrupunun ümumi həftəlik tutumu (məsələn, XAR qrupu 98%).</li>
+          <li><code>maxSameSubjectDay</code> və bağlı gün olmayan hal (məsələn, 3-cü sinif AZD 9, limit 1).</li>
+          <li>Gün səviyyəsində müəllim təyinatı uyğunluğu.</li>
+          <li>Mümkünsüzlüyün tam sübutu — yalnız zəruri şərtlər.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><b>Nümunə:</b> <code>maxSameSubjectDay=1</code> olanda 3-cü sinifdə AZD 9 saatı 5 günə sığmır. Preflight bunu tutmur, çünki fənn üçün bağlı gün yoxdur. Solver 0.26 saniyədə <b>“Həll tapılmadı: 3-A”</b> ilə dayanır. Bu, axtarış xətası deyil, riyazi mümkünsüzlükdür; preflight bunu əvvəlcədən deməlidir.</div>
+
+    <h3>2.4. Müəllim yükü və otaq xəbərdarlıqları</h3>
+    <p><code>teacherPressureData</code> müəllimləri ortaq fənnlərə görə qruplaşdırır və hər qrup üçün <code>capacity = Σ(gün × teacherMax)</code> hesablayır. İstifadə 85%-dən çoxdursa, “Müəllim yükü xəbərdarlığı” göstərilir. Bu, bloklayıcı deyil; yalnız məlumatdır.</p>
+    <div class="note amber"><b>Nümunə:</b> <code>teacherMax=4</code> olanda XAR qrupu 5 müəllim, 98 saat, tutum 5×5×4=100 → <b>98%</b>. Eyni zamanda EDB 93%, AZD 93%, IXAR 90% olur. Bu qruplar 85% həddini keçdiyi üçün panel xəbərdarlıq verir.</div>
+    <p><code>roomCapacityProblems()</code> xüsusi otaq tutumunu hesablayır: 1 otaq = 5 gün × 7 dərs = 35 yuva. 44 biologiya saatı və 1 otaq üçün minimum <b>9</b> saat çatışmazlığı görünür. Fallback aktivdirsə, bu bloklayıcı deyil.</p>
+
+    <h3>2.5. Dəyişiklikdən sonra</h3>
+    <p>Müəllim əlavə/silmə, otaq dəyişikliyi, parametr dəyişikliyi cədvəli etibarsız edir; “Cədvəl yaradılsın” yenidən işə salınmalıdır. Müəllim idarəsində dəyişiklik <code>balanceSubject</code> ilə dərs təyinatlarını yenidən bölüşdürür; bu, həftəlik yükü balanslaşdırır, gün səviyyəsini yox.</p>
+  </section>
+
+  <section class="card" id="alqoritm">
+    <h2>3. Hazırkı alqoritm addım-addım</h2>
+    <p>Kodda əsas giriş nöqtəsi <code>solve(model, cfg, opts)</code>-dur. O, aşağıdaki axını işlədir:</p>
+    <div class="flow">
+Excel → buildModel → preflight → solve
+  │
+  ├─ makeRelaxedModel()                     (saxta müəllimlər + 70 əlavə otaq/növ)
+  │
+  └─ for i = 1..attempts (default 10):
+        solveOnce(fake model)               (sinif-sinif sərbəst qurucu)
+        repairSchedule(real model)          (min-conflicts təmiri)
+        optimizeRooms()                     (fallback rejimində)
+        soft quality pass                   (yumşaq keyfiyyət)
+        finalize rooms                      (xüsusi → ibtidai → V–XI)
+        stats + roomFallbackInfo            (hesabat)
+        select best                         (əvvəl fallback, sonra keyfiyyət)
+  │
+  └─ heç bir cəhd olmadıqda solveByDfs()    (ehtiyat DFS)
+    </div>
+
+    <h3>3.1. Addım 1 — <code>makeRelaxedModel</code></h3>
+    <p>Real problemni yüngülləşdirmək üçün müvəqqəti model yaradılır:</p>
+    <ul>
+      <li>Hər otaq növündən <b>70 əlavə otaq</b> əlavə edilir. Buna görə başlanğıc qurucu otaq çatışmazlığını hiss etmir.</li>
+      <li>Hər sinif–fənn cütü üçün <b>saxta, unikal müəllim</b> yaradılır. Beləliklə, real müəllimin eyni vaxtda iki sinifdə olması başlanğıcda nəzərə alınmır. Saxta müəllimə real müəllimin günləri və gündəlik maksimumu köçürülür, amma bir real müəllimin bütün sinifləri üzrə ümumi gündəlik yükü ayrıca yoxlanılmır.</li>
+    </ul>
+    <div class="note"><b>Nəticə:</b> Başlanğıc cədvəl "sərbəst sinif cədvəli"dir. O, sinif daxilində məhdudiyyətləri yoxlayır, amma real müəllim toqquşmalarını və otaq çatışmazlığını yoxlamır. Bu toqquşmalar təmir mərhələsində həll edilməlidir.</div>
+
+    <h3>3.2. Addım 2 — <code>solveOnce</code> (sərbəst qurucu)</h3>
+    <p>Siniflər həftəlik yükə görə azalan sıraya düzülür. Hər sinif üçün <code>dayCapacities</code>-in verdiyi bütün yuvalar götürülür və rekursiv/backtracking ilə doldurulur.</p>
+    <ul>
+      <li><b>mümkünlük yoxlaması:</b> fənnin bağlı günləri, müəllimin bağlı günləri, <code>maxSameSubjectDay</code>, saxta müəllimin gündəlik maksimumu, birinci dərs qadağası (aktivdirsə), son dərs qadağası, otaq seçimi.</li>
+      <li><b>gələcəyə baxış:</b> <code>feasible</code> qalan saatların qalan yuvalara və gündəlik təkrar limitinə sığıb-sığmadığını yoxlayır.</li>
+      <li><b>namizəd sıralaması:</b> <code>score</code> çətin fənləri erkənə, yüngül fənləri gecə, saat/gün üstünlüklərini və son dərs üstünlüyünü bal verir; kiçik təsadüfi dəyər əlavə olunur.</li>
+      <li><b>siniflər arası backtracking yoxdur:</b> bir sinif uğursuz olarsa, bütün cəhd uğursuz sayılır; əvvəlki siniflər yenidən açılmır. 10 cəhd bu boşluğu qismən kompensasiya edir.</li>
+    </ul>
+    <div class="note red"><b>Nəticə:</b> Başlanğıc cədvəlin gün sayları və hər sinfin tutduğu yuvalar dəyişməzdir. <code>solveOnce</code> yalnız <code>dayCapacities</code> çərçivəsində işləyir.</div>
+
+    <h3>3.3. Addım 3 — <code>repairSchedule</code> (min-conflicts təmiri)</h3>
+    <p>Saxta müəllimlər real telefonlara çevrilir; hər dərs bir node kimi saxlanılır. Təmir mərhələsi aşağıdakı kostu azaltmağa çalışır:</p>
+    <div class="formula">
+C_slot(n) = Σ max(0, teacherSlotCount - 1)          müəllim toqquşması
+C_day(n)  = Σ max(0, teacherDayCount - teacherMax)    müəllimin gündəlik artığı
+C_room(n) = Σ max(0, roomTypeSlotCount - roomLimit)   otaq növü artığı
+C(n) = C_slot + C_day + C_room
+    </div>
+    <p><code>roomFallback=true</code> olduqda <code>roomLimit(type)=∞</code>, yəni <b>C_room=0</b>-dır. Bu halda otaq çatışmazlığı əsas təmr mərhələsində yox, sonrakı otaq optimallaşdırmasında həll olunur. Fallback söndürüldükdə otaq növü sərt məhdudiyyətə çevrilir.</p>
+    <ul>
+      <li><b>Hərəkət:</b> yalnız <b>eyni sinif daxilində iki dərsin yerdəyişməsi</b> (swap). Başqa siniflə əlaqəli hərəkət, boş yuvaya keçid, üçtərəfli əvəz yoxdur.</li>
+      <li><b><code>validSwap</code>:</b> fənn günü, müəllim günü, gündəki fənn təkrarı, birinci dərs qadağası, son dərs qadağası. Müəllimin gündəlik maksimumu burada yoxlanılmır; o, kostla idarə olunur.</li>
+      <li><b>qəbul:</b> <code>ΔC &lt; 0</code> → qəbul; <code>ΔC = 0</code> → 50% ehtimalla; <code>ΔC &gt; 0</code> → 5% ehtimalla. Bu, sadə stoxastik yerli axtarışdır; nə tam min-conflicts, nə də tam SA.</li>
+      <li><b>konflikt seçimi:</b> müəllim/otaq/gün artıqları cəminə görə çəkili təsadüfi seçim; seçilmiş konfliktin node-larından biri təsadüfi götürülür.</li>
+      <li><b>dayanma:</b> C=0 olduqda və ya <code>maxIter</code> bitdikdə. C≠0 qalarsa, cəhd uğursuzdqır.</li>
+    </ul>
+    <div class="note amber"><b>Məhdudiyyət:</b> Təmir yalnız <b>mövcud yuvaların fənn sırasını</b> dəyişir. Sinfin gün sayı, hər günün dərs sayı, müəllim təyinatı dəyişmir. Bu səbəbdən bəzi məhdudiyyətlər (məsələn, günlərin yenidən paylanması) heç vaxt həll oluna bilməz.</div>
+
+    <h3>3.4. Addım 4 — otaq və yumşaq keyfiyyət</h3>
+    <p>C=0 olduqdan sonra:</p>
+    <ol>
+      <li><b><code>optimizeRooms</code> (fallback aktivdirsə):</b> eyni sinif daxilində, sərt kostu saxlayan swap-larla <code>roomExcessDelta</code>-ı azaldır. Yalnız ciddi yaxşılaşma qəbul olunur; maksimum 20 pass.</li>
+      <li><b>yumşaq keyfiyyət pass-i (30-a qədər):</b> sərt kostu və otaq artığını artırmayan swap-larla <code>softAt</code> balını yaxşılaşdırır (gec çətin fənn, erkən yüngül fənn, saat üstünlüyü, son dərs üstünlüyü). <code>firstBan</code> burada da <code>enforceFirst</code> aktivdirsə sərt qalır.</li>
+      <li><b>otaq yerləşdirmə:</b> əvvəl xüsusi otaq tələb edən dərslər, sonra I–IV, sonra V–XI. V–XI üçün boş qalan istənilən qeyri-ibtidai otaq; fallback aktivdirsə, xüsusi otaq tapılmayanda adi otaq.</li>
+    </ol>
+    <div class="note"><b>Nəticə:</b> Otaq optimallaşdırması və yumşaq pass yalnız son cilalamadır; əsas fəza dəyişmir. Otaq fallback 11 olanda nəzəri minimum 9-a enməməsi bu mərhələnin yerli minimumda qalmasındandır.</div>
+
+    <h3>3.5. Addım 5 — hesabat, seçim və ehtiyat DFS</h3>
+    <p>Hər uğurlu cəhdin sonunda <code>stats</code> çağırılır:</p>
+    <div class="formula">
+conflicts = müəllim toqquşması + otaq toqquşması + sinif toqquşması
+L = min(100, 10×conflicts + 2×firstViolations + 0.5×lateDifficult)
+Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
+    </div>
+    <p><code>roomFallbackInfo</code> ayrıca hesablanır: <code>minFallback = Σ max(0, demand(type) - roomCount(type)×35)</code>; <code>fallback</code> xüsusi fənnin öz növündən kənar otaqda olan dərs sayıdır; <code>avoidable = max(0, fallback - minFallback)</code>.</p>
+    <p>Seçim: <code>avoidable</code> minimal olan; bərabərlikdə <code>Q</code> maksimum olan cəhd. <code>bestOf</code> söndürülsə, ilk uğurlu cəhd qaytarılır. Bütün cəhdlər uğursuz olarsa, <code>solveByDfs</code> ehtiyat yolu 3 cəhdlə real model üzərində işləyir; o, təmir və otaq optimallaşdırmasını işlətmur.</p>
+
+    <h3>3.6. “10 random” nə deməkdir?</h3>
+    <p>Proqramda 10 cəhd var, amma onlar tam təsadüfi deyil:</p>
+    <ul>
+      <li><code>solveOnce</code> üçün seed: <code>1000 + i×77</code>; təmir üçün: <code>7001 + i×131</code>. Bu, determinist psevdo-təsadüf yaradır.</li>
+      <li>Eyni məlumat və parametrlərlə ikinci dəfə “Cədvəl yaradılsın” basılanda <b>eyni nəticə</b> alınır. Yeni nəticə üçün məlumatı, parametri və ya cəhd sayını dəyişmək lazımdır.</li>
+      <li>Bütün cəhdlər <b>eyni gün paylanmasını, eyni müəllim təyinatını</b> istifadə edir. Buna görə 10 cəhd, 20 cəhd, 50 cəhd eyni fəzaətrafında fırlanır; nümunədə 50 cəhd də fallback-i 11-dən 9-a endirmədi.</li>
+    </ul>
+    <div class="note"><b>“Axtarış cəhdi” 10, “Addım limiti” 600 000:</b> 10 cəhd üçün hər cəhdə 60 000 addım düşür; <code>solveOnce</code> 300 000-ə qədər işləyə bilər. Nümunədə faktiki 10 cəhd üçün cəmi 14 257 addım götürüldü; çox vaxt erkən dayanır.</div>
+
+    <h3>3.7. “İtki funksiyası” ilə axtarışın hədəfi eynidirmi?</h3>
+    <p><b>Xeyr.</b> Bu, sənədin ən vacib dəqiqləşdirmələrindən biridir:</p>
+    <ul>
+      <li><b>Axtarış kostu:</b> <code>C = C_slot + C_day + C_room</code> (fallback aktivdirsə C_room=0). Təmir mərhələsi bunu azaldır.</li>
+      <li><b>Hesabat itkisi:</b> <code>L = 10×toqquşma + 2×birinci dərs + 0.5×gec çətin</code>. Bu, sonda hesablanan keyfiyyət göstəricisidir.</li>
+      <li><b>Yumşaq pass:</b> ayrıca <code>softAt</code> balını (saat/gün üstünlükləri) yaxşılaşdırır; bu bal L-yə daxil deyil.</li>
+      <li><b>Otaq fallback:</b> seçimdə ayrıca leksikoqrafik meyar; L-yə daxil deyil.</li>
+    </ul>
+    <p>Ona görə “solver itki funksiyasını azaldır” ifadəsi texniki olaraq dəqiq deyil. O, gün/müəllim/otaq kostunu azaldır; keyfiyyət göstəricisi sonradan hesablanır. Gələcəkdə bu iki anlayışı vahid vektora birləşdirmək lazımdır.</p>
+
+    <h3>3.8. Hazırkı kodda nəyi axtarış etmir?</h3>
+    <ul>
+      <li>Sinfin gün üzrə dərs sayını (fixed <code>dayCapacities</code>) dəyişmir.</li>
+      <li>Müəllim təyinatını dəyişmir.</li>
+      <li>Siniflər arası dərs mübadiləsi etmir.</li>
+      <li>Boş yuvalara dərs köçürmür (çünki boş yuva yoxdur; bütün yuvalar doldurulur).</li>
+      <li>Xüsusi otaq təyinatını qlobal matching ilə yox, yerli swap və sonda sıralama ilə edir.</li>
+      <li>Mümkünsüzlüyü sübut etmir; yalnız preflight zəruri şərtləri yoxlayır.</li>
+      <li>Eyni giriş üçün yeni təsadüfi seed istifadə etmir.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="tecrube">
+    <h2>4. Təcrübə nəticələri</h2>
+    <p>Aşağıdaki nəticələr 40 siniflik nümunə üzərində, <code>solve</code> funksiyasını birbaşa çağırmaqla alınıb. Vaxt maşından asılıdır; keyfiyyət/fallback göstəriciləri determinist giriş üçün sabitdir.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Test</th><th>Nəticə</th><th>Keyfiyyət</th><th>Fallback</th><th>Vaxt</th></tr></thead>
+        <tbody>
+          <tr><td>Baza, 10 cəhd</td><td>Uğurlu</td><td>82</td><td>11 (min 9)</td><td>1.49 s</td></tr>
+          <tr><td>1 cəhd</td><td>Uğurlu</td><td>77</td><td>11</td><td>0.11 s</td></tr>
+          <tr><td>5 cəhd</td><td>Uğurlu</td><td>82</td><td>11</td><td>0.63 s</td></tr>
+          <tr><td>20 cəhd</td><td>Uğurlu</td><td>82</td><td>11</td><td>2.65 s</td></tr>
+          <tr><td>50 cəhd</td><td>Uğurlu</td><td>82</td><td>11</td><td>6.36 s</td></tr>
+          <tr><td>Fallback söndürülmüş (core)</td><td>Uğursuz</td><td>—</td><td>—</td><td>50.7 s</td></tr>
+          <tr><td>+1 biologiya otağı</td><td>Uğurlu</td><td>85</td><td>0</td><td>1.35 s</td></tr>
+          <tr><td>+1 biologiya otağı, fallback söndürülmüş</td><td>Uğurlu</td><td>85</td><td>0</td><td>1.22 s</td></tr>
+          <tr><td>+2 biologiya otağı, fallback söndürülmüş</td><td>Uğurlu</td><td>85.5</td><td>0</td><td>1.11 s</td></tr>
+          <tr><td><code>teacherMax=5</code></td><td>Uğurlu</td><td>81.5</td><td>11</td><td>1.31 s</td></tr>
+          <tr><td><code>teacherMax=4</code></td><td>Uğursuz</td><td>—</td><td>—</td><td>37.3 s</td></tr>
+          <tr><td><code>teacherMax=4</code>, yalnız AZD qrupu</td><td>Uğurlu</td><td>80.5</td><td>—</td><td>0.70 s</td></tr>
+          <tr><td><code>teacherMax=4</code>, yalnız XAR qrupu</td><td>Uğursuz</td><td>—</td><td>—</td><td>19.3 s</td></tr>
+          <tr><td><code>teacherMax=4</code>, yalnız EDB qrupu</td><td>Uğurlu</td><td>80</td><td>—</td><td>0.70 s</td></tr>
+          <tr><td><code>teacherMax=4</code>, yalnız IXAR qrupu</td><td>Uğurlu</td><td>79.5</td><td>—</td><td>0.63 s</td></tr>
+          <tr><td><code>teacherMax=4</code> + 1 XAR müəllimi</td><td>Uğurlu</td><td>78</td><td>—</td><td>0.69 s</td></tr>
+          <tr><td><code>maxSameSubjectDay=1</code></td><td>Uğursuz (3-A)</td><td>—</td><td>—</td><td>0.26 s</td></tr>
+          <tr><td><code>maxSameSubjectDay=3</code></td><td>Uğurlu</td><td>82</td><td>11</td><td>1.36 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Bəzi testlər yalnız core solver-də aparılıb. Məsələn, fallback söndürülmüş halda UI preflight otaq çatışmazlığını əvvəlcədən bloklayır; 50.7 saniyə core-un nəticəsidir, istifadəçinin gözləməsi deyil. <code>teacherMax=4</code> testində XAR/EDB/AZD/IXAR qrupları 85%-dən yuxarı olduğu üçün panel xəbərdarlıq verəcəkdi. XAR müəllimi sınağı simulyasiyadır: yeni müəllim yaradılıb XAR dərsləri yenidən bölüşdürülüb.</p>
+
+    <h3>4.1. Nəticələrin şərhi</h3>
+    <ul>
+      <li><b>Cəhd sayı kömək etmir:</b> 1 cəhd keyfiyyəti 77, 5+ cəhd 82; amma fallback 11-də qalır. 50 cəhd də 11. Səbəb: bütün cəhdlər eyni gün paylanmasını və təyinatı paylaşır.</li>
+      <li><b>Otaq çatışmazlığı əsl dar boğazdır:</b> 1 bio otağı ilə 44 saat, nəzəri minimum 9. 2-ci otaq əlavə ediləndə fallback 0-a düşür və keyfiyyət 85-ə qalxır. Bu, 1 otağın həqiqətən çatmadığını göstərir.</li>
+      <li><b>Müəllim qrupu tutumu vacibdir:</b> <code>teacherMax=4</code> qlobal uğursuzluğun əsas səbəbi XAR qrupudur (98 saat / 100 tutum). Yalnız XAR-ı max 4 etdikdə uğursuzluq təkrarlanır; AZD, EDB, IXAR ayrılıqda uğurludur. 1 XAR müəllimi əlavə etdikdə 0.69 saniyədə uğurlu olur.</li>
+      <li><b>Preflight boşluğu:</b> <code>maxSameSubjectDay=1</code> halında preflight heç nə demir, solver 0.26 saniyədə uğursuz olur; səbəb “3-A”. Bu, əvvəlcədən riyazi yoxlama ilə tutulmalıdır.</li>
+      <li><b>Gün paylanması sabitdir:</b> 1-A 5/4/5/4/4, 3-B 5/5/5/5/4, 5-A 5/5/5/5/5, 9-A 7/7/7/6/6, 11-D 7/6/7/6/6. Bu saylar bütün cəhdlərdə eynidir.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="bogaz">
+    <h2>5. Dar boğazlar</h2>
+    <p>Aşağıdakı tapıntılar nümunə üzərindəki testlər və kodun oxunması ilə müəyyən olunub. Hər biri “nə baş verir → nəyə görə vacibdir → nə etmək olar” formatındadır.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Tapıntı</th><th>Sübut / nəticə</th><th>Təsir</th><th>Təklif</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>Gün paylanması sabitdir.</b> <code>dayCapacities</code> hər günün dərs sayını əvvəlcədən təyin edir.</td><td>5-A 25 → 5/5/5/5/5; 9-A 33 → 7/7/7/6/6; bütün cəhdlər eyni.</td><td>Müəllim günləri, gündəlik limitlər və müəllim təyinatı üçün lazım olan gün dəyişikliyi mümkün deyil.</td><td>Gün sayını <b>dəyişən</b> et; boş yuvaya keçidə icazə ver; gün yükü üstünlüklərini real tətbiq et.</td></tr>
+          <tr><td>2</td><td><b>Yalnız eyni sinif daxilində swap.</b> Boş yuva, siniflər arası mübadilə, üçtərəfli əvəz yoxdur.</td><td>Sinfin bütün yuvaları dolu; <code>repairSchedule</code> yalnız <code>applySwap(a,b)</code> edir.</td><td>Yerli minimumlar; müəllim toqquşmasını həll etmək üçün lazım olan dərs başqa günə keçə bilmir.</td><td>Boş yuva hərəkəti + LNS (bir neçə sinfi yenidən qurmaq) + siniflər arası əməliyyatlar.</td></tr>
+          <tr><td>3</td><td><b>Müəllim təyinatı sabitdir.</b> <code>autoAssign</code>/<code>balanceSubject</code> yalnız həftəlik yükü balanslaşdırır.</td><td><code>teacherMax=4</code> qlobal uğursuzluq; XAR 98 saat / 100 tutum; 1 XAR müəllimi əlavə edildikdə uğurlu.</td><td>Gün/günlük limit uyğunluğu təyinatdan asılıdır; yaxşı təyinat tapılmır.</td><td>Müəllim qrupu tutum yoxlaması + bir neçə təyinat variantı (portfel) + gün-uyğun balans.</td></tr>
+          <tr><td>4</td><td><b>Relaxed model real müəllim/otaq çatışmasını gizlədir.</b></td><td>Saxta unikal müəllim, 70 əlavə otaq/növ; real müəllim toqquşması təmirə qalır.</td><td>Başlanğıc həll real problemə uzaq ola bilər; təmir çox iş görür və yerli minimuma düşür.</td><td>Daha güclü qurucu (cross-class baxış, real müəllim yükü) və ya birbaşa CP-SAT/LNS başlanğıcı.</td></tr>
+          <tr><td>5</td><td><b>10 determinist cəhd; Tabu/SA/LNS yoxdur.</b></td><td>Seed-lər sabit; 50 cəhd də fallback 11, keyfiyyət 82; 1 cəhd 77, 5+ 82.</td><td>Eyni fəzaətrafında təkrar; dərin yerli minimumlardan çıxış yoxdur.</td><td>Tabu siyahısı, SA qəbulu, LNS; daha çox cəhd yalnız köməkçi olmalıdır.</td></tr>
+          <tr><td>6</td><td><b>Otaq optimallaşdırması yerli qalır.</b> <code>optimizeRooms</code> yalnız ciddi azalmanı qəbul edir.</td><td>1 bio, 44 saat: nəzəri min 9, solver 11; 50 cəhd də 11; 2 bio → 0.</td><td>2 dərs lazımsız yerə adi otaqda qalır; resurs istifadəsi optimal deyil.</td><td>LNS/daha güclü room axtarışı; otaq təyinatı üçün matching; fallback-i əsas kostda cərimələndirmək (erkən qərar).</td></tr>
+          <tr><td>7</td><td><b>Preflight boşluqları və yavaş uğursuzluq.</b></td><td><code>maxSameSubjectDay=1</code> üçün 0.26 s-də “3-A”; <code>teacherMax=4</code> 37 s; XAR yalnız 19 s; fallback söndürülmüş core 50.7 s.</td><td>İstifadəçi səbəbi gec görür; bəzi hallar əvvəlcədən riyazi mümkünsüzdür.</td><td>Müəllim qrupu, fənn günü (bağlı gün olmadan), gün səviyyəli tutum yoxlamaları; tez dayanma və dəqiq mesaj.</td></tr>
+          <tr><td>8</td><td><b>İtki və axtarış kostu fərqlidir.</b></td><td><code>L</code> yalnız conflicts+first+late; axtarış <code>C_slot+C_day+C_room</code>; fallback ayrıca; soft <code>softAt</code> ayrıca.</td><td>“Solver nəyi optimallaşdırır?” sualına bir cavab yoxdur; nəticələri müqayisə etmək çətindir.</td><td>Vahid <code>(H,F,Q)</code> vektoru; hesabatı həmin vektorla göstər.</td></tr>
+          <tr><td>9</td><td><b>Birinci dərs qadağası sənəddə “yumşaq” kimi təsvir olunur, kodda isə <code>enforceFirst</code> aktivdirsə sərtdir.</b></td><td><code>canPlace</code>/<code>validSwap</code> onu bloklayır; <code>stats</code> pozuntuları sayır.</td><td>İstifadəçi “0 olmalıdır?” sualına düzgün cavab ala bilmir.</td><td>Sənədləşdirməni vahidləşdir: seçim aktivdirsə sərt; söndürüləndə yumşaq.</td></tr>
+          <tr><td>10</td><td><b>DFS ehtiyatı məhduddur.</b></td><td><code>solveByDfs</code> 3 cəhd, 120k; təmir/otaq optimallaşdırması yox.</td><td>Bəzən real modeldə uğurlu olsa da, keyfiyyəti aşağıdır; əsas yol kimi etibarlı deyil.</td><td>Onu əsas metodun ikinci mərhələsi kimi deyil, yalnız son ehtiyat kimi saxla; CP-SAT daha güclü ehtiyatdır.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.1. Ən vacib üçü</h3>
+    <ol>
+      <li><b>Gün paylanmasının sərbəstləşdirilməsi.</b> Bu, müəllim günləri/gündəlik limitlər üçün lazım olan hər şeyi açır. Məhdud resurslarda ən böyük təsirə malikdir.</li>
+      <li><b>Müəllim qrupu tutumunun və müəllim təyinatının optimallaşdırılması.</b> XAR nümunəsi göstərir ki, ümumi tutum cəmi çatsa da, qrup səviyyəsində dar boğaz ola bilər.</li>
+      <li><b>LNS/Tabu/SA ilə yerli minimumlardan çıxış.</b> Cari 5% uphill təsadüfi addım kifayət deyil; məqsədli axtarış lazımdır.</li>
+    </ol>
+    <div class="note"><b>Nəticə:</b> Hazırkı solver normal məktəb üçün yaxşı işləyir; məhdud resurslarda isə əsas problem “axtarışın gücü” deyil, <b>axtarış fəzasının dar götürülməsi</b>dir: günlər, müəllim təyinatı və boş yuvalar.</div>
+  </section>
+
+  <section class="card" id="metodlar">
+    <h2>6. Alternativ metodlar</h2>
+    <div class="proposal">
+      <b>Qısa cavab:</b> Gradient descent-i bu məsələnin əsas həlli kimi tətbiq etmək düzgün deyil. Daha uyğun metodlar: <b>LNS, Tabu, SA</b> və çətin hallar üçün <b>CP-SAT</b>. Gradient ideyası yalnız parameter öyrənməsi və ya davamlı relaksasiya kimi köməkçi ola bilər.
+    </div>
+
+    <h3>6.1. Gradient descent niyə birbaşa uyğun deyil?</h3>
+    <p>Cədvəl qurmada qərarlar diskretdir: dərs ya müəyyən saatdadır, ya deyil; ya müəyyən müəllimə aiddir, ya yox. “Bir az saata yaxın” və ya “bir az müəllimə yaxın” anlayışı yoxdur. Buna görə:</p>
+    <ul>
+      <li><b>Dəyişənlər ikili (0/1) və ya tam ədədlidir.</b></li>
+      <li><b>Məhdudiyyətlər məntiqidir:</b> “eynitipli iki dərs olmamalıdır”, “gündə 2-dən çox olmamalıdır”.</li>
+      <li><b>Yaxşılıq göstəricisi sıçrayışlıdır:</b> bir swap keyfiyyəti 0.5 və ya 10 bal dəyişə bilər; hamar törəmə yoxdur.</li>
+      <li><b>Qəbul olunmaz həllər çoxluqdur:</b> cədvəlin bir hissəsi pozulsa, bütün həll yaramaz ola bilər.</li>
+    </ul>
+    <p><b>Davamlı relaksasiya</b> mümkündür: hər dərsin hər saata düşmə ehtimalını <code>p(c,s,t)</code> kimi verib, entropiya ilə yumşaqlaşdırmaq, sonra gradientlə optimallaşdırmaq. Lakin sonda ehtimalları 0/1-ə yuvarlaqlaşdırmaq lazımdır; bu, məhdudiyyətləri poza bilər və yenidən təmir tələb edir. Bu, tədqiqat layihəsidir, məktəb aləti üçün ilk seçim deyil.</p>
+    <div class="note"><b>Gradient harada faydalı ola bilər?</b> (a) yumşaq çəkilərin/prioritetlərin avtomatik öyrənilməsi; (b) neyron şəbəkəsi ilə başlanğıc həllin öyrənilməsi (Gumbel-Softmax); (c) resurs məhdudiyyətləri üçün Laqranj/subgradient metodları. Bunların heç biri hazırkı məktəb tətbiqi üçün prioritet deyil.</div>
+
+    <h3>6.2. Uyğun metodların müqayisəsi</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metod</th><th>Uyğunluq</th><th>Üstünlük</th><th>Mənfi</th><th>Tövsiyə</th></tr></thead>
+        <tbody>
+          <tr><td><b>Gradient descent</b></td><td>Aşağı (diskret)</td><td>Hamar optimallaşdırma</td><td>Tətbiq etmir; yuvarlaqlaşdırma/repair lazım</td><td>Əsas metod kimi yox</td></tr>
+          <tr><td><b>Simulated annealing (SA)</b></td><td>Yüksək</td><td>Mövcud təmirə asan əlavə; yerli minimumdan çıxır</td><td>Temperatur parametrləri; yavaş</td><td>Bəli</td></tr>
+          <tr><td><b>Tabu search</b></td><td>Yüksək</td><td>Dövrlərin qarşısını alır; yaddaş</td><td>Tabu tenurası; yaddaş</td><td>Bəli</td></tr>
+          <tr><td><b>Late acceptance hill climbing</b></td><td>Yüksək</td><td>Sadə; parametrləri az</td><td>Bəzən SA-dan zəif</td><td>Bəli, SA alternativi</td></tr>
+          <tr><td><b>Large neighborhood search (LNS)</b></td><td>Çox yüksək</td><td>Dar məhdudiyyətlərdə ən güclü; bir neçə sinfi yenidən qurur</td><td>Destroy/repair dizaynı; daha mürəkkəb</td><td>Bəli, ən prioritet</td></tr>
+          <tr><td><b>CP-SAT</b></td><td>Çox yüksək</td><td>Mümkünlüyü sübut edir; güclü məhdudiyyət yayımı</td><td>Brauzerdə yox; ayrıca backend/CLI</td><td>Bəli, ehtiyat</td></tr>
+          <tr><td><b>MILP</b></td><td>Yüksək</td><td>Riyazi model; solverlər güclü</td><td>Cədvəl üçün CP-SAT daha təbii</td><td>CP-SAT üstünlük verilir</td></tr>
+          <tr><td><b>Genetic algorithm</b></td><td>Orta</td><td>Qlobal axtarış</td><td>Uyğunluq saxlamaq çətin; yavaş</td><td>İlk seçim deyil</td></tr>
+          <tr><td><b>Reinforcement learning</b></td><td>Aşağı/orta</td><td>Tur təcrübəsindən öyrənir</td><td>Data, təlim, sabitlik</td><td>Hazırda yox</td></tr>
+          <tr><td><b>Constraint propagation + backtracking</b></td><td>Orta</td><td>Mövcud qurucunu gücləndirir</td><td>Böyük miqyasda zəif</td><td>Bəli, qurucu təkmilləşdirməsi</td></tr>
+          <tr><td><b>Room matching</b></td><td>Yüksək (alt məsələ)</td><td>Otaq təyinatını optimal edir; az dəyişiklik</td><td>Cədvəlin özünü dəyişmir</td><td>Bəli, aşağı risk</td></tr>
+          <tr><td><b>Teacher assignment portfolio</b></td><td>Yüksək (qərar qatı)</td><td>Gün/limit uyğunluğunu yaxşılaşdırır</td><td>Bir neçə dəfə solver işlədir</td><td>Bəli</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.3. SA, Tabu və LNS praktikada</h3>
+    <ul>
+      <li><b>SA:</b> Pis hərəkəti <code>exp(-Δ/T)</code> ehtimalla qəbul edir; T getdikcə azalır. Hazırkı təmirdə 5% sabit uphill var; bunu temperaturla əvəz etmək olar. Təyinat və gün fəzası dəyişməsə, SA tək başına böyük nəticə verməyə bilər.</li>
+      <li><b>Tabu:</b> Son hərəkətləri yadda saxlayır və geri dönməyi qadağan edir; “aspiration” qaydası ilə yaxşı həll tapılanda qadağanı aşır. Təkrar dövrləri azaldır.</li>
+      <li><b>LNS:</b> Həllin bir hissəsini (1–3 sinif, bir müəllimin bir günü, bir neçə dərs) silib yenidən qurur. Bu, cari <code>solveOnce</code> qurucusunu qismən təkrar istifadə etməyə imkan verir. Məhdud resurslarda ən perspektivli yoldur.</li>
+    </ul>
+
+    <h3>6.4. CP-SAT niyə güclüdür?</h3>
+    <p>CP-SAT (Google OR-Tools) cədvəl məsələləri üçün güclü məhdudiyyət proqramlaşdırma solveridir. Tipik model:</p>
+    <ul>
+      <li>Hər dərs üçün interval dəyişəni: başlanğıc saat, uzunluq 1, dərsin ilişdiyi müəllim/sinif/otaq.</li>
+      <li>Müəllim və sinif üçün <code>AddNoOverlap</code>; otaq üçün <code>AddNoOverlap</code>.</li>
+      <li>Gündəlik maksimum, fənn təkrarı, bağlı günlər, birinci dərs qadağası, otaq növü — birbaşa məhdudiyyətlər.</li>
+      <li>Hədəf: fallback + yumşaq cərimələrin minimumu.</li>
+      <li><code>max_time_in_seconds</code> ilə vaxt limiti; tapılan həllin optimal olduğu sübut edilə bilər.</li>
+    </ul>
+    <div class="note amber"><b>Məktəb tətbiqi üçün çətinlik:</b> CP-SAT JavaScript-də standart deyil. Onu brauzerdə işlətmək üçün ayrıca backend, WebAssembly portu və ya komanda sətri lazımdır. Buna görə onu <b>məktəbin əsas yolu</b> deyil, <b>çətin hallar üçün ehtiyat/benchmark</b> kimi saxlamaq daha doğrudur. Gələcəkdə serverli variant və ya “hard mode” CLI ola bilər.</div>
+
+    <h3>6.5. Niyə yalnız cəhd sayını artırmaq kifayət deyil?</h3>
+    <p>Nümunədə 1 cəhd keyfiyyəti 77, 5 cəhd 82 verir; amma 20, 40 və 50 cəhd də fallback-i 11-dən 9-a endirmədi. Səbəb: bütün cəhdlər eyni gün paylanmasını, eyni müəllim təyinatını və eyni sinif yuvalarını paylaşır. Cəhd sayı yalnız fənn sırası və təmir yolunu dəyişir. Əvvəlcə <b>axtarış fəzasını</b> genişləndirmək, sonra cəhd sayını artırmaq lazımdır.</p>
+
+    <h3>6.6. Otaq matching</h3>
+    <p>Müəyyən bir cədvəl üçün hər saatda dərsləri otaqlara təyinat etmək <b>bipartit matching</b> məsələsidir: solda dərslər, sağda otaqlar, kənarlar uyğunluq (otaq növü, tutum, ibtidai/V–XI qaydası). Məqsəd: xüsusi otaqları maksimum istifadə etmək, fallback-i minimum etmək. Bu, cədvəlin özünü dəyişmir, amma otaq təyinatını optimallaşdırır. Cari sıralama (xüsusi → ibtidai → V–XI) yaxşıdır, amma matching daha sistemlidir.</p>
+
+    <h3>6.7. Müəllim təyinatı portfeli</h3>
+    <p>Cari <code>autoAssign</code>/<code>balanceSubject</code> həftəlik yükü balanslaşdırır; gün/gündəlik limit və müəllim günlərini nəzərə almır. <code>11_sinif_fenleri</code> yoxdursa, bir neçə təyinat variantı yaratmaq olar:</p>
+    <ul>
+      <li>həftəlik yük balansı (cari);</li>
+      <li>gün-uyğun balans (müəllimin bağlı günlərinə görə);</li>
+      <li>sinif səviyyəsi üzrə qruplaşdırma;</li>
+      <li>təsadüfi/variant.</li>
+    </ul>
+    <p>Hər variant üçün qısa solver işlətmək və ən yaxşısını seçmək, xüsusilə XAR kimi sıx qruplarda faydalı ola bilər. Bu, “gradient” deyil, <b>portfel/çoxbaşlanğıc</b> yanaşmasıdır.</p>
+  </section>
+
+  <section class="card" id="teklif">
+    <h2>7. Təklif etdiyim metod</h2>
+    <div class="proposal">
+      <b>Mənim əsas təklifim:</b> dörd mərhələli hibrid axtarış: <b>(1)</b> resurs/preflight və müəllim təyinatı portfeli; <b>(2)</b> sərbəst gün paylanması və boş yuvalarla qurucu; <b>(3)</b> LNS + Tabu + SA təmiri; <b>(4)</b> otaq matching, vahid hədəf və ehtiyat CP-SAT.
+    </div>
+    <div class="flow">
+Excel → model → precheck
+  ├─ müəllim təyinatı variantları (3–5)
+  ├─ sərbəst gün paylanması ilə qurucu
+  ├─ LNS + Tabu/SA təmiri
+  ├─ otaq matching
+  ├─ vahid (H, F, Q) qiymətləndirmə
+  └─ ən yaxşı həll
+əgər H &gt; 0 və ya sübut lazımdırsa: CP-SAT (ehtiyat)
+    </div>
+
+    <h3>7.1. Mərhələ 1 — preflight və müəllim təyinatı</h3>
+    <ul>
+      <li>Müəllim qrupları üçün <code>demand ≤ capacity</code> yoxla; çatışmazlıq varsa dəqiq saat sayını göstər.</li>
+      <li><code>hours(c,s) ≤ 5×maxSameSubjectDay</code> (bağlı günlər nəzərə alınmaqla) yoxla; bağlı gün olmasa da yoxla.</li>
+      <li>Sinif, müəllim günü, otaq növü tutumlarını yoxla; mümkünsüz halları solver işə salmadan dayandır.</li>
+      <li><code>11</code> yoxdursa, 3–5 müəllim təyinatı variantı yarat; hər biri üçün qısa solver işlət.</li>
+    </ul>
+
+    <h3>7.2. Mərhələ 2 — sərbəst gün paylanması</h3>
+    <ul>
+      <li><code>dayCapacities</code>-i <b>dəqiq gün sayından</b> <b>gün sərhədlərinə</b> (0..max) çevir; yalnız cəmi <code>total</code> saxla.</li>
+      <li>Hər sinif üçün gün sayını qurucu və ya yerli axtarış seçsin; <code>dayWeights</code> yumşaq hədəf kimi işləsin, baza dəyişməsin.</li>
+      <li>Boş yuvalara dərs köçürməyə icazə ver: bir dərsi gün A-dan gün B-yə köçürmək üçün B-də boş yuva olsun (gün limiti daxilində).</li>
+      <li>Nümunə: 5-A 25 saat üçün 5/5/5/5/5 əvəzinə 6/5/5/5/4; 9-A 33 üçün 7/7/7/7/5. Bu, müəllim günlərinə manevr verir.</li>
+    </ul>
+
+    <h3>7.3. Mərhələ 3 — LNS + Tabu/SA</h3>
+    <ul>
+      <li>Cari <code>repairSchedule</code>-ə Tabu siyahısı və SA qəbulu əlavə et; sabit 5% uphill-i temperature ilə əvəz et.</li>
+      <li>LNS: təsadüfi 1–3 sinfi, bir müəllimin bir gününü və ya bir neçə dərsi “sök”; sonra mövcud qurucu/min-conflicts ilə yenidən yerləşdir.</li>
+      <li>Qəbul: Tabu + SA; hədəf vahid <code>(H,F,Q)</code>. Yaxşı həll tapılanda aspiration.</li>
+      <li>Bu, gradient deyil; diskret yerli axtarışdır və sizin məhdudiyyətlərinizə birbaşa uyğundur.</li>
+    </ul>
+
+    <h3>7.4. Mərhələ 4 — otaq matching, vahid hədəf, CP-SAT</h3>
+    <ul>
+      <li>Otaq təyinatı: hər saat üçün bipartit matching; xüsusi otaqlar prioritet; fallback minimum.</li>
+      <li>Vahid hədəf: <code>H</code> (bütün sərt pozuntular), <code>F</code> (əlavə fallback), <code>Q</code> (yumşaq cərimə); leksikoqrafik <code>(H,F,Q)</code>.</li>
+      <li>CP-SAT: yalnız çətin hallarda/ehtiyat; mümkünsüzlüyü sübut etmək üçün ayrıca CLI/backend.</li>
+    </ul>
+
+    <h3>7.5. Vahid hədəf vektoru</h3>
+    <div class="formula">
+H = müəllim/otaq/sinif toqquşması
+    + müəllim gündəlik artığı
+    + sinif gündəlik artığı
+    + fənn günü/təkrarı pozuntusu
+    + bağlı gün pozuntusu
+    + birinci dərs (seçim aktivdirsə)
+    + otaq növü (fallback söndürülmüşsə)
+F = əlavə fallback = max(0, fallback - minFallback)
+Q = yumşaq cərimə: gec çətin, erkən yüngül, saat/gün/son dərs üstünlükləri
+Məqsəd: leksikoqrafik min (H, F, Q)
+    </div>
+    <p>Bu vektor hazırkı ayrı-ayrı meyarları əvəz edə bilər. <code>H</code> 0 olmalıdır; <code>F</code> minimum; <code>Q</code> sonra.</p>
+
+    <h3>7.6. Pseudokod</h3>
+    <pre><code>best = null
+for teacherAssignment in teacherAssignmentVariants(model, cfg):
+  for seed in 1..attempts:
+    S = constructFlexibleDays(model, cfg, teacherAssignment, seed)
+    S = tabuSA_LNS_repair(S, model, cfg)
+    S = roomMatching(S, model, cfg)
+    score = (H(S), F(S), Q(S))
+    if best is null or score &lt; best.score:
+      best = (S, score)
+
+if best.H &gt; 0 and cpSatAllowed:
+  best = cpSatSolveOrRepair(model, cfg, best)
+return best</code></pre>
+
+    <h3>7.7. Mövcud koda uyğunlaşdırma</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mövcud funksiya</th><th>Nə etmək lazımdır</th></tr></thead>
+        <tbody>
+          <tr><td><code>dayCapacities</code></td><td>Dəqiq gün sayından gün sərhədlərinə keç; gün sayını qurucu/yerli axtarışa burax.</td></tr>
+          <tr><td><code>solveOnce</code></td><td>Boş yuvaları dəstəklə; siniflər arası baxış və daha güclü forward checking əlavə et.</td></tr>
+          <tr><td><code>repairSchedule</code></td><td>Tabu, SA, LNS, boş yuva hərəkəti; vahid hədəf.</td></tr>
+          <tr><td><code>optimizeRooms</code> / finalization</td><td>Otaq matching; fallback-i əsas hədəfə daxil et.</td></tr>
+          <tr><td><code>preflight</code></td><td>Müəllim qrupu, fənn günü (bağsız), gün səviyyəli tutum; tez dayanma.</td></tr>
+          <tr><td><code>balanceSubject</code> / autoAssign</td><td>Təyinat portfeli; gün-uyğun balans.</td></tr>
+          <tr><td><code>stats</code> / seçim</td><td>Vahid <code>(H,F,Q)</code>; hesabatı da həmin formatda göstər.</td></tr>
+          <tr><td><code>solve</code></td><td>Cəhd sayını fəza genişləndirmə ilə birləşdir; yeni seed/random seçimi.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.8. Gözlənilən təsir</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dəyişiklik</th><th>Gözlənilən təsir</th><th>Əmək</th><th>Risk</th></tr></thead>
+        <tbody>
+          <tr><td>Sərbəst gün paylanması</td><td>Müəllim günləri/gündəlik limitlər üçün həllər açılır; XAR kimi sıx qruplarda uğur şansı artır; Cüməni yüngülləşdirmək mümkün olur.</td><td>Orta</td><td>Orta</td></tr>
+          <tr><td>Preflight: müəllim qrupu + fənn günü</td><td>Mümkünsüz hallar 0.3–0.7 s-də aydın səbəblə dayanır; 19–37 s boş axtarış azalır.</td><td>Aşağı</td><td>Aşağı</td></tr>
+          <tr><td>LNS + Tabu/SA</td><td>Fallback 11→9 ehtimalı; keyfiyyət 82→85+; yerli minimumlardan çıxış.</td><td>Orta</td><td>Orta</td></tr>
+          <tr><td>Otaq matching</td><td>Otaq təyinatı optimal; fallback bir az azalır.</td><td>Aşağı</td><td>Aşağı</td></tr>
+          <tr><td>Müəllim təyinatı portfeli</td><td>Gün/gündəlik limit uyğunluğu; XAR kimi hallarda əlavə müəllimə qərar vermədən əvvəl yoxlama.</td><td>Orta</td><td>Orta</td></tr>
+          <tr><td>CP-SAT ehtiyatı</td><td>Çətin hallarda həll/sübut; məktəb brauzerindən kənar.</td><td>Yüksək</td><td>Yüksək</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Bu təsirlər gözləniləndir; hər dəyişiklik testlərlə ölçülməlidir. Xüsusilə gün paylanması dəyişikliyi böyük refaktor tələb edir və mövcud nəticələri dəyişə bilər.</p>
+  </section>
+
+  <section class="card" id="prioritet">
+    <h2>8. Prioritetlər və test planı</h2>
+
+    <h3>8.1. Prioritetlər</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Prioritet</th><th>İş</th><th>Nə üçün lazımdır?</th><th>Gözlənilən nəticə</th><th>Əmək</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag proposal">P0</span></td><td>Sərbəst gün paylanması + boş yuvalar</td><td>Hazırkı ən böyük fəza məhdudiyyəti; müəllim günləri/gündəlik limitlər üçün manevr.</td><td>Daha çox mümkün həll; XAR kimi sıx qruplarda uğur; Cüməni yüngülləşdirmək.</td><td>Orta</td></tr>
+          <tr><td><span class="tag proposal">P0</span></td><td>Preflight: müəllim qrupu + fənn günü + sürətli dayanma</td><td>19–37 s boş axtarışın qarşısını alır; riyazi mümkünsüzlüyü aydın göstərir.</td><td>0.3–0.7 s-də dəqiq səbəb; istifadəçi nəyi əlavə etməli olduğunu bilir.</td><td>Aşağı</td></tr>
+          <tr><td><span class="tag proposal">P0</span></td><td>Vahid hədəf <code>(H,F,Q)</code> və hesabat</td><td>Axtarış, seçim və göstərilən keyfiyyət fərqli şeyləri ölçür.</td><td>Şəffaf və müqayisə edilə bilən nəticə.</td><td>Aşağı</td></tr>
+          <tr><td><span class="tag current">P1</span></td><td>LNS + Tabu/SA</td><td>Yerli minimumlardan çıxış; cədvəl keyfiyyəti və fallback.</td><td>Fallback 11→9; keyfiyyət artımı.</td><td>Orta</td></tr>
+          <tr><td><span class="tag current">P1</span></td><td>Müəllim təyinatı portfeli</td><td>Müəllim günləri/gündəlik limitlərə uyğun təyinat.</td><td>Sıx qruplarda əlavə müəllimə qərar vermədən əvvəl yoxlama.</td><td>Orta</td></tr>
+          <tr><td><span class="tag current">P1</span></td><td>Otaq matching</td><td>Otaq təyinatını sistemli optimallaşdırmaq.</td><td>Xüsusi otaqların daha yaxşı istifadəsi; kiçik fallback azalması.</td><td>Aşağı</td></tr>
+          <tr><td><span class="tag current">P2</span></td><td>CP-SAT ehtiyatı</td><td>Çətin hallarda həll/sübut; benchmark.</td><td>Mümkünsüzlüyün sübutu; yüksək keyfiyyətli həll.</td><td>Yüksək</td></tr>
+          <tr><td><span class="tag current">P2</span></td><td>Seed/paralellik (Web Workers)</td><td>Daha çox müxtəliflik və sürət.</td><td>Böyük məktəblərdə daha sürətli axtarış.</td><td>Orta</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note red"><b>Nəyi etməmək lazımdır:</b>
+      <ul>
+        <li>Yalnız “Axtarış cəhdi”ni artırmaq. 50 cəhd də eyni gün paylanması/eyni təyinatla fallback-i 11-dən 9-a endirmədi.</li>
+        <li>Yalnız təsadüfi restarts. Onlar fəza genişlənmirsə, eyni yerli minimumlara qayıdır.</li>
+        <li>Gradient descent-i əsas alqoritm kimi tətbiq etmək. Qərarlar diskretdir, məhdudiyyətlər məntiqidir.</li>
+        <li>Müəllim qrupu tutumunu nəzərə almamaq. XAR 98/100 halında solver 19 saniyə boş axtarır.</li>
+        <li>Mümkünsüz məhdudiyyəti yalnız solverin “tapmadı” deməsi ilə izah etmək. Preflight/CP-SAT sübut lazımdır.</li>
+      </ul>
+    </div>
+
+    <h3>8.2. Məhdud resurslarda qərar ağacı</h3>
+    <ol class="steps">
+      <li><b>Zəruri şərtlər pozulur?</b> <code>total &gt; 5×max</code>, <code>hours &gt; gün×maxSame</code>, qrup tutumu, otaq tutumu. Pozulursa: resurs əlavə et, limiti artır, fallback-i aktiv et. Alqoritm heç nə edə bilməz.</li>
+      <li><b>Müəllim qrupu 85%-dən çoxdur?</b> XAR kimi qruplar üçün müəllim əlavə et və ya gündəlik maksimumu qaldır. 98% halında 2 saatlıq marja var; gün səviyyəsində çox sıxdır.</li>
+      <li><b>Bütün zəruri şərtlər ödənir, amma solver uğursuzdur?</b> Bu, kombinativ axtarış məsələsidir: sərbəst günlər, LNS/Tabu/SA, təyinat portfeli, ehtiyat CP-SAT.</li>
+      <li><b>Solver uğurludur, fallback &gt; min?</b> Otaq təyinatını/matching-i yoxla; LNS ilə 2 əlavə dərsi laboratoriyaya keçirməyə çalış; mümkün deyilsə, otaq əlavə et və ya fallback-i qəbul et.</li>
+      <li><b>Hər şey uğurludur, amma keyfiyyət aşağıdır?</b> Yumşaq üstünlükləri (çətin/yüngül fənlər, saat/gün, son dərs) tənzimlə; Axtarış cəhdini artır.</li>
+    </ol>
+
+    <h3>8.3. Test planı</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Test</th><th>Məqsəd</th><th>Gözlənilən / cari</th></tr></thead>
+        <tbody>
+          <tr><td>Baza 40 sinif, 10 cəhd</td><td>Normal iş rejimi</td><td>Uğurlu; keyfiyyət 82; fallback 11 (min 9); ~1.5 s</td></tr>
+          <tr><td>1 bio, fallback aktiv</td><td>Məhdud otaq</td><td>Uğurlu; fallback 11; 2 dərs optimaldan artıq</td></tr>
+          <tr><td>1 bio, fallback söndürülmüş</td><td>Sərt otaq</td><td>UI preflight bloklayır; core 50.7 s uğursuz</td></tr>
+          <tr><td>2 bio, fallback aktiv</td><td>Otaq əlavə etmə dəyəri</td><td>Uğurlu; fallback 0; keyfiyyət 85</td></tr>
+          <tr><td>teacherMax=5</td><td>Normal müəllim limiti</td><td>Uğurlu; keyfiyyət 81.5</td></tr>
+          <tr><td>teacherMax=4, XAR</td><td>Müəllim qrupu dar boğazı</td><td>Uğursuz; XAR 98/100; 1 XAR müəllimi ilə uğurlu</td></tr>
+          <tr><td>maxSameSubjectDay=1</td><td>Riyazi mümkünsüzlük</td><td>Uğursuz; preflight yoxlamır; 0.26 s</td></tr>
+          <tr><td>Gün yükünü dəyişmək</td><td>Gün paylanması</td><td>Hazırda yalnız qalıq dəyişir; baza dəyişmir</td></tr>
+          <tr><td>Müəllim günü bağlamaq</td><td>Gün manevri</td><td>Preflight tutum yoxlaması; solver gün paylanması səbəbindən çətinləşir</td></tr>
+          <tr><td>Sərbəst günlər (təklif)</td><td>P0 təsiri</td><td>Gözlənilir: daha çox uğurlu hal; Cüməni yüngülləşdirmək</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Hər dəyişiklikdən əvvəl/sonra eyni test paketi işlədilməli; nəticələr cədvəldə müqayisə olunmalıdır. Uğur, vaxt, fallback, keyfiyyət və sübut ayrı-ayrı ölçülməlidir.</p>
+
+    <h3>8.4. Yekun</h3>
+    <ul>
+      <li><b>Hazırkı solver:</b> normal məktəb şəraitində sürətli, çoxsaylı yumşaq üstünlükləri nəzərə alan, otaq/ müəllim idarəsi olan faydalı evristikadır.</li>
+      <li><b>Məhdud resurslarda:</b> əsas problem riyazi mümkünsüzlük və axtarış fəzasının dar götürülməsidir. Gün paylanması, müəllim təyinatı və boş yuvalar olmadan 10/50 cəhd eyni nəticəni verir.</li>
+      <li><b>Gradient descent:</b> birbaşa uyğun deyil; diskret lokal axtarış/CP-SAT daha təbii və etibarlıdır.</li>
+      <li><b>Ən yaxşı kiçik addım:</b> preflight-ı gücləndirmək (müəllim qrupu, fənn günü) və gün paylanmasını sərbəstləşdirmək.</li>
+      <li><b>Ən yaxşı orta addım:</b> LNS + Tabu/SA; təyinat portfeli; otaq matching.</li>
+      <li><b>Ən yaxşı uzunmüddətli ehtiyat:</b> CP-SAT əsaslı ayrıca “hard mode” (məktəb brauzerindən kənar).</li>
+    </ul>
+    <div class="note green"><b>Mənim əsas tövsiyəm:</b> əvvəlcə P0-1 (gün paylanması) və P0-2 (preflight) işlərini edin; nəticələri nümunə üzərində ölçün. Sonra P1-1 (LNS) və P1-2 (təyinat portfeli) əlavə edin. CP-SAT-ı yalnız sübut/çətin hal ehtiyacı yarandıqda ayrıca alət kimi saxlayın.</div>
+  </section>
+
+  <section class="card" id="xerite">
+    <h2>9. Kod xəritəsi</h2>
+    <p>Əsas fayl: <code>Generator/Cedvei_qurma.html</code>. Aşağıdakı funksiya adları bugünkü versiyaya aiddir.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Funksiya</th><th>Rolu</th><th>Əsas məhdudiyyətlər / qeydlər</th></tr></thead>
+        <tbody>
+          <tr><td><code>defaultConfig</code></td><td>Başlanğıc parametrlər</td><td>teacherMax 6; maxSame 2; dayWeights; firstBan; roomFallback true.</td></tr>
+          <tr><td><code>dayCapacities</code></td><td>Hər sinfin gün üzrə dərs sayı</td><td>Dəqiq paylanma; boş yuva yox.</td></tr>
+          <tr><td><code>solveOnce</code></td><td>Sərbəst sinif qurucusu</td><td>Backtracking; siniflər arası yox; saxta müəllimlər.</td></tr>
+          <tr><td><code>makeRelaxedModel</code></td><td>Saxta model</td><td>70 əlavə otaq/növ; unikal saxta müəllimlər.</td></tr>
+          <tr><td><code>repairSchedule</code></td><td>Min-conflicts təmiri</td><td>Yalnız sinif daxili swap; 5% uphill; C_slot+C_day+C_room.</td></tr>
+          <tr><td><code>costBreakdown</code></td><td>Axtarış kostu</td><td>slot/day/room; fallback aktivdirsə room=0.</td></tr>
+          <tr><td><code>validSwap</code></td><td>Hərəkət məhdudiyyətləri</td><td>Fənn/müəllim günü, maxSame, firstBan, lastBan.</td></tr>
+          <tr><td><code>roomExcessDelta</code></td><td>Otaq artığı dəyişikliyi</td><td>Xüsusi otaq növü üzrə.</td></tr>
+          <tr><td><code>optimizeRooms</code></td><td>Otaq yerli optimallaşdırma</td><td>Yalnız ciddi azalma; 20 pass.</td></tr>
+          <tr><td><code>solve</code></td><td>Çoxbaşlanğıc idarəsi</td><td>10 cəhd; determinist seed; ən yaxşı fallback/keyfiyyət.</td></tr>
+          <tr><td><code>solveByDfs</code></td><td>Ehtiyat DFS</td><td>3 cəhd; təmir/otaq optimallaşdırması yox.</td></tr>
+          <tr><td><code>stats</code></td><td>Keyfiyyət/itki</td><td>conflicts, firstViolations, lateDifficult.</td></tr>
+          <tr><td><code>roomFallbackInfo</code></td><td>Fallback statistikası</td><td>fallback, minFallback, avoidable.</td></tr>
+          <tr><td><code>preflight</code></td><td>İlkin mümkünlük yoxlaması</td><td>Müəllim/fənn günü, sinif limiti, strict otaq.</td></tr>
+          <tr><td><code>teacherPressureData</code></td><td>Müəllim qrupları</td><td>Ortaq müəllimlər üzrə qrup; 85% xəbərdarlıq.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Nəticə:</b> Bu sənəd kodun hazırkı məntiqini təsvir edir. P0/P1 təklifləri həyata keçiriləndə bu xəritə və test nəticələri yenilənməlidir.</div>
+  </section>
+
+  <section class="card" id="luget">
+    <h2>10. Lüğət</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Termin</th><th>İzah</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sərt məhdudiyyət</b></td><td>Pozulmasına icazə verilməyən qayda (müəllim toqquşması, sinif limiti və s.).</td></tr>
+          <tr><td><b>Yumşaq məhdudiyyət</b></td><td>Mümkün qədər yaxşı yerinə yetirilən üstünlük (çətin fənnin erkən olması və s.).</td></tr>
+          <tr><td><b>Hədəf funksiyası</b></td><td>Minimallaşdırılan və ya maksimallaşdırılan riyazi göstərici.</td></tr>
+          <tr><td><b>Axtarış kostu</b></td><td>Təmir mərhələsinin azaltdığı C_slot+C_day+C_room.</td></tr>
+          <tr><td><b>Hesabat itkisi (L)</b></td><td>10×toqquşma + 2×birinci dərs + 0.5×gec çətin.</td></tr>
+          <tr><td><b>Keyfiyyət (Q)</b></td><td>100 - L (maksimum 100).</td></tr>
+          <tr><td><b>Min-conflicts</b></td><td>Konfliktli dəyişənləri seçib onları azaltmağa çalışan yerli axtarış.</td></tr>
+          <tr><td><b>Simulated annealing (SA)</b></td><td>Pis hərəkəti temperaturla azalan ehtimalla qəbul edən stoxastik axtarış.</td></tr>
+          <tr><td><b>Tabu search</b></td><td>Son hərəkətləri yadda saxlayıb təkrarı qadağan edən axtarış.</td></tr>
+          <tr><td><b>LNS</b></td><td>Large Neighborhood Search: həllin bir hissəsini silib yenidən qurmaq.</td></tr>
+          <tr><td><b>CP-SAT</b></td><td>Google OR-Tools-un məhdudiyyət proqramlaşdırma solveri.</td></tr>
+          <tr><td><b>MILP</b></td><td>Qarışıq tam ədədli xətti proqramlaşdırma.</td></tr>
+          <tr><td><b>Relaxed model</b></td><td>Bəzi məhdudiyyətləri yumşaldılmış müvəqqəti model (saxta müəllimlər/otaqlar).</td></tr>
+          <tr><td><b>Fallback</b></td><td>Xüsusi otaq tapılmayanda dərsi adi sinifdə keçirmək.</td></tr>
+          <tr><td><b>MinFallback</b></td><td>Həftəlik otaq tutumuna görə nəzəri minimum fallback.</td></tr>
+          <tr><td><b>Avoidable</b></td><td>Fallback - minFallback; axtarışın azalda biləcəyi hissə.</td></tr>
+          <tr><td><b>Gün paylanması</b></td><td>Sinfin hər gün neçə dərsinin olması.</td></tr>
+          <tr><td><b>Portfel</b></td><td>Bir neçə fərqli başlanğıc/təyinat variantını yoxlayıb ən yaxşısını seçmək.</td></tr>
+          <tr><td><b>Leksikoqrafik</b></td><td>Əvvəlcə birinci, bərabərlikdə ikinci, sonra üçüncü meyarı seçmək.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Bu sənəd 16 dekabr 2026 tarixində hazırkı kod və nümunə testləri əsasında yazılıb. Metodik təkliflər tətbiq üçün yol xəritəsidir; hər dəyişiklik ayrıca test və ölçmə tələb edir.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Məktəb ERP · Cədvəl studiyası</b> — texniki sənəd. Bu sənəd hazırkı alqoritmin təhlili və təkliflərdir; tətbiqin bugünkü davranışı <code>Generator/Cedvei_qurma.html</code> faylındakı kodla müəyyən olunur.</p>
+  </div>
+</footer>
+
+</body>
+</html>

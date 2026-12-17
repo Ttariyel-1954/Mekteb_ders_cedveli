@@ -3,1648 +3,499 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tətbiqin şərhi — Məktəb dərs cədvəli</title>
+<title>Məktəb dərs cədvəli — sadə təlimat</title>
 <style>
-:root{--bg:#f4f7fb;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--card:#fff;--indigo:#4338ca;--indigo2:#6366f1;--green:#059669;--red:#dc2626;--soft:#eef2ff}
+:root{
+  --blue:#1d4ed8; --blue-dark:#1e3a8a; --ink:#172033; --muted:#5f6b7f;
+  --line:#d9e2f2; --bg:#f5f8ff; --white:#fff; --green:#0f766e; --green-bg:#ecfdf5;
+  --amber:#92400e; --amber-bg:#fffbeb; --red:#b91c1c; --red-bg:#fef2f2;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#e0e7ff 0,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
-a{color:var(--indigo)}
-.hero{padding:44px 24px 34px;background:linear-gradient(135deg,#312e81,#4338ca 55%,#6366f1);color:#fff}
-.wrap{max-width:1120px;margin:0 auto}
-.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:0 0 12px}
-.hero p{margin:0;max-width:850px;color:#e0e7ff;font-size:16px}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.badge{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}
-main{max-width:1120px;margin:0 auto;padding:24px 24px 100px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 4px 18px rgba(15,23,42,.04)}
-h2{font-size:26px;letter-spacing:-.03em;margin:0 0 8px}
-h3{font-size:18px;margin:24px 0 8px;letter-spacing:-.01em}
-h4{font-size:14px;margin:18px 0 6px;color:#334155;text-transform:uppercase;letter-spacing:.04em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:17px}
+a{color:var(--blue)}
+code{font-family:Consolas,Menlo,monospace;background:#eef3ff;padding:1px 5px;border-radius:5px;font-size:.93em;word-break:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#0b1b46,#1d4ed8);color:#fff;padding:38px 0 34px}
+.hero .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin-bottom:8px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 12px}
+.hero h1 span{color:#bfdbfe}
+.hero .lead{font-size:20px;margin:0 0 20px;color:#e5edff}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;text-decoration:none;padding:11px 17px;border-radius:10px;font-weight:700;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.1)}
+.btn.primary{background:#fff;color:#15327a;border-color:#fff}
+.btn:hover{filter:brightness(1.04)}
+.hero .small{font-size:14px;color:#dbe6ff;margin:10px 0 0}
+main{padding:28px 0 60px}
+.main{padding:28px 0 60px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 8px 30px rgba(16,42,96,.05)}
+h2{font-size:25px;line-height:1.25;margin:0 0 12px;color:#0f2557}
+h3{font-size:19px;margin:20px 0 8px;color:#17346e}
+h4{font-size:17px;margin:16px 0 6px}
 p{margin:8px 0}
-.muted{color:var(--muted);font-size:14px}
-.lead{font-size:17px}
-.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
-.toc a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:11px;text-decoration:none;background:#fbfdff;font-weight:700;font-size:13px}
-.toc a:hover{background:var(--soft)}
-@media(max-width:720px){.toc{grid-template-columns:1fr}}
-.step{position:relative;padding-left:58px}
-.step:before{content:attr(data-n);position:absolute;left:0;top:20px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--indigo),var(--indigo2));color:#fff;font-weight:900}
-.box{position:relative;margin:12px 0;border:1px solid #c7d2fe;border-radius:14px;overflow:hidden;background:#0f172a}
-.box .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#1e293b;color:#cbd5e1;font-size:12px}
-.box pre{margin:0;padding:16px;overflow:auto;color:#e2e8f0;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
-.box .cmt{color:#94a3b8}
-.copy{border:1px solid #475569;background:#334155;color:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:12px;cursor:pointer}
-.copy:hover{background:#4338ca;border-color:#4338ca}
-.note{background:#eef2ff;border:1px solid #c7d2fe;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
-.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
-.ok{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
-.bad{background:#fef2f2;border:1px solid #fecaca;border-radius:13px;padding:13px 15px;margin:12px 0;font-size:14px}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-th,td{border-bottom:1px solid #eef2f7;padding:9px;text-align:left;vertical-align:top}
-th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#475569}
-code.inline{background:#eef2ff;padding:2px 6px;border-radius:6px;font:13px ui-monospace,Menlo,monospace}
-kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:6px;padding:2px 6px;font:12px ui-monospace,Menlo,monospace}
-.check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:14px}
-.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--indigo)}
-details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fbfdff}
-summary{font-weight:800;cursor:pointer}
-footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
-@media print{.copy,.toc{display:none}.card{box-shadow:none;break-inside:avoid}.box{break-inside:avoid}details{break-inside:avoid}}
+ul,ol{margin:8px 0 12px;padding-left:24px}
+li{margin:5px 0}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+.note{background:#f4f8ff;border-left:5px solid var(--blue);padding:12px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.note.green{background:var(--green-bg);border-left-color:var(--green);color:#134e4a}
+.note.amber{background:var(--amber-bg);border-left-color:#d97706;color:#78350f}
+.note.red{background:var(--red-bg);border-left-color:var(--red);color:#7f1d1d}
+.quick{border:2px solid #bfdbfe;background:linear-gradient(180deg,#ffffff,#f7faff)}
+.quick h2{margin-top:0}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:14px 0 6px}
+.toc a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:#17346e;font-weight:600}
+.toc a:hover{background:#eef5ff}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15.5px}
+th,td{border:1px solid #dbe4f3;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef4ff;color:#14336f;font-weight:700}
+tr:nth-child(even) td{background:#fbfdff}
+.pill{display:inline-block;background:#eef3ff;color:#1d4ed8;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.pill.green{background:#e7f8f2;color:#0f766e}
+.pill.amber{background:#fff3d6;color:#92400e}
+.steps{counter-reset:step;list-style:none;padding-left:0}
+.steps li{counter-increment:step;position:relative;padding:9px 12px 9px 48px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.steps li::before{content:counter(step);position:absolute;left:13px;top:10px;width:25px;height:25px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:25px;font-weight:700;font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:#17346e}
+details[open] summary{margin-bottom:8px}
+.kbd{display:inline-block;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#f8fafc;font-family:Consolas,monospace;font-size:.9em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}body{font-size:16px}.card{padding:18px}}
+@media print{.hero{padding:18px 0}.btn{display:none}.card{box-shadow:none;break-inside:avoid}.toc{display:none}a{color:#000;text-decoration:none}}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px;background:#fff}
 </style>
 </head>
 <body>
+
 <header class="hero">
   <div class="wrap">
-    <h1>Tətbiqin şərhi</h1>
-    <p class="lead">Məktəb dərs cədvəli proqramı: nə üçündür, necə işləyir, hansı fayllar lazımdır,
-    cədvəl necə qurulur, nəticə necə yoxlanılır və Excel/PDF faylları hara yazılır.
-    Bu sənəd məktəb direktoru, müavini, zavuç və katibə üçün yazılıb; texniki bilik tələb etmir.</p>
-    <div class="badges">
-      <span class="badge">Bir məktəb</span>
-      <span class="badge">40 siniflik nümunə</span>
-      <span class="badge">2 nömrəli əlavə</span>
-      <span class="badge">Excel + PDF</span>
+    <div class="eyebrow">Məktəblər üçün sadə təlimat</div>
+    <h1>Dərs cədvəlini <span>brauzerdə</span> qurmaq</h1>
+    <p class="lead">GitHub-dan endir. Excel-ləri doldur. Cədvəli yarat.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/archive/refs/heads/main.zip" target="_blank" rel="noopener">⬇ ZIP-i endir</a>
+      <a class="btn" href="https://github.com/Ttariyel-1954/Mekteb_ders_cedveli" target="_blank" rel="noopener">GitHub səhifəsi</a>
+      <a class="btn" href="Generator/Cedvei_qurma.html">Tətbiqi aç</a>
     </div>
+    <p class="small">Windows 10/11 · Google Chrome və ya Microsoft Edge · Terminal, Git, Python lazım deyil</p>
   </div>
 </header>
 
-<main>
-  <div class="card">
-    <h2>Qısa xülasə</h2>
-    <p>Bu proqram məktəbin tədris planı, müəllimləri, sinifləri və otaqları haqqında Excel
-    məlumatlarını oxuyur; verilən qaydalara uyğun dərs cədvəlini qurur; nəticəni yoxlama
-    hesabatı ilə göstərir; sonra Excel və PDF kimi ixrac edir.</p>
-    <table>
-      <thead><tr><th>Nə edir?</th><th>Nəticə</th></tr></thead>
-      <tbody>
-        <tr><td>Excel fayllarını yoxlayır</td><td>Səhv fayl yüklənmir, səbəb göstərilir</td></tr>
-        <tr><td>Nazirlik və məktəb planını müqayisə edir</td><td>Fərqli sinif–fənn saatları</td></tr>
-        <tr><td>Cədvəli qurur</td><td>Bütün siniflər üçün dərs cədvəli</td></tr>
-        <tr><td>Nəticəni izah edir</td><td>Cəhd, addım, itki, keyfiyyət, zəif yerlər</td></tr>
-        <tr><td>Nəticəni saxlayır</td><td>Excel, PDF və CSV</td></tr>
-      </tbody>
-    </table>
-    <div class="note"><b>Ən vacib qayda:</b> proqram <b>sizin məktəbiniz üçün bir dəfə</b> qurulub;
-    başqa məktəb üçün kodu dəyişmək lazım deyil. Yalnız Excel fayllarını dəyişmək kifayətdir.</div>
-  </div>
+<main class="wrap">
 
-  <div class="card">
-    <h2>İçindəkilər</h2>
-    <nav class="toc">
-      <a href="#a1">1. Layihənin təyinatı</a>
-      <a href="#a2">2. Qovluq xəritəsi</a>
-      <a href="#a3">3. İşləmə prinsipi</a>
-      <a href="#a4">4. İlk dəfə açılış</a>
-      <a href="#a5">5. Lazım olan 7 Excel</a>
-      <a href="#a6">6. Mərhələ 1 — Məlumat</a>
-      <a href="#a7">7. Mərhələ 2 — Parametrlər</a>
-      <a href="#a8">8. Mərhələ 3 — Qaydalar</a>
-      <a href="#a9">9. Mərhələ 4 — Cədvəli qur</a>
-      <a href="#a10">10. Nəticəni oxu</a>
-      <a href="#a11">11. Yoxlama siyahısı</a>
-      <a href="#a12">12. Excel və PDF</a>
-      <a href="#a13">13. Plan və 2 nömrəli əlavə</a>
-      <a href="#a14">14. Avtomatik komanda sətri</a>
-      <a href="#a15">15. Səhvlər və suallar</a>
-      <a href="#a16">16. Təhlükəsizlik</a>
-      <a href="#a17">17. Sözlük</a>
-    </nav>
-  </div>
+  <section class="card quick">
+    <h2>Ən qısa yol: 5 addım</h2>
+    <ol class="steps">
+      <li><b>ZIP-i endirin.</b> Yuxarıdakı “ZIP-i endir” düyməsini basın. Fayl “Yükləmələr” qovluğuna düşəcək.</li>
+      <li><b>ZIP-i açın.</b> ZIP faylına sağ klikləyin → <b>“Arxivdən çıxar”</b> (Windows 11) və ya <b>“Extract All...”</b> (Windows 10). Qovluğu seçin və çıxarın.</li>
+      <li><b>Tətbiqi açın.</b> Açılan qovluqda <code>Generator</code> qovluğuna girin və <code>Cedvei_qurma.html</code> faylını iki dəfə klikləyin.</li>
+      <li><b>Excel qovluğunu seçin.</b> Proqramda <b>“Məktəbin qovluğunu seç”</b> düyməsini basın və Excel fayllarınızın olduğu qovluğu seçin.</li>
+      <li><b>Cədvəli yaradın.</b> Aşağıda <b>“Cədvəl yaradılsın”</b> düyməsini basın.</li>
+    </ol>
+    <div class="note green"><b>Rahat olun:</b> Terminal, Git, Python və ya əlavə proqram quraşdırmaq lazım deyil. Proqram brauzerdə işləyir. Excel məlumatlarınız serverə göndərilmir.</div>
+    <div class="note amber"><b>Nəyə görə bu təlimatda çox başlıq var?</b> Tətbiqin üç əsas hissəsi var: məlumat, qaydalar və nəticə. Hər hissədə məktəbin öz qaydalarını dəyişmək üçün çox seçim var. Ona görə təlimatda da çox başlıq var. İlk istifadə üçün sizə yalnız yuxarıdakı 5 addım və “Cədvəl yaradılsın” düyməsi lazımdır. Qalan başlıqlar parametrləri dəyişmək üçündür.</div>
+    <p class="small">Başlıqdakı “40 sinif · 1 131 dərs” yazısı nümunənin rəqəmləridir. Sizin məktəbinizin rəqəmləri məlumatı yüklədikdən sonra dəyişir.</p>
+  </section>
 
-  <section class="card" id="a1">
-    <h2>1. Layihənin təyinatı</h2>
-    <p>Məktəbdə dərs cədvəli qurmaq çətin işdir: hər sinif üçün həftəlik saatlar, hər müəllimin
-    günləri, otaqlar, birinci dərs qadağaları və bir-birinə uyğun olmayan tələblər eyni vaxtda
-    nəzərə alınmalıdır. Bu proqram həmin işi sistemli şəkildə yerinə yetirməyə kömək edir.</p>
-    <h3>Proqram nəyi avtomatlaşdırır?</h3>
+  <nav class="toc" aria-label="Mündəricat">
+    <a href="#lazim">1. Sizə nə lazımdır?</a>
+    <a href="#endir">2. GitHub-dan endirmək</a>
+    <a href="#ac">3. Tətbiqi açmaq</a>
+    <a href="#terminal">4. Terminal lazımdırmı?</a>
+    <a href="#excel">5. Excel faylları</a>
+    <a href="#interfeys">6. Proqramın interfeysi</a>
+    <a href="#parametr">7. Parametrləri dəyişmək</a>
+    <a href="#netice">8. Nəticəni oxumaq</a>
+    <a href="#suallar">9. Səhvlər və suallar</a>
+    <a href="#link">10. Məktəbə link</a>
+  </nav>
+
+  <section class="card" id="lazim">
+    <h2>1. Sizə nə lazımdır?</h2>
     <ul>
-      <li>Excel fayllarının yoxlanması;</li>
-      <li>tədris planı ilə məktəb planının müqayisəsi;</li>
-      <li>müəllim, sinif və otaq toqquşmalarının axtarılması;</li>
-      <li>qaydalara uyğun variantların yaradılması;</li>
-      <li>nəticənin keyfiyyət və itki balı ilə qiymətləndirilməsi;</li>
-      <li>Excel/PDF formatında ixrac.</li>
+      <li><b>Windows 10 və ya Windows 11</b> olan kompüter.</li>
+      <li><b>Google Chrome</b> və ya <b>Microsoft Edge</b> brauzeri.</li>
+      <li><b>Microsoft Excel</b> və ya pulsuz <b>LibreOffice Calc</b> (Excel fayllarını redaktə etmək üçün).</li>
+      <li><b>İnternet</b> (GitHub-dan endirmək və Excel fayllarını oxumaq üçün).</li>
     </ul>
-    <p>Proqram <b>məktəbin qərarını əvəz etmir</b>: o, qaydaları nəzərə alan variant təklif edir;
-    son sözü direktor, müavin və ya zavuç verir.</p>
+    <div class="note"><b>Lazım olmayan şeylər:</b> Git, terminal, Python, Node.js, əlavə server, admin hüququ. Proqram quraşdırılmır. Siz sadəcə brauzerdə bir səhifə açırsınız.</div>
+    <div class="note green"><b>Məlumatlarınız:</b> Excel faylları kompüterinizdə qalır və brauzerdə işlənir. Şagird adı, telefonu və ya balı lazım deyil. Cədvəl üçün yalnız siniflər, fənlər, müəllimlər, otaqlar və tədris planı lazımdır.</div>
+    <p><b>Planşet və ya telefondan</b> istifadə etmək olmaz; kompüter daha rahatdır.</p>
+    <details>
+      <summary>İnternet yoxdursa nə etməli?</summary>
+      <p>Excel fayllarını Excel-də <b>Fayl → Fərqli saxla → CSV UTF-8 (vergüllə ayrılmış)</b> kimi yadda saxlayın. Proqram CSV fayllarını internetsiz də oxuyur. Excel (.xlsx) çıxışı və bəzi digər funksiyalar üçün internet lazımdır.</p>
+    </details>
   </section>
 
-  <section class="card" id="a2">
-    <h2>2. Qovluq xəritəsi</h2>
-    <div class="box"><div class="bar"><span>Layihə qovluğu</span><button class="copy">Kopyala</button></div><pre>
-Mekteb_ders_cedveli/
-├── README.md                    qısa giriş
-├── Tətpiqin_şərhi.html         bu sənəd
-├── requirements.txt             Python kitabxanası (lazım olsa)
-├── Gələn_EXSEL/
-│   └── Gələn_EXSEL-lər/         məktəbin 7 Excel faylı
-├── Tədris_planları/              plan və PDF
-├── Generator/
-│   ├── Cedvei_qurma.html        əsas tətbiq
-│   ├── Cedveller.html           açılış səhifəsi
-│   ├── cedvel_yarat.py          komanda sətri ilə Excel
-│   └── plan_muqayise.py         plan müqayisəsi
-├── Hazır_cədvəl/                nəticə qovluğu
-└── Sənədlər/                    əlavə təlimat
-</pre></div>
-    <p>İstifadəçi üçün ən vacib fayl:</p>
-    <p><a href="Generator/Cedvei_qurma.html"><b>Generator/Cedvei_qurma.html</b></a></p>
-    <p>Bu fayl brauzerdə açılır; Python, server və ya quraşdırma tələb etmir.</p>
-  </section>
+  <section class="card" id="endir">
+    <h2>2. GitHub-dan endirmək</h2>
+    <p>GitHub-dan endirmək üçün <b>Git, GitHub Desktop və ya terminal lazım deyil</b>. Sadəcə ZIP faylını endirib açırsınız.</p>
 
-  <section class="card" id="a3">
-    <h2>3. İşləmə prinsipi — sadə dildə</h2>
-    <ol>
-      <li><b>Məlumat:</b> Excel faylları yüklənir və yoxlanılır.</li>
-      <li><b>Plan:</b> Nazirliyin planı ilə məktəbin planı müqayisə edilir.</li>
-      <li><b>Qaydalar:</b> müəllim günləri, fənn günləri, gündəlik limitlər seçilir.</li>
-      <li><b>Axtarış:</b> proqram bir neçə cəhd edir, hər cəhdin itkisini hesablayır.</li>
-      <li><b>Nəticə:</b> ən aşağı itkili variant göstərilir; toqquşmalar, zəif yerlər izah olunur.</li>
-      <li><b>İxrac:</b> Excel və ya PDF kimi seçdiyiniz qovluğa yazılır.</li>
+    <h3>2.1. Ən sadə yol</h3>
+    <ol class="steps">
+      <li>Chrome və ya Edge brauzerini açın.</li>
+      <li>Yuxarıdakı <b>“ZIP-i endir”</b> düyməsini basın.</li>
+      <li>Brauzer ZIP faylını <b>“Yükləmələr”</b> qovluğuna endirəcək.</li>
+      <li>Yükləmələr qovluğunu açın. ZIP faylına sağ klikləyin.</li>
+      <li><b>Windows 11-də:</b> “Arxivdən çıxar”ı seçin.<br><b>Windows 10-da:</b> “Extract All...” seçin.</li>
+      <li>Çıxarılacaq qovluğu seçin (məsələn, Masaüstü → <code>Məktəb_Dərs_Cədvəli</code>) və <b>“Arxivdən çıxar” / “Extract”</b> düyməsini basın.</li>
+      <li>Açılan qovluğu göstərin. İçində <code>Generator</code>, <code>Gələn_EXSEL</code>, <code>README.md</code> və başqa fayllar olacaq.</li>
     </ol>
-    <div class="note"><b>Itki nədir?</b> Sərt qaydalar pozula bilməz; yumşaq qaydaların pozulması
-    itki balı ilə ifadə olunur. Aşağı itki = daha yaxşı cədvəl.</div>
+
+    <h3>2.2. GitHub səhifəsindən endirmək</h3>
+    <ol>
+      <li>Brauzerdə repo səhifəsini açın: <a href="https://github.com/Ttariyel-1954/Mekteb_ders_cedveli" target="_blank" rel="noopener">github.com/Ttariyel-1954/Mekteb_ders_cedveli</a>.</li>
+      <li>Yaşıl <b>“Code”</b> düyməsini basın.</li>
+      <li>Açılan menyuda <b>“Download ZIP”</b> seçin. “Open with GitHub Desktop” və ya “Clone” seçməyin.</li>
+    </ol>
+
+    <div class="note amber"><b>Nəyi etməyin:</b> “Clone”, “GitHub Desktop”, “Fork” və terminalda <code>git clone</code> yazmaq. Sizə bunların heç biri lazım deyil.</div>
+    <div class="note"><b>Yeni versiya gələndə:</b> Yeni ZIP-i endirib açın. <code>Generator</code> qovluğundakı <code>Cedvei_qurma.html</code> faylını köhnəsi ilə əvəz edin. Excel fayllarınıza toxunmayın.</div>
   </section>
 
-  <section class="card" id="a4">
-    <h2>4. İlk dəfə açılış</h2>
-    <h3>GitHub-dan endirmə</h3>
-    <p>GitHub səhifəsində <b>Code → Download ZIP</b> edin, ZIP-i açın və
-    <code class="inline">Generator/Cedvei_qurma.html</code> faylını iki dəfə klikləyin.</p>
-    <h3>Git ilə</h3>
-    <div class="box"><div class="bar"><span>Terminal</span><button class="copy">Kopyala</button></div><pre>
-git clone https://github.com/Ttariyel-1954/Mekteb_ders_cedveli.git
-cd Mekteb_ders_cedveli
-open Generator/Cedvei_qurma.html        # macOS
-start Generator\Cedvei_qurma.html       # Windows
-</pre></div>
-    <div class="warn"><b>XLSX faylları:</b> brauzer Excel fayllarını oxumaq üçün internetə ehtiyac
-    duyur. İnternet yoxdursa, Excel-də <b>Fayl → Fərqli saxla → CSV UTF-8</b> edib CSV yükləyin.</div>
+  <section class="card" id="ac">
+    <h2>3. Tətbiqi açmaq</h2>
+    <ol class="steps">
+      <li>Endirdiyiniz və arxivdən çıxardığınız qovluğu açın.</li>
+      <li><code>Generator</code> qovluğuna girin.</li>
+      <li><code>Cedvei_qurma.html</code> faylını iki dəfə klikləyin.</li>
+      <li>Brauzer açılacaq və proqram görünəcək.</li>
+    </ol>
+    <p>Proqramın başlığı: <b>“Məktəb ERP · Cədvəl studiyası”</b>. Yuxarıda 3 addım görünür: <b>1 · Məlumat</b>, <b>2 · Qaydalar</b>, <b>3 · Cədvəl</b>.</p>
+
+    <details>
+      <summary>Fayl Notepad, Word və ya başqa proqramda açıldı</summary>
+      <p>Fayla sağ klikləyin → <b>“Open with”</b> (Aç) → <b>Google Chrome</b> və ya <b>Microsoft Edge</b> seçin. Ya da brauzeri açıb <code>Cedvei_qurma.html</code> faylını brauzerin pəncərəsinə sürükləyin.</p>
+    </details>
+    <details>
+      <summary>Səhifə boş görünür və ya yüklənmir</summary>
+      <p>Brauzeri yeniləyin: <span class="kbd">Ctrl</span> + <span class="kbd">F5</span>. Chrome və ya Edge istifadə edin. Brauzerin internet bağlantısı olduğundan əmin olun. Səhifəni bir az gözləyin; Excel oxuyan hissənin yüklənməsi üçün bir neçə saniyə lazım ola bilər.</p>
+    </details>
+    <div class="note"><b>Quraşdırma yoxdur:</b> Bu, adi proqram (`.exe`) deyil. Fayl açılanda heç bir şey quraşdırılmır. Qısayol yaratmaq istəsəniz, fayla sağ klikləyib “Send to → Desktop (shortcut)” edə bilərsiniz.</div>
+    <p class="small">Yuxarıdakı başlıqda “40 sinif · 1 131 dərs” yazılıb. Bu, nümunə məlumatın rəqəmləridir. Sizin məktəbinizin rəqəmləri məlumatı yüklədikdən sonra aşağıdakı bölmələrdə görünəcək.</p>
   </section>
 
-  <section class="card" id="a5">
-    <h2>5. Lazım olan 7 Excel</h2>
-    <p>Fayllar <code class="inline">Gələn_EXSEL/Gələn_EXSEL-lər/</code> qovluğundadır (və ya
-    brauzerdə ayrı-ayrı seçilir).</p>
-    <table>
-      <thead><tr><th>Fayl</th><th>Sütunlar</th><th>Nə üçün</th></tr></thead>
-      <tbody>
-        <tr><td><b>00_mekteb.xlsx</b></td><td><code class="inline">ad, tedris_ili</code></td><td>Məktəbin adı</td></tr>
-        <tr><td><b>02_otaglar.xlsx</b></td><td><code class="inline">otaq_nomresi, mertebe, teyinat, tutum</code></td><td>Otaq və növ</td></tr>
-        <tr><td><b>03_fenler.xlsx</b></td><td><code class="inline">kod, ad</code></td><td>Fənn adları</td></tr>
-        <tr><td><b>04_muellimler.xlsx</b></td><td><code class="inline">telefon, ad, soyad, fenler, fexri_ad, elmi_derece</code></td><td>Müəllimlər</td></tr>
-        <tr><td><b>06_sinifler.xlsx</b></td><td><code class="inline">ad, grade, parallel, otaq_ad, növbə</code></td><td>Siniflər; yalnız I–IV-də otaq_ad</td></tr>
-        <tr><td><b>12_tedris_plani_nazirlik.xlsx</b></td><td><code class="inline">sinif, fen_kod, heftelik_saat</code></td><td>Nazirliyin planı</td></tr>
-        <tr><td><b>13_mekteb_tedris_plani.xlsx</b></td><td>eyni sütunlar</td><td>Məktəbin planı</td></tr>
-      </tbody>
-    </table>
-    <p><b>11_sinif_fenleri.xlsx</b> ayrıca lazım deyil — müəllim təyinatları plan və
-    <code class="inline">04_muellimler</code> əsasında avtomatik yaradılır.</p>
-    <div class="warn"><b>Otaq qaydası:</b> <code class="inline">06_sinifler.xlsx</code>-də
-    <code class="inline">otaq_ad</code> yalnız I–IV siniflərində doldurulur (məsələn
-    <code class="inline">I-A-sinfi</code>). V–XI sinifləri sabit otağa bağlanmır; onların
-    dərsləri ibtidai sinif otaqlarından başqa boş otaqlardan dinamik seçilir.</div>
-    <div class="warn"><b>Şagird və valideyn faylları tələb olunmur</b>; serifikasiya balları da
-    cədvəl üçün lazım deyil. Yalnız ad, soyad, fənn, fəxri ad və elmi dərəcə saxlanılır.</div>
-  </section>
-
-  <section class="card step" id="a6" data-n="1">
-    <h2>6. Mərhələ 1 — Məlumatı yüklə</h2>
-    <p><code class="inline">Cedvei_qurma.html</code> səhifəsində <b>1 · Məlumat</b> bölməsi açılır.</p>
-    <h3>Yükləmə yolları</h3>
+  <section class="card" id="terminal">
+    <h2>4. Terminal lazımdırmı?</h2>
+    <p><b>Xeyr.</b> Bu tətbiq üçün terminal, qara pəncərə, komanda sətri, Git və ya Python lazım deyil.</p>
     <ul>
-      <li><b>Nümunə məlumatı yüklə</b> — 40 siniflik hazır nümunə;</li>
-      <li><b>Məktəbin qovluğunu seç</b> — bütün Excel-ləri bir qovluqdan götürür;</li>
-      <li>faylları ayrı-ayrı yükləmə sahələri ilə seçmək.</li>
+      <li>Faylları köçürmək üçün terminal açmağa ehtiyac yoxdur. Windows Explorer (qovluq pəncərəsi) kifayətdir.</li>
+      <li>Faylları kopyalamaq: faylı seçin → <span class="kbd">Ctrl</span> + <span class="kbd">C</span>, qovluğa girin → <span class="kbd">Ctrl</span> + <span class="kbd">V</span>.</li>
+      <li>Proqramı işə salmaq üçün komanda yazmaq lazım deyil. Sadəcə <code>Cedvei_qurma.html</code> faylını iki dəfə klikləyin.</li>
     </ul>
-    <p>Hər fayl yüklənəndə dərhal yoxlanılır:</p>
+    <div class="note"><b>Əgər kimsə sizə “terminaldan yaz” deyirsə:</b> Bu məktəb tətbiqi üçün lazım deyil. Terminal yalnız proqramçıların əlavə (komanda sətri) işləri üçündür.</div>
+    <p>Faylı terminalda açmaq, “cd” yazmaq, “python” işə salmaq və s. — bunların heç birini etməyin. Sizə siçan, klaviatura, brauzer və Excel kifayətdir.</p>
+  </section>
+
+  <section class="card" id="excel">
+    <h2>5. Excel faylları</h2>
+    <p>Excel faylları məktəbin məlumatını daşıyır. Onları redaktə edib proqrama yükləyəcəksiniz. Aşağıda nümunə faylların harada olduğu, necə açılacağı, nəyin dəyişdiriləcəyi və hara qoyulacağı var.</p>
+
+    <h3>5.1. Nümunə fayllar haradadır?</h3>
+    <p>Endirdiyiniz qovluqda:</p>
+    <p><code>Gələn_EXSEL → Gələn_EXSEL-lər</code></p>
+    <p>Bu qovluqda 7 nümunə Excel faylı var:</p>
     <ul>
-      <li>sütun varmı;</li>
-      <li>boş və ya təkrar identifikator varmı;</li>
-      <li>həftəlik saat 1–12 aralığındadırmı;</li>
-      <li>sinif, fənn, müəllim və otaq bir-birinə uyğundurmu.</li>
+      <li><code>00_mekteb.xlsx</code> — məktəbin adı və tədris ili</li>
+      <li><code>02_otaglar.xlsx</code> — otaqlar</li>
+      <li><code>03_fenler.xlsx</code> — fənlər</li>
+      <li><code>04_muellimler.xlsx</code> — müəllimlər</li>
+      <li><code>06_sinifler.xlsx</code> — siniflər</li>
+      <li><code>12_tedris_plani_nazirlik.xlsx</code> — Nazirliyin 2 nömrəli əlavəsi</li>
+      <li><code>13_mekteb_tedris_plani.xlsx</code> — məktəbin öz planı</li>
     </ul>
-    <div class="bad"><b>Səhv fayl YÜKLƏNMİR.</b> Mesajda səbəb yazılır (məsələn “otaq 999 02_otaglar faylında yoxdur”).
-    Səhvi düzəldib faylı yenidən yükləyin.</div>
-    <h3>Yükləmədən sonra saylar</h3>
-    <p>Ekranda sinif, müəllim, fənn, otaq və dərs sayları görünür. Bu saylar məktəbinizin
-    fayllarından götürülür; sabit deyil.</p>
-    <h3>Plan müqayisəsi</h3>
-    <p><b>12</b> Nazirliyin, <b>13</b> məktəbin planıdır. İkisi yükləndikdə fərqlər avtomatik
-    göstərilir. Fərq yoxdursa “Tədris planları uyğundur” yazır.</p>
-  </section>
+    <p><code>11_sinif_fenleri.xlsx</code> nümunədə yoxdur. Bu fayl <b>istəyə bağlıdır</b>: hansı müəllimin hansı sinfə dərs verəcəyi əvvəlcədən məlumdursa, onu əlavə edin. Yoxdursa, proqram plan və müəllim məlumatı əsasında təyinatları özü bölüşdürür.</p>
 
-  <section class="card step" id="a7" data-n="2">
-    <h2>7. Mərhələ 2 — Məktəb parametrləri</h2>
-    <p><b>2 · Qaydalar</b> səhifəsinin yuxarısındakı paneldə bütün əsas saylar bir yerdədir.</p>
-    <table>
-      <thead><tr><th>Sahə</th><th>Nə deməkdir?</th></tr></thead>
-      <tbody>
-        <tr><td>Sinif, müəllim, otaq</td><td>Excel-dən gələn saylar</td></tr>
-        <tr><td>Həftəlik dərs</td><td>Bütün siniflərin həftəlik saat cəmi</td></tr>
-        <tr><td>Gün</td><td>5 iş günü</td></tr>
-        <tr><td>Gündəlik dərs (V–XI)</td><td>Yuxarı siniflər üçün gündə maksimum dərs</td></tr>
-        <tr><td>Dərsin başlanğıcı</td><td>Məsələn 08:20</td></tr>
-        <tr><td>Dərs müddəti</td><td>Məsələn 45 dəqiqə</td></tr>
-        <tr><td>Tənəffüs diaqramı</td><td>Hər dərsdən sonrakı tənəffüs; cədvəldə seçilir</td></tr>
-        <tr><td>Axtarış cəhdi</td><td>Neçə fərqli variant sınanacaq (default 10)</td></tr>
-        <tr><td>Addım limiti</td><td>Bir cəhd üçün maksimum axtarış addımı</td></tr>
-        <tr><td>Ən yaxşı variantı seç</td><td>Bütün uğurlu cəhdləri müqayisə edir</td></tr>
-      </tbody>
-    </table>
-    <h3>Tənəffüs diaqramı</h3>
-    <p><b>Dərs vaxtları diaqramı</b>nda hər dərsin başlanğıcı, bitməsi və ondan sonrakı tənəffüs
-    göstərilir. Tənəffüsü seçdikcə növbəti dərslərin vaxtı avtomatik yenilənir; bu seçim Excel/PDF
-    çıxışına da tətbiq olunur.</p>
-    <h3>Müəllimlər fənn üzrə</h3>
-    <p>Hər fənn üçün ayrıca kart var. Kartın başında <code class="inline">AZD_say=11</code> kimi
-    müəllim sayı, altında ad, soyad, fəxri ad, elmi dərəcə, həftəlik yük və sinif sayı göstərilir.
-    <b>＋ Müəllim əlavə et</b> ilə müəllim əlavə edilir, <b>Sil</b> ilə həmin fənndən çıxarılır.
-    Dəyişiklikdən sonra fənnin dərs təyinatları mövcud müəllimlər arasında avtomatik
-    balanslaşdırılır. Kartın yuxarısındakı “Müəllim yükü” cədvəli yüksək yüklü fənn qruplarını göstərir.</p>
-    <h3>Otaqlar</h3>
-    <p>Otaqlar növünə görə qruplaşdırılır:</p>
+    <h3>5.2. Öz məktəbiniz üçün qovluq hazırlayın</h3>
+    <ol>
+      <li>Masaüstündə (Desktop) yeni bir qovluq yaradın, məsələn <code>Məktəb_Excel</code>.</li>
+      <li>Nümunə qovluğundakı 7 Excel faylını seçin.</li>
+      <li><span class="kbd">Ctrl</span> + <span class="kbd">C</span> ilə kopyalayın, yeni qovluğa girin və <span class="kbd">Ctrl</span> + <span class="kbd">V</span> ilə yapışdırın.</li>
+      <li>Faylları orada redaktə edin. Fayl adlarını dəyişməyin.</li>
+      <li>Proqramda <b>“Məktəbin qovluğunu seç”</b> ilə bu qovluğu göstərin.</li>
+    </ol>
+
+    <h3>5.3. Excel faylını necə açmaq lazımdır?</h3>
     <ul>
-      <li><b>İbtidai sinif otaqlarını qur</b> — ibtidai siniflər üçün <code class="inline">I-A-sinfi</code>,
-        <code class="inline">I-B-sinfi</code>, <code class="inline">II-A-sinfi</code> ... adlarını yaradır
-        və sinfi həmin otağa bağlayır;</li>
-      <li><b>2 kimya · 2 fizika · 1 biologiya · 1 h/h</b> — xüsusi otaq saylarını hədəf həddə gətirir;</li>
-      <li>hər otaq kartındakı <b>Sil</b> otağı silir; otaq sinfin otağıdırsa, sinif boş başqa sinif
-        otağına keçir. Boş otaq yoxdursa, silmə bloklanır;</li>
-      <li><b>＋ Otaq əlavə et</b> — ad, növ, mərtəbə və tutum tələb edir.</li>
+      <li>Fayla iki dəfə klikləyin. Excel açılacaq.</li>
+      <li>Excel yoxdursa, <b>LibreOffice Calc</b> quraşdırın (pulsuzdur) və faylı onunla açın.</li>
+      <li>Yuxarıda “Protected View” / “Qorunan baxış” görünürsə, <b>“Enable Editing”</b> düyməsini basın.</li>
+      <li>Faylı redaktə edib <span class="kbd">Ctrl</span> + <span class="kbd">S</span> ilə yadda saxlayın.</li>
     </ul>
-    <p>I–IV sinifləri öz otaqlarına bağlıdır. V–XI sinifləri sabit otağa bağlanmır; onlar I–IV
-    otaqlarından başqa boş otaqlardan (ilk növbədə ümumi sinif otaqlarından) dinamik istifadə edirlər.</p>
-    <p>“<b>Xüsusi otaq tapılmayanda adi sinif otağından istifadə et</b>” seçimi default aktivdir.
-    Tətbiq əvvəlcə xüsusi otağı (laboratoriya, idman, musiqi və s.) seçməyə çalışır; çatışmazlıq
-    olarsa dərsi adi sinif otağında yerləşdirir. Sərt rejim üçün işarəni söndürün.</p>
-    <div class="warn">Nümunədə 2 kimya, 2 fizika, 1 biologiya və 1 h/h otağı var. Rəsmi plan üzrə
-    40 sinif üçün biologiya 44 həftəlik saatdır; 1 otaq həftədə 5 × 7 = 35 dərs qəbul edir.
-    Fallback default aktiv olduğundan nümunədə nəzəri minimum 9; solver 11 biologiya dərsi adi sinifdə göstərir.
-    Sərt rejimdə ikinci biologiya otağı lazımdır.</div>
-    <div class="warn">Otaq və müəllim dəyişiklikləri sessiya üçündür; qalıcı etmək üçün
-    <code class="inline">02_otaglar.xlsx</code> və <code class="inline">04_muellimler.xlsx</code>
-    fayllarını yeniləyin.</div>
-  </section>
+    <div class="note">Excel-də faylları saxlayarkən formatı dəyişməyin: <b>Excel Workbook (.xlsx)</b> olaraq saxlayın. Fayl adını dəyişməyin. Faylları yadda saxlayıb bağlayın.</div>
 
-  <section class="card step" id="a8" data-n="3">
-    <h2>8. Mərhələ 3 — Qaydalar</h2>
-    <h3>Ümumi qaydalar</h3>
+    <h3>5.4. Hər faylda nə var, nəyi dəyişmək lazımdır?</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fayl</th><th>Sütunlar</th><th>Nə üçündür / nəyi dəyişmək</th></tr></thead>
+        <tbody>
+          <tr><td><code>00_mekteb.xlsx</code></td><td><code>ad, tedris_ili</code></td><td>Məktəbin adı və tədris ili. İstəyə bağlıdır, amma nümunədə var.</td></tr>
+          <tr><td><code>02_otaglar.xlsx</code></td><td><code>otaq_nomresi, mertebe, teyinat, tutum</code></td><td>Otaq nömrəsi, mərtəbə, növü, tutumu. Otaq əlavə etmək/silmək. Otaq nömrəsi təkrar olmasın.</td></tr>
+          <tr><td><code>03_fenler.xlsx</code></td><td><code>kod, ad, sahe_ad, nov, cetinlik</code></td><td>Fənn kodu və adı. Plan fayllarındakı <code>fen_kod</code> bu kodla eyni olmalıdır. Fənn əlavə etsəniz, bura da yazın.</td></tr>
+          <tr><td><code>04_muellimler.xlsx</code></td><td><code>telefon, ad, soyad, fenler, fexri_ad, elmi_derece</code></td><td>Müəllimlər. Telefon unikal olsun. <code>fenler</code> sütununda fənlərin adlarını vergüllə yazın.</td></tr>
+          <tr><td><code>06_sinifler.xlsx</code></td><td><code>ad, grade, parallel, otaq_ad, növbə</code></td><td>Siniflər. <code>ad</code> təkrar olmasın. I–IV-də <code>otaq_ad</code> doldurulur; V–XI-də boş buraxılır.</td></tr>
+          <tr><td><code>12_tedris_plani_nazirlik.xlsx</code></td><td><code>sinif, fen_kod, heftelik_saat, sinif_cemi</code></td><td>Nazirliyin 2 nömrəli əlavəsi. 19 fənn. Rəsmi plan dəyişmədikcə bu fayla toxunmayın.</td></tr>
+          <tr><td><code>13_mekteb_tedris_plani.xlsx</code></td><td>eyni sütunlar</td><td>Məktəbin öz planı. 12 ilə müqayisə üçün. Fərq 0 olması arzuolunandır.</td></tr>
+          <tr><td><code>11_sinif_fenleri.xlsx</code><br><span class="pill">varsa</span></td><td><code>sinif_ad, fen_kod, muellim_telefon, heftelik_saat</code></td><td>Hansı sinfin hansı fənnini hansı müəllimin keçəcəyi. Yoxdursa, proqram özü bölüşdürür.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.5. Vacib qaydalar</h3>
     <ul>
-      <li><b>Müəllim gündəlik maksimum:</b> bir müəllimin gündə verə biləcəyi dərs sayı (default 6).</li>
-      <li><b>Bir fənn gündə maksimum:</b> eyni fənin gündə təkrarı (default 2).</li>
-      <li><b>Birinci dərs qadağası:</b> İdman və Musiqi birinci dərstə olmasın.</li>
+      <li><b>Sütun adlarını dəyişməyin.</b> Başlıq sətri (birinci sətir) olduğu kimi qalmalıdır.</li>
+      <li><b>Sətirləri silməyin</b> və boş sətir buraxmayın. Yeni məlumatı mövcud sətirdən kopyalayıb doldurun.</li>
+      <li><b>Telefon nömrələri təkrar olmasın.</b> Hər müəllimin telefonu unikal olmalıdır.</li>
+      <li><b>Sinif adları</b> (1-A, 1-B, 5-A və s.) təkrar olmasın.</li>
+      <li><b>Otaq nömrələri</b> təkrar olmasın. I–IV-dəki <code>otaq_ad</code> dəyərləri <code>02_otaglar</code>-da olmalıdır.</li>
+      <li><b>Fənn kodları</b> <code>03_fenler</code>-dəki kodlarla eyni olmalıdır. Planlarda kod yazılır, fənn adı yox.</li>
+      <li><b>Müəllimin fənnləri</b> <code>04</code>-də fənn adları ilə yazılır; adlar <code>03_fenler</code>-dəki adlarla eyni olmalıdır.</li>
+      <li><b>Həftəlik saat</b> 1 ilə 12 arasında olmalıdır.</li>
+      <li><b>I–IV sinifləri</b> öz otaqlarına bağlıdır. <b>V–XI siniflərinin otağı yoxdur</b>; proqram onlara boş otaqları özü seçir.</li>
+      <li><b>2 nömrəli əlavə</b> 19 fənndən ibarətdir. AZD2 (Azərbaycan dili – dövlət dili kimi) 3 nömrəli əlavədədir; bu planla işləmir.</li>
+      <li><b>Plan fərqi:</b> 12 rəsmi plan, 13 məktəbin planıdır. Proqram cədvəli 12-yə görə qurur, 13-ü müqayisə üçün göstərir.</li>
+      <li><b>Faylları yadda saxlayıb bağlayın.</b> Proqram faylı oxuyarkən Excel-də açıq olmasın.</li>
     </ul>
-    <h3>Fənn cədvəli</h3>
-    <p>Hər fənn üçün gün işarələri və saat üstünlüyü (erkən/orta/gec) seçilir.</p>
-    <h3>Müəllim cədvəli</h3>
-    <p>Hər müəllim üçün açıq günlər və gündəlik maksimum ayrıca dəyişdirilə bilər.</p>
-    <h3>Siniflər</h3>
-    <p>V–XI siniflər üçün gündəlik maksimum göstərilir. İbtidai siniflər (1–4) üçün bu seçim
-    yoxdur; onlara gündəlik limit tətbiq olunmur.</p>
-    <div class="warn"><b>3-cü sinif:</b> 2 nömrəli əlavədə AZD 9 saatdır; 3-B cəmi 24 saatdır (Dərsdənkənar 1 ayrıca). 24 saat 5 gün × 7 = 35-ə sığır. <code class="inline">AZD</code> limitini 1 etməyin.</div>
+
+    <div class="note amber"><b>Dərsdənkənar saatlar:</b> Rəsmi cədvəldə “Dərsdənkənar məşğələlər” ayrıca sətirdir. Proqram yalnız fənn saatlarını cədvələ salır. Məsələn, 1-ci sinifdə fənn saatlarının cəmi 22, dərsdənkənar 1, yekun 23-dür. Tətbiq 22 fənn saatını göstərir.</div>
+
+    <div class="note green"><b>Nümunə məlumat:</b> 40 sinif, 64 müəllim, 59 otaq, 19 fənn, 516 sinif-fənn, 1 131 həftəlik saat. Nümunədə 1 biologiya otağı var; proqramın ehtiyat otaq rejimi aktiv olduğu üçün cədvəl qurulur. Ətraflı: <a href="#suallar">suallar bölməsi</a>.</div>
+    <div class="note"><b>Tətbiqi sınamaq üçün:</b> Proqramda <b>“Nümunə məlumatı yüklə”</b> düyməsini basın. Bu, öz məlumatınızı daxil etməzdən əvvəl proqramı öyrənmək üçündür.</div>
   </section>
 
-  <section class="card step" id="a9" data-n="4">
-    <h2>9. Mərhələ 4 — Cədvəl yaradılsın</h2>
-    <p><b>Cədvəl yaradılsın</b> düyməsini basın. Proqram əvvəlcə qaydaları yoxlayır; riyazi
-    mümkünsüzlük varsa, dərhal səbəbi göstərir. Sonra axtarış başlayır.</p>
-    <div class="box"><div class="bar"><span>Cədvəl qurulur</span><button class="copy">Kopyala</button></div><pre>
-Əvvəl yoxlanılır:
-  - sinif həftəlik yükü;
-  - müəllim günləri;
-  - fənn günləri;
-  - otaq növləri;
-  - birinci dərs qadağası.
-
-Sonra:
-  1) hər sinif üçün sərbəst cədvəl qurulur;
-  2) min-conflicts tənzimləməsi ilə toqquşmalar aradan qaldırılır;
-  3) xüsusi otaqlar mümkün qədər istifadə edilir;
-  4) sərt qaydalar saxlanmaqla yumşaq keyfiyyət yaxşılaşdırılır.
-  10 cəhd × 600 000 addım (default); ən yaxşı nəticə seçilir.
-</pre></div>
-    <p>Axtarış uğurlu olarsa cədvəl göstərilir. Uğursuz olarsa “Həll tapılmadı” mesajı və
-    <b>resurs məsləhəti</b> göstərilir: müəllim, otaq, sinif və ya axtarış limiti.</p>
-  </section>
-
-  <section class="card" id="a10">
-    <h2>10. Nəticəni necə oxumalı?</h2>
-    <h3>Yuxarıdakı kartlar</h3>
+  <section class="card" id="interfeys">
+    <h2>6. Proqramın interfeysi</h2>
+    <p>Proqramda yuxarıda üç addım var. Onları soldan sağa oxuyun:</p>
     <ul>
-      <li><b>Sinif</b> — cədvəldəki sinif sayı;</li>
-      <li><b>Dərs</b> — ümumi həftəlik dərs sayı;</li>
-      <li><b>Toqquşma</b> — müəllim/otaq/sinif toqquşması; 0 olmalıdır;</li>
-      <li><b>Birinci dərs qadağası</b> — yumşaq qayda pozuntusu;</li>
-      <li><b>Keyfiyyət /100</b> — yüksək olması yaxşıdır;</li>
-      <li><b>Itki</b> — aşağı olması yaxşıdır.</li>
+      <li><b>1 · Məlumat</b> — Excel fayllarını yüklədiyimiz yer.</li>
+      <li><b>2 · Qaydalar</b> — müəllimlər, otaqlar, cədvəl qaydaları və parametrlər.</li>
+      <li><b>3 · Cədvəl</b> — cədvəl yaradıldıqdan sonra nəticə və çıxışlar.</li>
     </ul>
-    <h3>Optimallaşdırma hesabatı</h3>
-    <p>Göstərilir: neçə cəhd, neçə uğurlu, neçə addım, metod (tənzimləmə / DFS ehtiyat), itki və keyfiyyət.</p>
-    <h3>Zəif yerlər</h3>
+    <div class="note"><b>Addımların sırası:</b> Əvvəlcə 1-ci addımda məlumatı yükləyin. Sonra “Qaydalara keç” düyməsi ilə 2-ci addıma keçin. Cədvəli yaradanda nəticə 3-cü addım kimi aşağıda görünür.</div>
+
+    <h3>6.1. 1 · Məlumat</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Nə edir?</th></tr></thead>
+        <tbody>
+          <tr><td><b>Məktəbin qovluğunu seç</b></td><td>Bütün Excel fayllarının olduğu qovluğu seçirsiniz. Proqram faylları sütun adlarına görə özü tanıyır. Ən rahat yol budur.</td></tr>
+          <tr><td><b>Hər fayl üçün ayrı seçim</b></td><td>Faylları bir-bir seçmək üçün 02, 03, 04, 06, 11 (varsa), 12, 13. Qovluq seçimi işləmirsə, bundan istifadə edin.</td></tr>
+          <tr><td><b>Faylları bura atın</b></td><td>Faylları siçanla bu sahəyə sürükləyə bilərsiniz.</td></tr>
+          <tr><td><b>Nümunə məlumatı yüklə</b></td><td>Proqramın içindəki hazır nümunəni yükləyir. Öyrənmək və sınamaq üçündür.</td></tr>
+          <tr><td><b>Yükləmə nəticələri</b></td><td>Sinif-fənn, siniflər, müəllimlər, fənlər, otaqlar sayı. Səhvlər qırmızı yazı ilə göstərilir.</td></tr>
+          <tr><td><b>Plan fərqi</b></td><td>12 (rəsmi) və 13 (məktəb) planlarının fərqini göstərir. “Tədris planları uyğundur” yazısı yaxşıdır.</td></tr>
+          <tr><td><b>Qaydalara keç →</b></td><td>Məlumat uğurla yüklənəndə aktiv olur. Növbəti addıma keçir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small"><b>İnternet qeydi:</b> Excel fayllarını oxumaq üçün internet lazımdır. İnternet yoxdursa, Excel-də “Fayl → Fərqli saxla → CSV UTF-8” seçin. CSV fayllarını proqram internetsiz də oxuyur.</p>
+
+    <h3>6.2. 2 · Qaydalar</h3>
+    <p>Bu addımda aşağıdakı bölmələr var. Səhifəni aşağı sürüşdürün.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bölmə</th><th>Nə var?</th></tr></thead>
+        <tbody>
+          <tr><td><b>Məktəb parametrləri</b></td><td>Ümumi gündəlik dərs sayı (V–XI), dərsin başlanğıcı, dərs müddəti, axtarış cəhdi, addım limiti, “Ən yaxşı variantı seç” seçimi. Saylar və tutum burada görünür.</td></tr>
+          <tr><td><b>Dərs vaxtları diaqramı</b></td><td>Hər dərsin başlanğıcı, bitməsi və tənəffüs. Tənəffüsü dəyişəndə növbəti dərsin vaxtı avtomatik yenilənir.</td></tr>
+          <tr><td><b>Müəllimlər fənn üzrə</b></td><td>Hər fənn üçün ayrıca kart. Kartın başında <code>AZD_say=11</code> kimi müəllim sayı, altında müəllimlərin adı, soyadı, fəxri adı, elmi dərəcəsi, həftəlik yükü görünür. “＋ Müəllim əlavə et” və “Sil” düymələri var.</td></tr>
+          <tr><td><b>Otaqlar</b></td><td>Otaq kartları növünə görə qruplaşdırılır. “İbtidai sinif otaqlarını qur”, “2 kimya · 2 fizika · 1 biologiya · 1 h/h” düymələri; ehtiyat otaq seçimi; otaq əlavə etmə/silmə.</td></tr>
+          <tr><td><b>Ümumi qaydalar</b></td><td>Müəllim gündəlik maksimumu, bir fənn gündə maksimumu, birinci dərs qadağası, son dərsdə üstünlük, çətin fənlər, yüngül fənlər, günlərin yükü.</td></tr>
+          <tr><td><b>Fənn üzrə gün və saat</b></td><td>Hər fənn üçün 5 günün işarələri və “Saat üstünlüyü” seçimi. İşarəni götürmək = o gün həmin fənn qadağandır.</td></tr>
+          <tr><td><b>Müəllim üzrə günlər</b></td><td>Hər müəllim üçün 5 gün və “Gündə max” sayı. İşarəni götürmək = müəllim o gün dərs keçmir.</td></tr>
+          <tr><td><b>V–XI siniflər üzrə gündəlik maksimum</b></td><td>Hər V–XI sinfi üçün gündəlik maksimum dərs sayı. I–IV üçün bu seçim yoxdur.</td></tr>
+          <tr><td><b>Cədvəl yaradılsın →</b></td><td>Cədvəli qurur. Bölmənin ən altındadır.</td></tr>
+          <tr><td><b>← Məlumata qayıt</b></td><td>1-ci addıma qayıdır.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.3. 3 · Cədvəl (nəticə)</h3>
+    <p>Cədvəl uğurla qurulanda yuxarıda <b>yaşıl “Cədvəl hazırdır”</b> işarəsi görünür. Nəticədə:</p>
     <ul>
-      <li>gec dərsdə çətin fənn;</li>
-      <li>birinci dərstə idman/musiqi;</li>
-      <li>müəllim/fənn limitinə yaxınlıq;</li>
-      <li>toqquşmalar.</li>
+      <li><b>Əsas rəqəmlər:</b> sinif sayı, dərs sayı, toqquşma, birinci dərs qadağası, keyfiyyət (100-dən), itki, hesablama vaxtı.</li>
+      <li><b>Excel yüklə</b> — bütün siniflərin Excel faylı. Hər sinif ayrı vərəqdə olur.</li>
+      <li><b>PDF yüklə</b> — çap/PDF üçün.</li>
+      <li><b>CSV yüklə</b> — məlumatı CSV kimi yükləyir.</li>
+      <li><b>Sinif cədvəli</b> — yuxarıdakı siyahıdan sinif seçib həmin sinfin həftəlik cədvəlinə baxın.</li>
+      <li><b>Müəllim cədvəli</b> — müəllim seçib onun dərs cədvəlinə baxın.</li>
+      <li><b>Optimallaşdırma hesabatı</b> — neçə cəhd, neçə addım, keyfiyyət.</li>
+      <li><b>Xarakteristika</b> — sinif, dərs, müəllim, otaq sayı; qaydalar; otaq istifadəsi; kritik yerlər.</li>
+      <li><b>Saxlama</b> — son saxlanılan faylın məlumatı. Proqram faylı avtomatik olaraq layihə qovluğuna yazmır; “Excel/PDF yüklə” ilə özünüz seçirsiniz.</li>
     </ul>
-    <h3>Sinif və müəllim cədvəli</h3>
-    <p>Sinif seçin — günlər üzrə dərslər, vaxtlar, fənnlər, müəllimlər və otaqlar görünür.
-    Müəllim seçin — həmin müəllimin bütün dərsləri.</p>
-    <h3>Saxlama vəziyyəti</h3>
-    <p>Nəticə ekranında “Saxlama: …” sətri var. Excel/PDF düyməsi ilə saxladıqda yenilənir.</p>
+    <div class="note green"><b>Yaxşı nəticə:</b> “Toqquşma” 0, “Birinci dərs qadağası” 0 (seçim aktivdirsə), “Keyfiyyət” 100-ə yaxın, “İtki” 0-a yaxın olmalıdır.</div>
+
+    <details>
+      <summary>Cədvəl alınmadı (qırmızı işarə) nə deməkdir?</summary>
+      <p>Bu, proqramın məhdudiyyətləri yerləşdirə bilmədiyi deməkdir. Ekranda <b>“Bu məhdudiyyət niyə alınmır?”</b> bölməsi açılır. Orada səbəb, izah və həll yolu görünür. Aşağıdakı iki düymə var:</p>
+      <ul>
+        <li><b>Parametrləri aç</b> — 2-ci addıma qayıdır.</li>
+        <li><b>Yumşalt və yenidən sına</b> — bəzi limitləri artırır (müəllim gündəlik maksimumu, bir fənn gündə maksimumu, birinci dərs qadağası söndürülür, gündəlik dərs 8 olur) və yenidən cədvəl qurur.</li>
+      </ul>
+      <p><b>Vacib:</b> “Yumşalt” otaq çatışmazlığını avtomatik həll etmir. Otaq çatışmazlığı varsa, “Otaqlar” bölməsindən əlavə otaq yaradın və ya “Xüsusi otaq tapılmayanda adi sinif otağından istifadə et” seçimini aktiv saxlayın.</p>
+    </details>
   </section>
 
-  <section class="card" id="a11">
-    <h2>11. Yoxlama siyahısı</h2>
-    <div class="check"><input type="checkbox"><span>Bütün siniflər siyahıda var (1-A … 11-D).</span></div>
-    <div class="check"><input type="checkbox"><span>Hər sinfin həftəlik dərs sayı plana uyğundur.</span></div>
-    <div class="check"><input type="checkbox"><span>Toqquşma sayı 0-dır.</span></div>
-    <div class="check"><input type="checkbox"><span>Müəllim cədvəlində eyni vaxtda iki dərs yoxdur.</span></div>
-    <div class="check"><input type="checkbox"><span>Birinci dərs qadağası mümkün qədər azdır.</span></div>
-    <div class="check"><input type="checkbox"><span>3-B 24 saatdır; 8-ci 32, 9-cu 33, 11-ci 32 saatdır (Yekun 34/35/34).</span></div>
-    <div class="check"><input type="checkbox"><span>Zəif yerlər siyahısı oxunub.</span></div>
-    <div class="check"><input type="checkbox"><span>Excel faylı açılır və hər sinif ayrı vərəqdir.</span></div>
-    <div class="check"><input type="checkbox"><span>PDF bütün sinifləri göstərir.</span></div>
+  <section class="card" id="parametr">
+    <h2>7. Parametrləri dəyişmək</h2>
+    <p>Bu bölmə məktəbin cədvəl qaydalarını dəyişmək üçündür. <b>Default dəyərlər çox vaxt iyidir.</b> Yalnız məktəbinizin qaydaları fərqlidirsə dəyişin. Dəyişiklikdən sonra <b>“Cədvəl yaradılsın”</b> düyməsini yenidən basın.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parametr</th><th>Default</th><th>Nə edir / nə vaxt dəyişmək</th></tr></thead>
+        <tbody>
+          <tr><td><b>Gündəlik dərs (V–XI)</b></td><td>7</td><td>V–XI sinifləri üçün bir gündə maksimum dərs. I–IV üçün limit yoxdur. Cədvəl alınmırsa, 7-ni saxlayın; əlavə gündəlik dərs lazımdırsa artırın.</td></tr>
+          <tr><td><b>Dərsin başlanğıcı</b></td><td>08:20</td><td>Birinci dərsin başlama vaxtı. Bu, bütün siniflərə tətbiq olunur.</td></tr>
+          <tr><td><b>Dərs müddəti</b></td><td>45 dəq</td><td>Hər dərsin uzunluğu. Adətən 45 dəqiqə qalır.</td></tr>
+          <tr><td><b>Axtarış cəhdi</b></td><td>10</td><td>Proqramın neçə fərqli cəhd edəcəyi. Daha çox = daha uzun işləmə, bəzən daha yaxşı nəticə. Adi istifadə üçün 10.</td></tr>
+          <tr><td><b>Addım limiti</b></td><td>600 000</td><td>Proqramın nə qədər axtarış edəcəyi. Texniki parametrdir; ilk istifadə üçün dəyişməyin.</td></tr>
+          <tr><td><b>Ən yaxşı variantı seç</b></td><td>işarəli</td><td>Bir neçə cəhdin ən yaxşısını seçir. Cədvəl qurulması biraz uzun çəkə bilər. Söndürsəniz, ilk uğurlu nəticəni götürür.</td></tr>
+          <tr><td><b>Müəllim gündəlik maksimum</b></td><td>6</td><td>Bir müəllimin bir gündə maksimum dərsi. 6-dan çox dərs vermək istəsəniz artırın. Çox vaxt 6 kifayətdir.</td></tr>
+          <tr><td><b>Bir fənn gündə maksimum</b></td><td>2</td><td>Eyni fənnin bir sinifdə bir gündə maksimum təkrarı. Adətən 2.</td></tr>
+          <tr><td><b>Birinci dərs qadağası</b></td><td>işarəli</td><td>Seçilmiş fənlərin birinci dərsdə olmasını qadağan edir. İşarəni götürsəniz, bu qayda söndürülür.</td></tr>
+          <tr><td><b>Birinci dərsdə olmasın</b></td><td>FIT, MUS</td><td>Birinci dərsdə olmaması istənən fənlər. İdman və musiqi default olaraq işarəlidir. TSI və TEX-i də əlavə edə bilərsiniz.</td></tr>
+          <tr><td><b>Son dərsdə üstünlük</b></td><td>FIT, MUS, TSI, TEX</td><td>Bu fənlərin son dərsdə olmasına üstünlük verilir.</td></tr>
+          <tr><td><b>Çətin fənlər (erkən dərs)</b></td><td>RIY, FIZ, KIM, BIO, INF</td><td>Bu fənlərin erkən dərslərdə olmasına üstünlük verilir.</td></tr>
+          <tr><td><b>Yüngül fənlər (gec dərs)</b></td><td>FIT, MUS, TSI, TEX</td><td>Bu fənlərin gec dərslərdə olmasına üstünlük verilir.</td></tr>
+          <tr><td><b>Günlərin yükü</b></td><td>B.e. 1, Ç.a. 0, Ç. 1, C.a. 0, C. −1</td><td>Böyük rəqəm = həmin günə daha çox dərs. Mənfi = daha az. Cədvəli balanslaşdırmaq üçün. İlk istifadə üçün default saxlayın.</td></tr>
+          <tr><td><b>Fənn üzrə gün və saat</b></td><td>bütün günlər işarəli</td><td>Bir günün işarəsini götürsəniz, həmin fənn o gün qadağan olur. “Saat üstünlüyü” ilə fənnin erkən, orta və ya gec olmasını seçirsiniz.</td></tr>
+          <tr><td><b>Müəllim üzrə günlər</b></td><td>bütün günlər işarəli</td><td>Müəllimin işləmədiyi günü işarəsiz qoyun. “Gündə max” ilə həmin müəllimin gündəlik limitini dəyişin.</td></tr>
+          <tr><td><b>V–XI siniflər üzrə gündəlik maksimum</b></td><td>7</td><td>Hər sinif üçün ayrıca gündəlik maksimum. Adi siniflər üçün “Gündəlik dərs (V–XI)” dəyəri tətbiq olunur; buradan fərdi dəyişə bilərsiniz.</td></tr>
+          <tr><td><b>Müəllimlər</b></td><td>fənnə görə</td><td>“＋ Müəllim əlavə et” ilə yeni müəllim. Ad, soyad, fəxri ad, elmi dərəcə yazın; telefon avtomatik yaranır. “Sil” ilə müəllimi həmin fənnin siyahısından çıxarın. Proqram dərs yükünü digər müəllimlər arasında bölüşdürür.</td></tr>
+          <tr><td><b>Otaqlar</b></td><td>59 nümunə</td><td>Otaq əlavə etmək/silmək. I–IV öz otaqlarına bağlıdır. V–XI sabit otağa bağlanmır; boş otaqlardan istifadə edir. Xüsusi otaq çatışmazlığında ehtiyat otaq seçimi.</td></tr>
+          <tr><td><b>Xüsusi otaq tapılmayanda adi sinif otağından istifadə et</b></td><td>işarəli</td><td>Aktivdirsə, laboratoriya/otaq boş deyilsə dərs adi sinifdə keçir. Söndürsəniz, sərt rejim olur: xüsusi otaq yoxdursa cədvəl alınmır.</td></tr>
+          <tr><td><b>Plan</b></td><td>19 fənn</td><td>“Nazirliyin 2 nömrəli əlavəsi” bölməsində 19 fənnin həftəlik saatları görünür. Rəsmi plan dəyişmədikcə 12 faylına toxunmayın.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Qısa məsləhət:</b> Məktəbinizin adi işi üçün əvvəlcə yalnız Excel fayllarını, müəllimləri və otaqları düzəldin. “Axtarış cəhdi”, “Addım limiti”, “Günlərin yükü” və “Fənn üzrə gün və saat” kimi parametrləri yalnız ehtiyac olanda dəyişin.</div>
   </section>
 
-  <section class="card" id="a12">
-    <h2>12. Excel və PDF nəticəsi</h2>
-    <h3>Excel</h3>
-    <p><b>Excel yüklə</b> düyməsi <code class="inline">Dərs_cədvəli.xlsx</code> yaradır:</p>
-    <ul>
-      <li><b>Xülasə</b> vərəqi;</li>
-      <li>hər sinif üçün ayrı vərəq;</li>
-      <li><b>İdxal</b> vərəqi — bütün dərslər bir cədvəldə.</li>
-    </ul>
-    <p>Hər sətirdə: gün, dərs, başlanma, bitmə, fənn kodu, fənn adı, müəllim, fəxri ad,
-    elmi dərəcə, otaq.</p>
-    <h3>PDF</h3>
-    <p><b>PDF yüklə</b> bütün siniflər üçün çap pəncərəsi açır. Orada
-    <b>Destination → Save as PDF</b> seçib qovluğu göstərin.</p>
-    <h3>Saxlama yeri</h3>
-    <ul>
-      <li>Chrome/Edge <b>Save As</b> pəncərəsi açırsa, qovluğu siz seçirsiniz.</li>
-      <li>Brauzer dəstəkləmirsə, fayl <b>Downloads</b> qovluğuna düşür.</li>
-      <li>PDF üçün çap pəncərəsində qovluğu seçirsiniz.</li>
-    </ul>
-    <div class="note"><b>Hazır_cədvəl:</b> brauzer avtomatik ora yazmır. Komanda sətri ilə:
-    <code class="inline">python3 Generator/cedvel_yarat.py --ad "Məktəb adı" --cixis "/qovluq" --yeniden</code>.</div>
+  <section class="card" id="netice">
+    <h2>8. Nəticəni oxumaq</h2>
+    <p>Cədvəl yaradılandan sonra ekranda rəqəmlər görünür. Onların mənası:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Göstərici</th><th>Mənası</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sinif</b></td><td>Yüklənən siniflərin sayı. Nümunədə 40.</td></tr>
+          <tr><td><b>Dərs</b></td><td>Cədvəldəki həftəlik dərslərin sayı. Nümunədə 1 131.</td></tr>
+          <tr><td><b>Toqquşma</b></td><td>Eyni vaxtda iki dərs, iki müəllim və ya iki sinfin otağı. <b>0 olmalıdır.</b></td></tr>
+          <tr><td><b>Birinci dərs qadağası</b></td><td>Birinci dərsdə olmamalı olan fənlərin sayı. Seçim aktivdirsə 0 olmalıdır; söndürülürsə, mümkün qədər azaldılır.</td></tr>
+          <tr><td><b>Keyfiyyət / 100</b></td><td>Cədvəlin ümumi keyfiyyəti. 100 ən yaxşıdır.</td></tr>
+          <tr><td><b>İtki</b></td><td>Cərimə balı. 0 ən yaxşıdır.</td></tr>
+          <tr><td><b>Hesablama</b></td><td>Cədvəlin neçə saniyəyə qurulduğu.</td></tr>
+          <tr><td><b>Otaq istifadəsi</b></td><td>Xüsusi otaq əvəzinə adi sinifdə keçən dərslərin sayı. Nümunədə 11 dərs (nəzəri minimum 9).</td></tr>
+          <tr><td><b>Kritik yerlər</b></td><td>Yumşaq qaydalara dair xəbərdarlıqlar. Sərt qayda pozulmayıbsa, burada “sərt qayda pozuntusu yoxdur” yazılır.</td></tr>
+          <tr><td><b>Müəllim yükü</b></td><td>Müəllim tutumu 85%-dən çox olan fənn qrupları. Çoxdursa, həmin fənnə müəllim əlavə edin.</td></tr>
+          <tr><td><b>Otaq tutumu</b></td><td>Xüsusi otaqların çatışmazlığı. Məsələn, 1 biologiya otağı ilə 9 saat yerləşmir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note green"><b>Nəticəni yoxlamaq:</b> “Toqquşma” 0-dırsa, əsas şərt yerinə yetirilib. “Sinif cədvəli” və “Müəllim cədvəli” bölmələrindən yoxlayın. Cədvəli Excel/PDF kimi endirib çap edə bilərsiniz.</div>
+    <div class="note"><b>Fayllar hara yüklənir?</b> Brauzer endirilən Excel/PDF/CSV fayllarını adətən “Yükləmələr” qovluğuna yazır. Brauzer sizdən qovluq seçməyi xahiş edə bilər. “Saxla” pəncərəsində istədiyiniz qovluğu seçin.</div>
   </section>
 
-  <section class="card" id="a13">
-    <h2>13. Plan və 2 nömrəli əlavə</h2>
-    <p>Layihə Nazirliyin <b>07.08.2026 tarixli 3-29/3-2-428F/2026 nömrəli əmrinin
-    2 nömrəli əlavəsi</b> əsasında işləyir.</p>
-    <table>
-      <thead><tr><th>Sinif</th><th>Fənn saatları (Cəmi)</th><th>Dərsdənkənar</th><th>Yekun</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>22</td><td>1</td><td>23</td></tr>
-        <tr><td>2</td><td>23</td><td>1</td><td>24</td></tr>
-        <tr><td>3</td><td>24</td><td>1</td><td>25</td></tr>
-        <tr><td>4</td><td>24</td><td>1</td><td>25</td></tr>
-        <tr><td>5</td><td>25</td><td>1</td><td>26</td></tr>
-        <tr><td>6</td><td>28</td><td>1</td><td>29</td></tr>
-        <tr><td>7</td><td>31</td><td>1</td><td>32</td></tr>
-        <tr><td>8</td><td>32</td><td>2</td><td>34</td></tr>
-        <tr><td>9</td><td>33</td><td>2</td><td>35</td></tr>
-        <tr><td>10</td><td>32</td><td>2</td><td>34</td></tr>
-        <tr><td>11</td><td>32</td><td>2</td><td>34</td></tr>
-      </tbody>
-    </table>
-    <p>Tətbiq yalnız <b>fənn saatlarını (Cəmi)</b> cədvələ salır. Rəsmi əlavədəki
-    <b>Dərsdənkənar məşğələlər</b> ayrıca sətirdir və dərs cədvəlinə daxil edilmir.</p>
-    <p><code class="inline">AZD</code> — Azərbaycan dili; 2 nömrəli əlavədə 3-cü sinifdə
-    9 saatdır. 3-B-də ümumi 24 saatdır. <code class="inline">AZD2</code> 3 nömrəli
-    (digər dillər) əlavəsindədir; 2 nömrəli əlavədə yoxdur.
-    <code class="inline">LEZ</code> də yoxdur.</p>
-    <div class="warn">8-ci sinif 32, 9-cu 33, 11-ci 32 saatdır (Yekun 34/35/34).
-    5 gün × 7 dərs = 35. Müəllim/otaq əlavə etmədən əvvəl resurs məsləhətini oxuyun.</div>
+  <section class="card" id="suallar">
+    <h2>9. Səhvlər və suallar</h2>
+    <details open>
+      <summary>Fayl yüklənmir və ya “sütun yoxdur” yazır</summary>
+      <p>Faylın başlıq sətrini yoxlayın. Sütun adları nümunədəki kimi olmalıdır. Sütun adını dəyişməyin, başlıq sətrini silməyin. Nümunə faylı yeni fayla kopyalayıb yalnız məlumatları dəyişmək daha asandır.</p>
+    </details>
+    <details>
+      <summary>“Təkrar telefon” / “təkrar ad” yazır</summary>
+      <p>Telefon nömrəsi, sinif adı, fənn kodu və ya otaq nömrəsi iki dəfə yazılıb. Təkrarı silin və ya dəyişin.</p>
+    </details>
+    <details>
+      <summary>“Otaq yoxdur” yazır</summary>
+      <p><code>06_sinifler</code>-də I–IV sinifləri üçün yazılan otaq adı <code>02_otaglar</code>-da olmalıdır. V–XI siniflərində <code>otaq_ad</code> boşdur.</p>
+    </details>
+    <details>
+      <summary>“Fənn yoxdur” yazır</summary>
+      <p><code>12</code>, <code>13</code> və ya <code>11</code> faylındakı <code>fen_kod</code> <code>03_fenler</code>-də olmalıdır. Fənn kodu yazılır, fənn adı yox.</p>
+    </details>
+    <details>
+      <summary>“Müəllim yoxdur” yazır</summary>
+      <p><code>11_sinif_fenleri</code> faylındakı telefon <code>04_muellimler</code>-də olmalıdır. Telefon nömrəsini yoxlayın. Nömrənin başında “+” işarəsi də ola bilər.</p>
+    </details>
+    <details>
+      <summary>Excel oxunmur / “XLSX oxumaq üçün internet lazımdır” yazır</summary>
+      <p>İnternet bağlantısını yoxlayın. İnternet yoxdursa, Excel-də “Fayl → Fərqli saxla → CSV UTF-8” seçib CSV kimi yadda saxlayın və proqrama həmin CSV-ni verin.</p>
+    </details>
+    <details>
+      <summary>“Cədvəl alınmadı” yazır</summary>
+      <p>Müəllim, otaq və ya sinif limiti çatışmır. “Parametrləri aç” ilə 2-ci addıma qayıdın. Müəllim yükü xəbərdarlığı varsa, həmin fənnə müəllim əlavə edin. Otaq çatışmazlığı varsa, otaq əlavə edin və ya ehtiyat otaq seçimini aktiv saxlayın. Lazım olsa, “Yumşalt və yenidən sına” düyməsini basın.</p>
+    </details>
+    <details>
+      <summary>1 biologiya otağı ilə cədvəl qurulurmu?</summary>
+      <p>Bəli, “Xüsusi otaq tapılmayanda adi sinif otağından istifadə et” seçimi aktivdirsə. Nümunədə 44 biologiya saatı, 1 otaq üçün 35 yer var; nəzəri minimum 9 saat adi sinifdə keçir. Proqram nümunədə 11 biologiya dərsini adi sinifdə göstərir. Sərt rejim üçün seçimi söndürün; o zaman ikinci biologiya otağı lazımdır.</p>
+    </details>
+    <details>
+      <summary>Niyə 1 131 dərs, 40 sinif?</summary>
+      <p>Bu, nümunə məlumatın rəqəmləridir: 40 sinif, 19 fənn, 516 sinif-fənn, 1 131 həftəlik fənn saatı. Sizin məktəbinizin rəqəmləri yüklədikdən sonra dəyişir.</p>
+    </details>
+    <details>
+      <summary>Niyə 1-ci sinifdə 23 yox, 22 yazılır?</summary>
+      <p>Rəsmi 2 nömrəli əlavədə 1-ci sinif üçün fənn saatlarının cəmi <b>22</b>, dərsdənkənar <b>1</b>, yekun <b>23</b>-dür. Proqram yalnız fənn saatlarını cədvələ salır; dərsdənkənar saatları ayrıca göstərmir.</p>
+    </details>
+    <details>
+      <summary>Niyə AZD2 yoxdur?</summary>
+      <p>AZD2 — “Azərbaycan dili – dövlət dili kimi” — <b>3 nömrəli əlavədədir</b> (tədris digər dillərdə). Bu tətbiq <b>2 nömrəli əlavə</b> ilə işləyir; orada 19 fənn var və AZD2 yoxdur.</p>
+    </details>
+    <details>
+      <summary>Niyə V–XI siniflərinin otağı dəyişir?</summary>
+      <p>I–IV sinifləri öz otaqlarına bağlıdır. V–XI sinifləri sabit otağa bağlanmır; proqram onlara boş qalan digər otaqlardan uyğun olanı seçir. Bu, məktəbin istədiyi qaydadır.</p>
+    </details>
+    <details>
+      <summary>Niyə plan fərqi görünür?</summary>
+      <p><code>12</code> Nazirliyin rəsmi planı, <code>13</code> məktəbin planıdır. Fərq varsa, ekranda göstərilir. Cədvəl 12-yə görə qurulur. Fərqi düzəltmək üçün 13-ü 12-yə uyğunlaşdırın.</p>
+    </details>
+    <details>
+      <summary>Köhnə versiya görünür / dəyişikliklər görünmür</summary>
+      <p>Brauzeri yeniləyin: <span class="kbd">Ctrl</span> + <span class="kbd">F5</span>. Və ya yeni ZIP-i endirib <code>Generator/Cedvei_qurma.html</code> faylını köhnəsi ilə əvəz edin. Excel fayllarınıza toxunmayın.</p>
+    </details>
   </section>
 
-  <section class="card" id="a14">
-    <h2>14. Avtomatik komanda sətri (əlavə)</h2>
-    <p>Tətbiqin brauzer hissəsi əsasdır. Komanda sətri yalnız toplu Excel üçün lazımdır.</p>
-    <div class="box"><div class="bar"><span>Terminal — Python</span><button class="copy">Kopyala</button></div><pre>
-cd ~/Məktəb_ERP_Yeni
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 Generator/cedvel_yarat.py --ad "Məktəb adı" --cixis "/qovluq" --yeniden
-</pre></div>
-    <div class="note"><b>Homebrew xətası:</b> “externally-managed-environment” görürsünüzsə,
-    <code class="inline">--break-system-packages</code> işlətməyin; yuxarıdakı kimi <code class="inline">.venv</code> yaradın.</div>
-    <p>Plan müqayisəsi:</p>
-    <div class="box"><div class="bar"><span>Terminal — plan</span><button class="copy">Kopyala</button></div><pre>
-python3 Generator/plan_muqayise.py
-</pre></div>
+  <section class="card" id="link">
+    <h2>10. Məktəbə link</h2>
+    <p>Məktəbə göndəriləcək link:</p>
+    <p><a href="https://github.com/Ttariyel-1954/Mekteb_ders_cedveli" target="_blank" rel="noopener">https://github.com/Ttariyel-1954/Mekteb_ders_cedveli</a></p>
+    <p>Məktəb bu linki açıb <b>“Code → Download ZIP”</b> edir və yuxarıdakı 5 addımı yerinə yetirir. İstəsəniz, birbaşa ZIP linkini də göndərə bilərsiniz:</p>
+    <p><a href="https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/archive/refs/heads/main.zip" target="_blank" rel="noopener">ZIP faylını birbaşa endir</a></p>
+    <div class="note"><b>Qeyd:</b> GitHub-da HTML faylına birbaşa link verəndə bəzi brauzerlər onu mətn kimi göstərə bilər. Ona görə məktəblər əvvəlcə ZIP-i endirib <code>Tətpiqin_şərhi.html</code> faylını açmalıdır. Gələcəkdə birbaşa linklə tətbiqi açmaq üçün GitHub Pages qura bilərik.</div>
+    <div class="note green"><b>Növbəti addım:</b> Bu təlimat hazırdır. Siz tətbiqi tam başa çatdırdıqdan sonra məktəblərə yalnız bir link göndərmək üçün GitHub Pages quraşdıra bilərik. Onda link birbaşa tətbiqi açacaq; ZIP endirmək lazım olmayacaq.</div>
   </section>
 
-  <section class="card" id="a15">
-    <h2>15. Səhvlər və tez-tez verilən suallar</h2>
-    <details open><summary>XLSX faylı açılmır</summary><p>Brauzerin interneti yoxdursa, Excel-də CSV UTF-8 kimi saxlayıb yükləyin.</p></details>
-    <details><summary>Fayl “YÜKLƏNMƏDİ” yazır</summary><p>Mesajdakı səbəbi oxuyun: sütun, təkrar identifikator, saat və ya istinad səhvidir. Düzəldib yenidən yükləyin.</p></details>
-    <details><summary>3-B üçün “Həll tapılmadı”</summary><p>3-B 24 saatdır; 5 gün × 7 = 35-ə sığır. Əsas səbəb müəllim/otaq resursu və ya sinif limitidir. AZD limitini 1 etməyin.</p></details>
-    <details><summary>Nəticə panelləri görünmür</summary><p>Səhifəni Cmd+Shift+R ilə yeniləyin. Köhnə versiya yüklənmiş ola bilər; GitHub-dan yeni ZIP götürün.</p></details>
-    <details><summary>Müəllim və otaq sayını necə dəyişim?</summary><p>Onlar Excel-dən gəlir, amma tətbiqdə “Müəllimlər fənn üzrə” və “Otaqlar” kartlarından sessiya içində dəyişdirilə bilər. Qalıcı dəyişiklik üçün <code class="inline">02_otaglar.xlsx</code> / <code class="inline">04_muellimler.xlsx</code> fayllarını yeniləyin.</p></details>
-    <details><summary>Nümunədə 1 biologiya otağı ilə cədvəl qurulurmu?</summary><p>Bəli. Fallback rejimi aktiv olduqda cədvəl qurulur; nəzəri minimum 9, nümunə yoxlamasında 11 biologiya dərsi adi sinifdə, qalanı laboratoriyada olur. Sərt rejim üçün fallback seçimini söndürün; o zaman ikinci biologiya otağı lazımdır.</p></details>
-    <details><summary>Yenə də həll alınmır</summary><p>Resurs məsləhətini oxuyun: müəllim, otaq, sinif limiti, yoxsa axtarış limiti. Axtarış cəhdini/addımı artırın; “Yumşalt və yenidən sına” düyməsini sınayın.</p></details>
-    <details><summary>Plan fərqi var</summary><p>12 Nazirliyin, 13 məktəbin planıdır. Fərqlər ekranda göstərilir; məktəb öz planını düzəldib yenidən yükləyə bilər.</p></details>
-    <details><summary>Məlumat GitHub-a gedirmi?</summary><p>Nümunə məlumatlar gedir. Real şagird/valideyn məlumatını açıq repoya yazmayın.</p></details>
+  <section class="card">
+    <h2>Kiçik sözlük</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Söz</th><th>Mənası</th></tr></thead>
+        <tbody>
+          <tr><td><b>Brauzer</b></td><td>İnternetə baxmaq üçün proqram: Chrome, Edge və s.</td></tr>
+          <tr><td><b>Qovluq</b></td><td>Faylların yığıldığı yer (folder).</td></tr>
+          <tr><td><b>ZIP / sıxılmış qovluq</b></td><td>Bir neçə faylın bir faylda sıxılmış halı. Sağ klikləyib “Arxivdən çıxar” etmək lazımdır.</td></tr>
+          <tr><td><b>Excel faylı</b></td><td>Cədvəl proqramının faylı: <code>.xlsx</code>.</td></tr>
+          <tr><td><b>Sütun</b></td><td>Cədvəlin şaquli hissəsi (məsələn, “telefon” sütunu).</td></tr>
+          <tr><td><b>Sətir</b></td><td>Cədvəlin üfüqi hissəsi (məsələn, bir müəllimin sətri).</td></tr>
+          <tr><td><b>Başlıq sətri</b></td><td>Cədvəlin birinci sətri; sütunların adları orada yazılır.</td></tr>
+          <tr><td><b>Plan</b></td><td>Hansı sinifdə hansı fənnin həftədə neçə saat keçiləcəyini göstərən cədvəl.</td></tr>
+          <tr><td><b>Parametr</b></td><td>Cədvəlin qurulma qaydasını dəyişən seçim (məsələn, müəllim gündəlik limiti).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Son yenilənmə: 16 dekabr 2026 · Rəsmi plan: 07.08.2026 tarixli əmrin 2 nömrəli əlavəsi (19 fənn, 1 131 nümunə saatı).</p>
   </section>
 
-  <section class="card" id="a16">
-    <h2>16. Təhlükəsizlik və məxfilik</h2>
-    <ul>
-      <li>Şagird və valideyn şəxsi məlumatlarını repoya yerləşdirməyin.</li>
-      <li>Real məktəb məlumatları üçün ayrıca private repo və ya şifrələnmiş qovluq istifadə edin.</li>
-      <li>Müəllim telefonları yalnız cədvəl qurmaq üçün istifadə olunur.</li>
-      <li><code class="inline">.env</code>, token, parol və <code class="inline">.venv</code> repoya daxil edilmir.</li>
-    </ul>
-  </section>
-
-  <section class="card" id="a17">
-    <h2>17. Sözlük</h2>
-    <table>
-      <thead><tr><th>Söz</th><th>Mənası</th></tr></thead>
-      <tbody>
-        <tr><td>Sinif-fənn</td><td>Hansı sinifdə hansı fənin neçə saat keçiləcəyi</td></tr>
-        <tr><td>Toqquşma</td><td>Eyni vaxtda iki dərsin eyni müəllim/otaq/sinifə düşməsi</td></tr>
-        <tr><td>İtki</td><td>Yumşaq qaydaların pozulmasının balı; aşağı olması yaxşıdır</td></tr>
-        <tr><td>Cəhd</td><td>Proqramın cədvəli fərqli təsadüfi başlanğıcla sınamağı</td></tr>
-        <tr><td>Addım</td><td>Axtarışda yoxlanılan vəziyyət sayı</td></tr>
-        <tr><td>2 nömrəli əlavə</td><td>Nazirliyin 2026–2027 tədris planı (Azərbaycan dili)</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="card" id="appendix">
-    <h2>Ətraflı bələdçi və lüğət</h2>
-    <p class="muted">Bu bölmə məktəb rəhbərliyi üçün əlavə izahlar, nümunə məlumatlar, xəta kataloqu və yoxlama siyahılarıdır.</p>
-    <h3>Rollar üzrə iş bölgüsü</h3>
-    <h4>Katibə</h4>
-    <ol>
-      <li>Katibə məktəbin rəsmi Excel fayllarını (00, 02, 03, 04, 06, 12, 13) hazırlayır.</li>
-      <li>Faylları Gələn_EXSEL/Gələn_EXSEL-lər qovluğuna qoyur.</li>
-      <li>Şagird və valideyn məlumatlarını bu qovluğa köçürmür.</li>
-      <li>Müəllimlərin ad, soyad, fənn, fəxri ad və elmi dərəcəsini yoxlayır.</li>
-      <li>Otaqların nömrə, mərtəbə, təyinat və tutumunu yoxlayır.</li>
-      <li>Siniflərin otaq və növbə məlumatını doldurur.</li>
-      <li>Nazirliyin planı ilə məktəbin planını ayrıca fayl kimi saxlayır.</li>
-      <li>Faylların adında boşluq və təkrar söz olmamasına diqqət edir.</li>
-      <li>Tədris planında hər sinfin həftəlik saat cəmini yoxlayır.</li>
-      <li>Plan faylını dəyişdikdə köhnə faylın üzərinə yazmır, yeni adla saxlayır.</li>
-      <li>Faylları direktor, müavin və ya zavuça təhvil verir.</li>
-      <li>Təhvil zamanı hansı faylın hansı sinfə aid olduğunu izah edir.</li>
-    </ol>
-    <h4>Direktor</h4>
-    <ol>
-      <li>Cədvəl qurulmadan əvvəl tədris planının təsdiq olunduğunu yoxlayır.</li>
-      <li>Tətbiqi açır və 7 faylın yükləndiyini təsdiqləyir.</li>
-      <li>Plan müqayisəsində Azərbaycan dili planı ilə məktəb planının uyğunluğuna baxır.</li>
-      <li>3-cü siniflərdə AZD 9 saatını yoxlayır.</li>
-      <li>Müəllimlərin fəxri adı və elmi dərəcəsinin düzgün olduğunu təsdiqləyir.</li>
-      <li>Cədvəlin həftəlik dərs yükünün təsdiq olunmuş plana uyğunluğuna baxır.</li>
-      <li>Birinci siniflərdə gündəlik limit olmadığını yoxlayır.</li>
-      <li>8-ci 32, 9-cu 33, 11-ci 32 saatın 5 günə bölündüyünü bilir (Yekun 34/35/34).</li>
-      <li>8 və 9-cu siniflərdə boş dərs qalmadığını anlayır.</li>
-      <li>Müəllim və otaq çatışmazlığı mesajını resurs rəhbərinə ötürür.</li>
-      <li>Optimal variantın neçə cəhdlə tapıldığına baxır.</li>
-      <li>İtki balını və keyfiyyət balını yoxlayır.</li>
-      <li>Zəif yerlər siyahısını oxuyur və qərar verir.</li>
-      <li>Nəticənin Excel və PDF formasını təsdiqləyir.</li>
-      <li>İdxal ediləcək faylın sinif vərəqlərini yoxlayır.</li>
-      <li>Real məlumatların açıq GitHub repozitoruna yüklənməməsini təmin edir.</li>
-      <li>Yekun cədvəli məktəb şurasına təqdim edir.</li>
-      <li>Cədvəlin növbəti tədris ilində də arxivlənməsini təşkil edir.</li>
-    </ol>
-    <h4>Zavuç / müavin</h4>
-    <ol>
-      <li>Faylların işçi qovluğa düzgün yerləşdiyini yoxlayır.</li>
-      <li>Tətbiqdə 02_otaglar faylının yükləndiyini təsdiqləyir.</li>
-      <li>04_muellimler faylında təkrar telefon nömrəsi olmadığını yoxlayır.</li>
-      <li>06_sinifler faylında hər sinfin bir otağı olduğunu yoxlayır.</li>
-      <li>11_sinif_fenleri faylının ayrıca yüklənmədiyini bilir.</li>
-      <li>Plan fərqini ekranda oxuyur və məktəb planını düzəldir.</li>
-      <li>Müəllim gündəlik limitini 6 olaraq saxlayır.</li>
-      <li>Fənn gündəlik limitini 2 olaraq saxlayır.</li>
-      <li>Birinci dərs qadağasını söndürməzdən əvvəl digər variantları sınayır.</li>
-      <li>Axtarış cəhdini 20-yə qaldırır, addım limitini 1 milyona çıxarır.</li>
-      <li>Cədvəl alınmadıqda resurs məsləhətini oxuyur.</li>
-      <li>Otaq çatışmırsa, lazım olan növdə əlavə otaq yaradır.</li>
-      <li>Müəllim çatışmırsa, konkret fənn üçün müəllim əlavə edir.</li>
-      <li>Sinif limiti çatışmırsa, sinif gündəlik limitini yoxlayır.</li>
-      <li>Nəticədə toqquşma sayının sıfır olduğunu yoxlayır.</li>
-      <li>Zəif yerlər siyahısını direktorə təqdim edir.</li>
-      <li>Excel və PDF faylını seçilmiş qovluğa yazır.</li>
-      <li>Fayl adını məktəb, tədris ili və tarixlə qeyd edir.</li>
-      <li>Real məlumat fayllarını GitHub-dan kənarda saxlayır.</li>
-      <li>Gələcək dəyişiklikləri Git ilə izləyir.</li>
-    </ol>
-    <h3>Sahələrin izahı</h3>
-    <table><thead><tr><th>Sahə</th><th>İzah</th><th>Nümunə</th></tr></thead><tbody>
-      <tr><td>Sinif</td><td>Cədvəldə iştirak edən siniflərin sayı</td><td>40</td></tr>
-      <tr><td>Müəllim</td><td>Müəllimlər faylındakı unikal telefon sayı</td><td>64</td></tr>
-      <tr><td>Otaq</td><td>Otaqlar faylındakı unikal otaq sayı</td><td>59</td></tr>
-      <tr><td>Həftəlik dərs</td><td>Bütün siniflərin həftəlik saatlarının cəmi</td><td>plan əsasında</td></tr>
-      <tr><td>Gün</td><td>Həftədə iş günü sayı</td><td>5</td></tr>
-      <tr><td>Gündəlik dərs (V–XI)</td><td>Yuxarı siniflər üçün gündəlik maksimum</td><td>7</td></tr>
-      <tr><td>Dərsin başlanğıcı</td><td>Birinci dərsin başlama vaxtı</td><td>08:20</td></tr>
-      <tr><td>Dərs müddəti</td><td>Bir dərsin uzunluğu (dəqiqə)</td><td>45</td></tr>
-      <tr><td>Tənəffüs diaqramı</td><td>Hər dərsdən sonrakı tənəffüs</td><td>seçilir</td></tr>
-      <tr><td>Xüsusi otaq fallback</td><td>Xüsusi otaq boş deyilsə adi sinif otağından istifadə</td><td>işarəli</td></tr>
-      <tr><td>Axtarış cəhdi</td><td>Neçə fərqli başlanğıc sınanacaq</td><td>10</td></tr>
-      <tr><td>Addım limiti</td><td>Bir cəhd üçün maksimum addım</td><td>600000</td></tr>
-      <tr><td>Ən yaxşı variantı seç</td><td>Bütün uğurlu cəhdləri müqayisə et</td><td>işarəli</td></tr>
-      <tr><td>Müəllimlər fənn üzrə</td><td>Hər fənn üçün müəllim sayı, ad, soyad, titul, elmi dərəcə; əlavə/sil</td><td>AZD_say=11</td></tr>
-      <tr><td>Otaqlar</td><td>Növ üzrə otaqlar; I–IV öz otaqları, V–XI üçün dinamik otaq; əlavə/sil</td><td>I-A-sinfi</td></tr>
-      <tr><td>Fəxri ad</td><td>Müəllimin fəxri adı</td><td>Əməkdar müəllim</td></tr>
-      <tr><td>Elmi dərəcə</td><td>Müəllimin elmi dərəcəsi</td><td>Fizika üzrə fəlsəfə doktoru</td></tr>
-      <tr><td>Müəllim gündəlik maksimum</td><td>Bir müəllimin gündəlik dərs limiti</td><td>6</td></tr>
-      <tr><td>Bir fənn gündə maksimum</td><td>Eyni fənnin gündəlik təkrar limiti</td><td>2</td></tr>
-      <tr><td>Birinci dərs qadağası</td><td>Birinci dərsdə olmamalı fənlər</td><td>FIT, MUS</td></tr>
-      <tr><td>Fənn günləri</td><td>Fənnin hansı günlərdə ola biləcəyi</td><td>işarəli</td></tr>
-      <tr><td>Müəllim günləri</td><td>Müəllimin hansı günlərdə işləyə biləcəyi</td><td>işarəli</td></tr>
-      <tr><td>Sinif gündəlik maksimum</td><td>V–XI siniflər üçün gündəlik dərs limiti</td><td>7</td></tr>
-      <tr><td>Toqquşma</td><td>Eyni vaxtda iki dərsin bir resursa düşməsi</td><td>0</td></tr>
-      <tr><td>Keyfiyyət</td><td>Yumşaq qaydalara uyğunluq balı</td><td>88/100</td></tr>
-      <tr><td>İtki</td><td>Pozuntuların ölçülmüş dəyəri</td><td>12.5</td></tr>
-      <tr><td>Cəhd</td><td>Bir təsadüfi başlanğıcla axtarış</td><td>10</td></tr>
-      <tr><td>Addım</td><td>Axtarışda yoxlanılan vəziyyət</td><td>5 143 067</td></tr>
-      <tr><td>Excel</td><td>Dərs_cədvəli.xlsx</td><td>ixrac</td></tr>
-      <tr><td>PDF</td><td>Bütün siniflər üçün çap/PDF</td><td>ixrac</td></tr>
-      <tr><td>CSV</td><td>Maşın oxunaqlı cədvəl</td><td>ixrac</td></tr>
-    </tbody></table>
-    <h3>Xəta kataloqu</h3>
-    <ul class="muted">
-      <li><b>Fayl tanınmadı:</b> Sütun adları gözlənilən deyil. Başlıq sətrini yoxlayın.</li>
-      <li><b>Yüklənmədi:</b> Fayl səhvdir; mesajdakı səbəbi düzəldib yenidən yükləyin.</li>
-      <li><b>Sütun yoxdur:</b> Faylda tələb olunan sütun yoxdur.</li>
-      <li><b>Təkrar telefon:</b> 04_muellimler faylında eyni telefon iki dəfə var.</li>
-      <li><b>Təkrar sinif:</b> 06_sinifler faylında eyni sinif adı iki dəfə var.</li>
-      <li><b>Təkrar otaq:</b> 02_otaglar faylında eyni otaq nömrəsi iki dəfə var.</li>
-      <li><b>Otaq tapılmadı:</b> 06-dakı otaq 02-də yoxdur.</li>
-      <li><b>Fənn tapılmadı:</b> Plan/11-dəki fənn 03-də yoxdur.</li>
-      <li><b>Müəllim tapılmadı:</b> Plan/11-dəki telefon 04-də yoxdur.</li>
-      <li><b>Saat 1–12 deyil:</b> Həftəlik saat məntiqsizdir.</li>
-      <li><b>Həll tapılmadı:</b> Məhdudiyyətlər bu cəhdlə həll olunmadı.</li>
-      <li><b>Sinif limiti:</b> Sinfin həftəlik yükü gündəlik limitə sığmır.</li>
-      <li><b>Müəllim limiti:</b> Müəllimin açıq günləri və gündəlik limiti çatmır.</li>
-      <li><b>Fənn limiti:</b> Fənnin həftəlik saatı günlərə sığmır.</li>
-      <li><b>Otaq növü yoxdur:</b> Fənn üçün tələb olunan növdə otaq yoxdur.</li>
-      <li><b>Birinci dərs qadağası:</b> FIT/MUS birinci dərsə düşüb; yumşaq qaydadır.</li>
-      <li><b>Gec dərsdə çətin fənn:</b> Çətin fənn gec saata düşüb; yumşaq qaydadır.</li>
-      <li><b>Plan fərqi:</b> Nazirlik və məktəb planı eyni deyil.</li>
-      <li><b>XLSX oxunmur:</b> İnternet yoxdur; CSV kimi saxlayın.</li>
-      <li><b>Boş fayl:</b> Faylda məlumat sətri yoxdur.</li>
-      <li><b>Səhv qovluq:</b> Fayllar başqa qovluqdan seçilib.</li>
-      <li><b>Köhnə versiya:</b> Brauzer keşi köhnə faylı göstərir.</li>
-      <li><b>Panellər görünmür:</b> Səhifəni Cmd+Shift+R ilə yeniləyin.</li>
-      <li><b>Fənn üçün müəllim yoxdur:</b> Həmin fənnin müəllim siyahısı boşdur; “Müəllimlər fənn üzrə” kartından müəllim əlavə edin.</li>
-    </ul>
-    <h3>Ətraflı sual-cavab</h3>
-    <details><summary>Brauzer tətbiqi üçün Python lazımdır?</summary><p>Xeyr. Tətbiq HTML/JavaScript-dir; yalnız komanda sətri üçün Python lazımdır.</p></details>
-    <details><summary>Nə üçün XLSX üçün internet tələb olunur?</summary><p>Brauzer Excel faylını SheetJS kitabxanası ilə oxuyur; kitabxana CDN-dən yüklənir.</p></details>
-    <details><summary>İnternet yoxdursa nə etməli?</summary><p>Excel-də CSV UTF-8 kimi saxlayıb faylı CSV kimi yükləyin.</p></details>
-    <details><summary>Nümunə məlumat nədir?</summary><p>Proqramın içində 40 sinif, 64 müəllim və rəsmi plana uyğun 1 131 həftəlik saatlıq yoxlama məlumatıdır; real məktəb deyil.</p></details>
-    <details><summary>Real məlumatı necə yükləyirəm?</summary><p>Məktəbin 7 Excel faylını qovluğa qoyub “Məktəbin qovluğunu seç” düyməsini basın.</p></details>
-    <details><summary>Fayl niyə yüklənmir?</summary><p>Sütun, təkrar identifikator, saat və ya istinad səhvidir; mesajdakı səbəbi düzəldin.</p></details>
-    <details><summary>11_sinif_fenleri niyə yoxdur?</summary><p>Bu fayl plan və müəllimlərdən avtomatik yaradılır; ayrıca lazım deyil.</p></details>
-    <details><summary>Planı necə müqayisə edirəm?</summary><p>12 və 13 fayllarını yükləyin; fərqlər avtomatik göstərilir.</p></details>
-    <details><summary>Nazirliyin hansı əlavəsi istifadə olunur?</summary><p>07.08.2026 tarixli əmrin 2 nömrəli əlavəsi.</p></details>
-    <details><summary>3 nömrəli əlavəni niyə istifadə etmirik?</summary><p>O, başqa dil variantıdır; bu layihə 2 nömrəli Azərbaycan dili planı üçündür.</p></details>
-    <details><summary>3-B neçə saatdır?</summary><p>AZD 9 + digər fənlər = 24 saat (Yekun 25).</p></details>
-    <details><summary>8-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
-    <details><summary>9-cu sinif neçə saatdır?</summary><p>33 saat (Yekun 35).</p></details>
-    <details><summary>11-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
-    <details><summary>Niyə 32/33 saat 5 günə sığır?</summary><p>5 gün × 7 dərs = 35; ən yüksək 33 (Yekun 35).</p></details>
-    <details><summary>İbtidai siniflərdə limit varmı?</summary><p>Xeyr; interfeysdə limit seçimi yoxdur.</p></details>
-    <details><summary>AZD limitini 1 etsək?</summary><p>3-cü sinifdə 9 saat 5 günə sığmaz; etməyin.</p></details>
-    <details><summary>Müəllim limitini niyə artırım?</summary><p>Yalnız resurs məsləhəti müəllim çatışmazlığı göstərirsə.</p></details>
-    <details><summary>Otaq lazımdır, yoxsa müəllim?</summary><p>Nəticə ekranındakı “Resurs məsləhəti” bunu ayrıca göstərir.</p></details>
-    <details><summary>Otaq dəyişikliyi qalıcıdır?</summary><p>Xeyr; sessiya üçündür. Qalıcı üçün 02_otaglar.xlsx-i dəyişin.</p></details>
-    <details><summary>Müəllim dəyişikliyi qalıcıdır?</summary><p>Xeyr; sessiya üçündür. Qalıcı üçün 04_muellimler.xlsx-i dəyişin.</p></details>
-    <details><summary>Cədvəl neçə cəhdlə qurulur?</summary><p>Default 10 cəhd; panelde dəyişdirilir.</p></details>
-    <details><summary>Itki nə qədər olmalıdır?</summary><p>Aşağı olması yaxşıdır; 0 ideal, amma yumşaq qaydalar səbəbilə 12.5 kimi ola bilər.</p></details>
-    <details><summary>Keyfiyyət 100 nədir?</summary><p>100 − itki.</p></details>
-    <details><summary>Toqquşma 0 olmalıdır?</summary><p>Bəli; sərt qaydadır.</p></details>
-    <details><summary>Birinci dərs qadağası 88 ola bilərmi?</summary><p>Bəli, yumşaq qaydadır; müəllim/otaq məhdudiyyəti səbəbilə qala bilər.</p></details>
-    <details><summary>PDF hara yazılır?</summary><p>Çap pəncərəsində Save as PDF ilə seçdiyiniz qovluğa.</p></details>
-    <details><summary>Excel hara yazılır?</summary><p>Chrome/Edge Save As qovluğuna; dəstəklənmirsə Downloads-a.</p></details>
-    <details><summary>Hazır_cədvəl nədir?</summary><p>Komanda sətri generatorunun çıxış qovluğudur.</p></details>
-    <details><summary>Faylı GitHub-a necə qoyum?</summary><p>README-də git add → commit → push addımları var.</p></details>
-    <details><summary>Real məlumatı GitHub-a qoya bilərəm?</summary><p>Xeyr; açıq repoya real şagird/valideyn məlumatı qoymayın.</p></details>
-    <h3>Nazirliyin 2 nömrəli əlavəsi — bütün sətirlər</h3>
-    <p class="muted">Bu cədvəl plan faylındakı bütün sinif–fənn saatlarını göstərir.</p>
-    <table><thead><tr><th>Sinif</th><th>Fənn kodu</th><th>Həftəlik saat</th><th>Sinif cəmi</th></tr></thead><tbody>
-      <tr><td>1</td><td>AZD</td><td>8</td><td>22</td></tr>
-      <tr><td>1</td><td>XAR</td><td>2</td><td>22</td></tr>
-      <tr><td>1</td><td>RIY</td><td>5</td><td>22</td></tr>
-      <tr><td>1</td><td>INF</td><td>1</td><td>22</td></tr>
-      <tr><td>1</td><td>HAY</td><td>1</td><td>22</td></tr>
-      <tr><td>1</td><td>TEX</td><td>1</td><td>22</td></tr>
-      <tr><td>1</td><td>TSI</td><td>1</td><td>22</td></tr>
-      <tr><td>1</td><td>MUS</td><td>1</td><td>22</td></tr>
-      <tr><td>1</td><td>FIT</td><td>2</td><td>22</td></tr>
-      <tr><td>2</td><td>AZD</td><td>9</td><td>23</td></tr>
-      <tr><td>2</td><td>XAR</td><td>2</td><td>23</td></tr>
-      <tr><td>2</td><td>RIY</td><td>5</td><td>23</td></tr>
-      <tr><td>2</td><td>INF</td><td>1</td><td>23</td></tr>
-      <tr><td>2</td><td>HAY</td><td>1</td><td>23</td></tr>
-      <tr><td>2</td><td>TEX</td><td>1</td><td>23</td></tr>
-      <tr><td>2</td><td>TSI</td><td>1</td><td>23</td></tr>
-      <tr><td>2</td><td>MUS</td><td>1</td><td>23</td></tr>
-      <tr><td>2</td><td>FIT</td><td>2</td><td>23</td></tr>
-      <tr><td>3</td><td>AZD</td><td>9</td><td>24</td></tr>
-      <tr><td>3</td><td>XAR</td><td>1</td><td>24</td></tr>
-      <tr><td>3</td><td>RIY</td><td>5</td><td>24</td></tr>
-      <tr><td>3</td><td>INF</td><td>1</td><td>24</td></tr>
-      <tr><td>3</td><td>HAY</td><td>2</td><td>24</td></tr>
-      <tr><td>3</td><td>TEX</td><td>2</td><td>24</td></tr>
-      <tr><td>3</td><td>TSI</td><td>1</td><td>24</td></tr>
-      <tr><td>3</td><td>MUS</td><td>1</td><td>24</td></tr>
-      <tr><td>3</td><td>FIT</td><td>2</td><td>24</td></tr>
-      <tr><td>4</td><td>AZD</td><td>9</td><td>24</td></tr>
-      <tr><td>4</td><td>XAR</td><td>1</td><td>24</td></tr>
-      <tr><td>4</td><td>RIY</td><td>5</td><td>24</td></tr>
-      <tr><td>4</td><td>INF</td><td>1</td><td>24</td></tr>
-      <tr><td>4</td><td>HAY</td><td>2</td><td>24</td></tr>
-      <tr><td>4</td><td>TEX</td><td>2</td><td>24</td></tr>
-      <tr><td>4</td><td>TSI</td><td>1</td><td>24</td></tr>
-      <tr><td>4</td><td>MUS</td><td>1</td><td>24</td></tr>
-      <tr><td>4</td><td>FIT</td><td>2</td><td>24</td></tr>
-      <tr><td>5</td><td>AZD</td><td>5</td><td>25</td></tr>
-      <tr><td>5</td><td>EDB</td><td>2</td><td>25</td></tr>
-      <tr><td>5</td><td>XAR</td><td>2</td><td>25</td></tr>
-      <tr><td>5</td><td>IXAR</td><td>1</td><td>25</td></tr>
-      <tr><td>5</td><td>RIY</td><td>5</td><td>25</td></tr>
-      <tr><td>5</td><td>INF</td><td>1</td><td>25</td></tr>
-      <tr><td>5</td><td>ATA</td><td>2</td><td>25</td></tr>
-      <tr><td>5</td><td>TEB</td><td>2</td><td>25</td></tr>
-      <tr><td>5</td><td>TEX</td><td>1</td><td>25</td></tr>
-      <tr><td>5</td><td>TSI</td><td>1</td><td>25</td></tr>
-      <tr><td>5</td><td>MUS</td><td>1</td><td>25</td></tr>
-      <tr><td>5</td><td>FIT</td><td>2</td><td>25</td></tr>
-      <tr><td>6</td><td>AZD</td><td>4</td><td>28</td></tr>
-      <tr><td>6</td><td>EDB</td><td>2</td><td>28</td></tr>
-      <tr><td>6</td><td>XAR</td><td>3</td><td>28</td></tr>
-      <tr><td>6</td><td>IXAR</td><td>1</td><td>28</td></tr>
-      <tr><td>6</td><td>RIY</td><td>5</td><td>28</td></tr>
-      <tr><td>6</td><td>INF</td><td>1</td><td>28</td></tr>
-      <tr><td>6</td><td>ATA</td><td>1</td><td>28</td></tr>
-      <tr><td>6</td><td>UMT</td><td>1</td><td>28</td></tr>
-      <tr><td>6</td><td>COG</td><td>2</td><td>28</td></tr>
-      <tr><td>6</td><td>TEB</td><td>3</td><td>28</td></tr>
-      <tr><td>6</td><td>TEX</td><td>1</td><td>28</td></tr>
-      <tr><td>6</td><td>TSI</td><td>1</td><td>28</td></tr>
-      <tr><td>6</td><td>MUS</td><td>1</td><td>28</td></tr>
-      <tr><td>6</td><td>FIT</td><td>2</td><td>28</td></tr>
-      <tr><td>7</td><td>AZD</td><td>4</td><td>31</td></tr>
-      <tr><td>7</td><td>EDB</td><td>2</td><td>31</td></tr>
-      <tr><td>7</td><td>XAR</td><td>3</td><td>31</td></tr>
-      <tr><td>7</td><td>IXAR</td><td>1</td><td>31</td></tr>
-      <tr><td>7</td><td>RIY</td><td>5</td><td>31</td></tr>
-      <tr><td>7</td><td>INF</td><td>1</td><td>31</td></tr>
-      <tr><td>7</td><td>ATA</td><td>1</td><td>31</td></tr>
-      <tr><td>7</td><td>UMT</td><td>1</td><td>31</td></tr>
-      <tr><td>7</td><td>FIZ</td><td>2</td><td>31</td></tr>
-      <tr><td>7</td><td>KIM</td><td>2</td><td>31</td></tr>
-      <tr><td>7</td><td>BIO</td><td>2</td><td>31</td></tr>
-      <tr><td>7</td><td>COG</td><td>2</td><td>31</td></tr>
-      <tr><td>7</td><td>TEX</td><td>1</td><td>31</td></tr>
-      <tr><td>7</td><td>TSI</td><td>1</td><td>31</td></tr>
-      <tr><td>7</td><td>MUS</td><td>1</td><td>31</td></tr>
-      <tr><td>7</td><td>FIT</td><td>2</td><td>31</td></tr>
-      <tr><td>8</td><td>AZD</td><td>3</td><td>32</td></tr>
-      <tr><td>8</td><td>EDB</td><td>2</td><td>32</td></tr>
-      <tr><td>8</td><td>XAR</td><td>3</td><td>32</td></tr>
-      <tr><td>8</td><td>IXAR</td><td>1</td><td>32</td></tr>
-      <tr><td>8</td><td>RIY</td><td>5</td><td>32</td></tr>
-      <tr><td>8</td><td>INF</td><td>1</td><td>32</td></tr>
-      <tr><td>8</td><td>ATA</td><td>2</td><td>32</td></tr>
-      <tr><td>8</td><td>UMT</td><td>1</td><td>32</td></tr>
-      <tr><td>8</td><td>FIZ</td><td>2</td><td>32</td></tr>
-      <tr><td>8</td><td>KIM</td><td>2</td><td>32</td></tr>
-      <tr><td>8</td><td>BIO</td><td>3</td><td>32</td></tr>
-      <tr><td>8</td><td>COG</td><td>2</td><td>32</td></tr>
-      <tr><td>8</td><td>TEX</td><td>1</td><td>32</td></tr>
-      <tr><td>8</td><td>TSI</td><td>1</td><td>32</td></tr>
-      <tr><td>8</td><td>MUS</td><td>1</td><td>32</td></tr>
-      <tr><td>8</td><td>FIT</td><td>2</td><td>32</td></tr>
-      <tr><td>9</td><td>AZD</td><td>3</td><td>33</td></tr>
-      <tr><td>9</td><td>EDB</td><td>2</td><td>33</td></tr>
-      <tr><td>9</td><td>XAR</td><td>3</td><td>33</td></tr>
-      <tr><td>9</td><td>IXAR</td><td>1</td><td>33</td></tr>
-      <tr><td>9</td><td>RIY</td><td>5</td><td>33</td></tr>
-      <tr><td>9</td><td>INF</td><td>1</td><td>33</td></tr>
-      <tr><td>9</td><td>ATA</td><td>2</td><td>33</td></tr>
-      <tr><td>9</td><td>UMT</td><td>1</td><td>33</td></tr>
-      <tr><td>9</td><td>FIZ</td><td>3</td><td>33</td></tr>
-      <tr><td>9</td><td>KIM</td><td>3</td><td>33</td></tr>
-      <tr><td>9</td><td>BIO</td><td>2</td><td>33</td></tr>
-      <tr><td>9</td><td>COG</td><td>2</td><td>33</td></tr>
-      <tr><td>9</td><td>TEX</td><td>1</td><td>33</td></tr>
-      <tr><td>9</td><td>TSI</td><td>1</td><td>33</td></tr>
-      <tr><td>9</td><td>MUS</td><td>1</td><td>33</td></tr>
-      <tr><td>9</td><td>FIT</td><td>2</td><td>33</td></tr>
-      <tr><td>10</td><td>AZD</td><td>3</td><td>32</td></tr>
-      <tr><td>10</td><td>EDB</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>XAR</td><td>3</td><td>32</td></tr>
-      <tr><td>10</td><td>IXAR</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>RIY</td><td>5</td><td>32</td></tr>
-      <tr><td>10</td><td>INF</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>ATA</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>UMT</td><td>1</td><td>32</td></tr>
-      <tr><td>10</td><td>FIZ</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>KIM</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>BIO</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>COG</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>FIT</td><td>2</td><td>32</td></tr>
-      <tr><td>10</td><td>CAH</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>AZD</td><td>3</td><td>32</td></tr>
-      <tr><td>11</td><td>EDB</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>XAR</td><td>3</td><td>32</td></tr>
-      <tr><td>11</td><td>IXAR</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>RIY</td><td>5</td><td>32</td></tr>
-      <tr><td>11</td><td>INF</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>ATA</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>UMT</td><td>1</td><td>32</td></tr>
-      <tr><td>11</td><td>FIZ</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>KIM</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>BIO</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>COG</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>FIT</td><td>2</td><td>32</td></tr>
-      <tr><td>11</td><td>CAH</td><td>2</td><td>32</td></tr>
-    </tbody></table>
-    <h3>Nümunə müəllimlər</h3>
-    <table><thead><tr><th>Ad</th><th>Soyad</th><th>Fənn</th><th>Fəxri ad</th><th>Elmi dərəcə</th></tr></thead><tbody>
-      <tr><td>Aysel</td><td>Quliyeva</td><td>Azərbaycan dili</td><td>Əməkdar müəllim</td><td>Fizika üzrə fəlsəfə doktoru</td></tr>
-      <tr><td>Günel</td><td>İbrahimova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Kəmalə</td><td>Abbasova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Vüqar</td><td>Qasımova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Rəna</td><td>Cəfərova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Səmayə</td><td>Süleymanova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Afaq</td><td>Vəliyeva</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Sevil</td><td>Nəcəfova</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Sevinc</td><td>Həsənli</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Ayan</td><td>Rzayeva</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-      <tr><td>Səbinə</td><td>Quliyeva</td><td>Xarici dil</td><td></td><td></td></tr>
-      <tr><td>Afət</td><td>İbrahimova</td><td>Xarici dil</td><td></td><td></td></tr>
-      <tr><td>İlham</td><td>Abbasova</td><td>Xarici dil</td><td></td><td></td></tr>
-      <tr><td>Xəyalə</td><td>Qasımova</td><td>Xarici dil</td><td></td><td></td></tr>
-      <tr><td>Məlahət</td><td>Cəfərova</td><td>Xarici dil</td><td></td><td></td></tr>
-      <tr><td>Valeh</td><td>Nəsirov</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Cəlal</td><td>Babayev</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Elvin</td><td>Şükürov</td><td>Riyaziyyat</td><td>Əməkdar müəllim</td><td></td></tr>
-      <tr><td>Rəşad</td><td>Ağayev</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Nizami</td><td>Məmmədov</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Gülnar</td><td>Nəbiyev</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Cavid</td><td>Hüseynov</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Tofiq</td><td>Bayramov</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Elçin</td><td>Musayev</td><td>Riyaziyyat</td><td></td><td>Fizika üzrə fəlsəfə doktoru</td></tr>
-      <tr><td>Arif</td><td>Rəhimov</td><td>Riyaziyyat</td><td></td><td></td></tr>
-      <tr><td>Mübariz</td><td>Nəsirov</td><td>İnformatika</td><td></td><td></td></tr>
-      <tr><td>Kamran</td><td>Babayev</td><td>İnformatika</td><td></td><td></td></tr>
-      <tr><td>Murad</td><td>Şükürov</td><td>İnformatika</td><td></td><td></td></tr>
-      <tr><td>Kəmalə</td><td>Vəliyeva</td><td>Həyat bilgisi</td><td></td><td></td></tr>
-      <tr><td>Lalə</td><td>Ağayev</td><td>Texnologiya</td><td></td><td></td></tr>
-      <tr><td>Elnur</td><td>Məmmədov</td><td>Texnologiya</td><td></td><td></td></tr>
-      <tr><td>Emin</td><td>Əliyev</td><td>Təsviri incəsənət</td><td></td><td></td></tr>
-      <tr><td>Valeh</td><td>Səfərov</td><td>Təsviri incəsənət</td><td></td><td></td></tr>
-      <tr><td>Rövşən</td><td>Hüseynov</td><td>Musiqi</td><td></td><td></td></tr>
-      <tr><td>Qabil</td><td>Bayramov</td><td>Musiqi</td><td>Əməkdar müəllim</td><td></td></tr>
-      <tr><td>Tural</td><td>Nəsirov</td><td>Fiziki tərbiyə</td><td></td><td></td></tr>
-      <tr><td>Fərid</td><td>Babayev</td><td>Fiziki tərbiyə</td><td></td><td></td></tr>
-      <tr><td>Səbuhi</td><td>Şükürov</td><td>Fiziki tərbiyə</td><td></td><td></td></tr>
-      <tr><td>Sabir</td><td>Ağayev</td><td>Fiziki tərbiyə</td><td></td><td></td></tr>
-      <tr><td>Cavid</td><td>Ağayev</td><td>Ədəbiyyat</td><td></td><td></td></tr>
-      <tr><td>Tofiq</td><td>Məmmədov</td><td>Ədəbiyyat</td><td></td><td></td></tr>
-      <tr><td>Elçin</td><td>Nəbiyev</td><td>Ədəbiyyat</td><td></td><td></td></tr>
-      <tr><td>Aygün</td><td>Rzayeva</td><td>İkinci xarici dil</td><td></td><td></td></tr>
-      <tr><td>Nigar</td><td>Kərimova</td><td>İkinci xarici dil</td><td></td><td></td></tr>
-      <tr><td>Günel</td><td>Qasımova</td><td>Azərbaycan tarixi</td><td></td><td></td></tr>
-      <tr><td>Kəmalə</td><td>Cəfərova</td><td>Azərbaycan tarixi</td><td></td><td></td></tr>
-      <tr><td>Vüqar</td><td>Süleymanova</td><td>Azərbaycan tarixi</td><td></td><td>Fizika üzrə fəlsəfə doktoru</td></tr>
-      <tr><td>Sabir</td><td>Rəhimov</td><td>Təbiət</td><td></td><td></td></tr>
-      <tr><td>Ülviyyə</td><td>Vəliyeva</td><td>Ümumi tarix</td><td></td><td></td></tr>
-      <tr><td>Nərmin</td><td>Nəcəfova</td><td>Ümumi tarix</td><td></td><td></td></tr>
-      <tr><td>Nübar</td><td>Quliyeva</td><td>Coğrafiya</td><td></td><td></td></tr>
-      <tr><td>Tarana</td><td>İbrahimova</td><td>Coğrafiya</td><td>Əməkdar müəllim</td><td></td></tr>
-      <tr><td>Leyla</td><td>Abbasova</td><td>Coğrafiya</td><td></td><td></td></tr>
-      <tr><td>Murad</td><td>Hüseynov</td><td>Fizika</td><td></td><td></td></tr>
-      <tr><td>Fikrət</td><td>Bayramov</td><td>Fizika</td><td></td><td></td></tr>
-      <tr><td>Mənsur</td><td>Musayev</td><td>Fizika</td><td></td><td></td></tr>
-      <tr><td>Rəna</td><td>Xəlilova</td><td>Kimya</td><td></td><td></td></tr>
-      <tr><td>Səmayə</td><td>Qurbanova</td><td>Kimya</td><td></td><td></td></tr>
-      <tr><td>Afaq</td><td>İsmayılova</td><td>Kimya</td><td></td><td></td></tr>
-      <tr><td>Cəlal</td><td>Ağayev</td><td>Biologiya</td><td></td><td></td></tr>
-      <tr><td>Elvin</td><td>Məmmədov</td><td>Biologiya</td><td></td><td></td></tr>
-      <tr><td>Rəşad</td><td>Nəbiyev</td><td>Biologiya</td><td></td><td></td></tr>
-      <tr><td>Zeynəb</td><td>Rzayeva</td><td>Çağırışaqədərki hazırlıq</td><td></td><td></td></tr>
-      <tr><td>Kamran</td><td>Nəsirov</td><td>Azərbaycan dili</td><td></td><td></td></tr>
-    </tbody></table>
-    <h3>Nümunə otaqlar</h3>
-    <table><thead><tr><th>Nömrə</th><th>Mərtəbə</th><th>Təyinat</th><th>Tutum</th></tr></thead><tbody>
-      <tr><td>I-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>I-B-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>I-C-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>II-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>II-B-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>II-C-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>III-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>III-B-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>III-C-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>IV-A-sinfi</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>IV-B-sinfi</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>IV-C-sinfi</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>113</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>114</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>115</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>116</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>117</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>118</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>119</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>120</td><td>2</td><td>sinif</td><td>30</td></tr>
-      <tr><td>121</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>122</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>123</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>124</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>125</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>126</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>127</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>128</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>129</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>130</td><td>3</td><td>sinif</td><td>30</td></tr>
-      <tr><td>131</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>132</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>133</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>134</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>135</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>136</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>137</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>138</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>139</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>140</td><td>4</td><td>sinif</td><td>30</td></tr>
-      <tr><td>FIZ-1</td><td>1</td><td>fizika</td><td>30</td></tr>
-      <tr><td>FIZ-2</td><td>1</td><td>fizika</td><td>30</td></tr>
-      <tr><td>KIM-1</td><td>1</td><td>kimya</td><td>30</td></tr>
-      <tr><td>KIM-2</td><td>1</td><td>kimya</td><td>30</td></tr>
-      <tr><td>BIO-1</td><td>1</td><td>biologiya</td><td>30</td></tr>
-      <tr><td>INF-1</td><td>1</td><td>informatika</td><td>30</td></tr>
-      <tr><td>INF-2</td><td>1</td><td>informatika</td><td>30</td></tr>
-      <tr><td>INF-3</td><td>1</td><td>informatika</td><td>30</td></tr>
-      <tr><td>TEX-1</td><td>1</td><td>texnologiya</td><td>30</td></tr>
-      <tr><td>TEX-2</td><td>1</td><td>texnologiya</td><td>30</td></tr>
-      <tr><td>TSI-1</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>TSI-2</td><td>1</td><td>sinif</td><td>30</td></tr>
-      <tr><td>MUS-1</td><td>1</td><td>musiqi</td><td>30</td></tr>
-      <tr><td>MUS-2</td><td>1</td><td>musiqi</td><td>30</td></tr>
-      <tr><td>FIT-1</td><td>0</td><td>idman</td><td>45</td></tr>
-      <tr><td>FIT-2</td><td>0</td><td>idman</td><td>45</td></tr>
-      <tr><td>FIT-3</td><td>0</td><td>idman</td><td>45</td></tr>
-      <tr><td>FIT-4</td><td>0</td><td>idman</td><td>45</td></tr>
-      <tr><td>Gənclərin ibtidai h/h otağı</td><td>1</td><td>herbi</td><td>30</td></tr>
-    </tbody></table>
-<h3>Nümunə siniflər</h3>
-    <table><thead><tr><th>Sinif</th><th>Səviyyə</th><th>Otaq</th><th>Növbə</th></tr></thead><tbody>
-      <tr><td>1-A</td><td>1</td><td>I-A-sinfi</td><td>I</td></tr>
-      <tr><td>1-B</td><td>1</td><td>I-B-sinfi</td><td>I</td></tr>
-      <tr><td>1-C</td><td>1</td><td>I-C-sinfi</td><td>I</td></tr>
-      <tr><td>2-A</td><td>2</td><td>II-A-sinfi</td><td>I</td></tr>
-      <tr><td>2-B</td><td>2</td><td>II-B-sinfi</td><td>I</td></tr>
-      <tr><td>2-C</td><td>2</td><td>II-C-sinfi</td><td>I</td></tr>
-      <tr><td>3-A</td><td>3</td><td>III-A-sinfi</td><td>I</td></tr>
-      <tr><td>3-B</td><td>3</td><td>III-B-sinfi</td><td>I</td></tr>
-      <tr><td>3-C</td><td>3</td><td>III-C-sinfi</td><td>I</td></tr>
-      <tr><td>4-A</td><td>4</td><td>IV-A-sinfi</td><td>I</td></tr>
-      <tr><td>4-B</td><td>4</td><td>IV-B-sinfi</td><td>I</td></tr>
-      <tr><td>4-C</td><td>4</td><td>IV-C-sinfi</td><td>I</td></tr>
-      <tr><td>5-A</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>5-B</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>5-C</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>5-D</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>6-A</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>6-B</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>6-C</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>6-D</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>7-A</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>7-B</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>7-C</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>7-D</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>8-A</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>8-B</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>8-C</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>8-D</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>9-A</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>9-B</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>9-C</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>9-D</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>10-A</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>10-B</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>10-C</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>10-D</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>11-A</td><td>11</td><td></td><td>I</td></tr>
-      <tr><td>11-B</td><td>11</td><td></td><td>I</td></tr>
-      <tr><td>11-C</td><td>11</td><td></td><td>I</td></tr>
-      <tr><td>11-D</td><td>11</td><td></td><td>I</td></tr>
-    </tbody></table>
-    <h3>Əlavə yoxlama siyahısı</h3>
-    <div class="check"><input type="checkbox"><span>Faylların adları dəyişdirilməyib.</span></div>
-    <div class="check"><input type="checkbox"><span>Bütün 7 fayl eyni qovluqdan seçilib.</span></div>
-    <div class="check"><input type="checkbox"><span>06-dakı siniflər 1–11 aralığındadır.</span></div>
-    <div class="check"><input type="checkbox"><span>02-də hər otaq bir dəfə var.</span></div>
-    <div class="check"><input type="checkbox"><span>04-də hər telefon bir dəfə var.</span></div>
-    <div class="check"><input type="checkbox"><span>03-də hər fənn kodu bir dəfə var.</span></div>
-    <div class="check"><input type="checkbox"><span>12 və 13 faylları eyni sütunlara malikdir.</span></div>
-    <div class="check"><input type="checkbox"><span>Plan fərqi ekranda yoxlanıb.</span></div>
-    <div class="check"><input type="checkbox"><span>AZD2 2 nömrəli əlavədə yoxdur.</span></div>
-    <div class="check"><input type="checkbox"><span>LEZ 2 nömrəli əlavədə yoxdur.</span></div>
-    <div class="check"><input type="checkbox"><span>3-B 24 saatdır (Yekun 25).</span></div>
-    <div class="check"><input type="checkbox"><span>8-ci 32, 9-cu 33, 11-ci 32 saatdır (Yekun 34/35/34).</span></div>
-    <div class="check"><input type="checkbox"><span>Sinif gündəlik limiti ibtidai üçün 7-dir.</span></div>
-    <div class="check"><input type="checkbox"><span>AZD gündəlik limiti 2-dir.</span></div>
-    <div class="check"><input type="checkbox"><span>Müəllim gündəlik limiti 6-dır.</span></div>
-    <div class="check"><input type="checkbox"><span>Birinci dərs qadağası yoxlanılıb.</span></div>
-    <div class="check"><input type="checkbox"><span>Toqquşma 0-dır.</span></div>
-    <div class="check"><input type="checkbox"><span>İtki və keyfiyyət paneli oxunub.</span></div>
-    <div class="check"><input type="checkbox"><span>Zəif yerlər siyahısı oxunub.</span></div>
-    <div class="check"><input type="checkbox"><span>Excel faylında hər sinif vərəqi var.</span></div>
-    <div class="check"><input type="checkbox"><span>PDF-də bütün siniflər var.</span></div>
-    <div class="check"><input type="checkbox"><span>Fayllar seçilmiş qovluğa yazılıb.</span></div>
-    <div class="check"><input type="checkbox"><span>Real məlumatlar açıq repoya yüklənməyib.</span></div>
-    <div class="check"><input type="checkbox"><span>Son versiya GitHub-da ayrıca commit olunub.</span></div>
-  </section>
-  <section class="card" id="extended">
-    <h2>Çox geniş izahat: ssenarilər, addımlar, suallar, terminlər</h2>
-    <p class="muted">Bu bölmə məktəbdə gündəlik işləyən direktor, müavin, zavuç və katibə üçün əlavə istinad mətnidir. Sual yarandıqda bu bölmədən axtarın.</p>
-    <h3>1. Məlumatın hazırlanması</h3>
-    <ol>
-      <li>Excel fayllarını bir qovluqda toplayın.</li>
-      <li>Faylların adını dəyişməyin.</li>
-      <li>00 faylında məktəb adını yoxlayın.</li>
-      <li>02 faylında otaq nömrələrini yoxlayın.</li>
-      <li>03 faylında fənn kodlarını yoxlayın.</li>
-      <li>04 faylında müəllim telefonlarını yoxlayın.</li>
-      <li>06 faylında sinif otaqlarını yoxlayın.</li>
-      <li>12 faylında Nazirliyin planını yoxlayın.</li>
-      <li>13 faylında məktəbin planını yoxlayın.</li>
-      <li>11 faylını ayrıca axtarmayın; avtomatik yaranır.</li>
-    </ol>
-    <h3>2. İlk yükləmə</h3>
-    <ol>
-      <li>Brauzeri açın.</li>
-      <li>Cedvei_qurma.html faylını açın.</li>
-      <li>1 · Məlumat bölməsinə keçin.</li>
-      <li>“Məktəbin qovluğunu seç” düyməsini basın.</li>
-      <li>Qovluqdakı 7 Excel-i seçin.</li>
-      <li>Yükləmə mesajlarını oxuyun.</li>
-      <li>Səhv varsa faylı düzəldib yenidən seçin.</li>
-      <li>Sayların göründüyünü yoxlayın.</li>
-      <li>Plan müqayisəsi panelini oxuyun.</li>
-      <li>Növbəti mərhələyə keçin.</li>
-    </ol>
-    <h3>3. Parametrlərin yoxlanması</h3>
-    <ol>
-      <li>Sinif sayının 40 olduğunu yoxlayın.</li>
-      <li>Müəllim sayının 64 olduğunu yoxlayın.</li>
-      <li>Otaq sayının 62 olduğunu yoxlayın.</li>
-      <li>Gündəlik dərsin 7 olduğunu yoxlayın.</li>
-      <li>Dərs başlanğıcının 08:20 olduğunu yoxlayın.</li>
-      <li>Dərs müddətinin 45 olduğunu yoxlayın.</li>
-      <li>Fasilələrin 5,5,5,20,5,5,0 olduğunu yoxlayın.</li>
-      <li>Axtarış cəhdinin 10 olduğunu yoxlayın.</li>
-      <li>Ən yaxşı variantın işarəli olduğunu yoxlayın.</li>
-      <li>Gərək olarsa əlavə otaq və ya müəllim əlavə edin.</li>
-    </ol>
-    <h3>4. Qaydaların verilməsi</h3>
-    <ol>
-      <li>Müəllim gündəlik maksimumu yoxlayın.</li>
-      <li>Fənn gündəlik maksimumu yoxlayın.</li>
-      <li>Birinci dərs qadağasını yoxlayın.</li>
-      <li>Fənn günlərini yoxlayın.</li>
-      <li>Müəllim günlərini yoxlayın.</li>
-      <li>Fənn saat üstünlüyünü seçin.</li>
-      <li>Gün yükünü yoxlayın.</li>
-      <li>Sinif limitlərini yoxlayın.</li>
-      <li>İbtidai siniflərin limitini dəyişməyin.</li>
-      <li>Qaydaları yadda saxlayın.</li>
-    </ol>
-    <h3>5. Cədvəlin qurulması</h3>
-    <ol>
-      <li>“Cədvəl yaradılsın” düyməsini basın.</li>
-      <li>Yoxlama mesajını gözləyin.</li>
-      <li>Axtarış başladıqdan sonra səhifəni bağlamayın.</li>
-      <li>Nəticəni gözləyin.</li>
-      <li>Uğursuzluq olarsa səbəbi oxuyun.</li>
-      <li>Resurs məsləhətini oxuyun.</li>
-      <li>“Parametrləri aç” düyməsini basın.</li>
-      <li>Lazım olan limiti dəyişin.</li>
-      <li>Yenidən sınayın.</li>
-      <li>Nəticə gələndə növbəti addıma keçin.</li>
-    </ol>
-    <h3>6. Nəticənin yoxlanması</h3>
-    <ol>
-      <li>Toqquşma sayına baxın.</li>
-      <li>Birinci dərs qadağası sayına baxın.</li>
-      <li>Keyfiyyət balına baxın.</li>
-      <li>İtki balına baxın.</li>
-      <li>Optimallaşdırma hesabatını oxuyun.</li>
-      <li>Zəif yerlər siyahısını oxuyun.</li>
-      <li>Sinif cədvəlini açın.</li>
-      <li>Müəllim cədvəlini açın.</li>
-      <li>3-B-ni yoxlayın.</li>
-      <li>8, 9, 11-ci sinifləri yoxlayın.</li>
-    </ol>
-    <h3>7. Excel ixracı</h3>
-    <ol>
-      <li>“Excel yüklə” düyməsini basın.</li>
-      <li>Saxlama yerini seçin.</li>
-      <li>Faylın adını yoxlayın.</li>
-      <li>Faylı açın.</li>
-      <li>Xülasə vərəqinə baxın.</li>
-      <li>Sinif vərəqinə baxın.</li>
-      <li>İdxal vərəqinə baxın.</li>
-      <li>Sütunların düzgün olduğunu yoxlayın.</li>
-      <li>Vaxtların 08:20–14:20 olduğunu yoxlayın.</li>
-      <li>Faylı məktəbin arxivinə qoyun.</li>
-    </ol>
-    <h3>8. PDF ixracı</h3>
-    <ol>
-      <li>“PDF yüklə” düyməsini basın.</li>
-      <li>Çap pəncərəsini gözləyin.</li>
-      <li>Destination bölməsindən Save as PDF seçin.</li>
-      <li>Qovluğu göstərin.</li>
-      <li>Faylın adını yazın.</li>
-      <li>Yadda saxlayın.</li>
-      <li>PDF-i açın.</li>
-      <li>Bütün siniflərin olduğunu yoxlayın.</li>
-      <li>Vaxtları yoxlayın.</li>
-      <li>Faylı arxivləyin.</li>
-    </ol>
-    <h3>9. Təkrar dəyişiklik</h3>
-    <ol>
-      <li>Excel-i dəyişin.</li>
-      <li>Brauzerdə faylı yenidən yükləyin.</li>
-      <li>Plan müqayisəsini yoxlayın.</li>
-      <li>Cədvəli yenidən qurun.</li>
-      <li>Nəticəni yenidən yoxlayın.</li>
-      <li>Excel-i yenidən yükləyin.</li>
-      <li>PDF-i yenidən yükləyin.</li>
-      <li>Köhnə faylı arxivləyin.</li>
-      <li>Yeni faylı istifadəyə verin.</li>
-      <li>Dəyişikliyi sənədləşdirin.</li>
-    </ol>
-    <h3>10. Yekun təsdiq</h3>
-    <ol>
-      <li>Direktor nəticəni yoxlayır.</li>
-      <li>Müavin müəllim yüklərini yoxlayır.</li>
-      <li>Zavuç otaqları yoxlayır.</li>
-      <li>Katibə arxivləşdirməni yoxlayır.</li>
-      <li>Sinif rəhbərlərinə paylanır.</li>
-      <li>Elektron cədvəl formatına idxal edilir.</li>
-      <li>Yazılı çap versiyası hazırlanır.</li>
-      <li>Növbəti tədris ili üçün saxlanılır.</li>
-      <li>GitHub versiyası yenilənir.</li>
-      <li>Real məlumatlar açıq repoya qoyulmur.</li>
-    </ol>
-    <h3>Məktəb ssenariləri</h3>
-    <details><summary>Yeni tədris ili</summary><ol>
-      <li>7 faylı yeniləyin.</li>
-      <li>Planı 12 və 13-ə yazın.</li>
-      <li>Nazirlik planını 2 nömrəli əlavə ilə müqayisə edin.</li>
-      <li>Bütün qaydaları yoxlayın.</li>
-      <li>Cədvəli qurun.</li>
-      <li>Nəticəni təsdiqləyin.</li>
-      <li>Excel/PDF ixrac edin.</li>
-      <li>Arxivləyin.</li>
-    </ol></details>
-    <details><summary>Yeni sinif əlavəsi</summary><ol>
-      <li>06 faylına sinfi əlavə edin.</li>
-      <li>Plan faylında həmin sinfi yoxlayın.</li>
-      <li>Müəllim təyinatını yoxlayın.</li>
-      <li>Cədvəli yenidən qurun.</li>
-      <li>Toqquşmaları yoxlayın.</li>
-      <li>Excel/PDF ixrac edin.</li>
-    </ol></details>
-    <details><summary>Müəllim əvəzi</summary><ol>
-      <li>04 faylında müəllimi yoxlayın.</li>
-      <li>Plan/11-də təyinatı dəyişin.</li>
-      <li>Cədvəli yenidən qurun.</li>
-      <li>Müəllim cədvəlini yoxlayın.</li>
-      <li>Nəticəni arxivləyin.</li>
-    </ol></details>
-    <details><summary>Yeni otaq</summary><ol>
-      <li>02 faylına otaq əlavə edin.</li>
-      <li>06-da sinfi otağa bağlayın.</li>
-      <li>Cədvəli yenidən qurun.</li>
-      <li>Otaq toqquşmasını yoxlayın.</li>
-      <li>IXrac edin.</li>
-    </ol></details>
-    <details><summary>Plan fərqi</summary><ol>
-      <li>12 və 13-ü müqayisə edin.</li>
-      <li>Fərqi müəllimlərlə müzakirə edin.</li>
-      <li>Məktəb planını yeniləyin.</li>
-      <li>Təkrar yükləyin.</li>
-      <li>0 fərqi yoxlayın.</li>
-    </ol></details>
-    <details><summary>3-B həlli</summary><ol>
-      <li>3-B planını yoxlayın.</li>
-      <li>AZD=9 yoxlayın.</li>
-      <li>Sinif limitinin 7 olduğunu yoxlayın.</li>
-      <li>Cədvəli qurun.</li>
-      <li>Müəllim yükünü yoxlayın.</li>
-      <li>Nəticəni təsdiqləyin.</li>
-    </ol></details>
-    <details><summary>8-ci sinif</summary><ol>
-      <li>8-ci sinfin 32 saatını yoxlayın.</li>
-      <li>Gündə 7 dərsin planlaşdırıldığını görün.</li>
-      <li>Müəllim və otaq resursunu yoxlayın.</li>
-      <li>Cədvəli qurun.</li>
-      <li>Zəif yerləri oxuyun.</li>
-    </ol></details>
-    <details><summary>Müəllim çatışmazlığı</summary><ol>
-      <li>Resurs məsləhətini oxuyun.</li>
-      <li>Müəllimin həftəlik yükünü yoxlayın.</li>
-      <li>“Müəllimlər fənn üzrə” kartından həmin fənnə müəllim əlavə edin.</li>
-      <li>Cədvəli yenidən qurun.</li>
-      <li>Yükü yenidən yoxlayın.</li>
-    </ol></details>
-    <details><summary>Otaq çatışmazlığı</summary><ol>
-      <li>Fənn üçün tələb olunan növü müəyyən edin.</li>
-      <li>“Otaqlar” kartından həmin növdə otaq əlavə edin.</li>
-      <li>Cədvəli yenidən qurun.</li>
-      <li>Otaq toqquşmasını yoxlayın.</li>
-    </ol></details>
-    <details><summary>Excel ixracı</summary><ol>
-      <li>Excel yüklə düyməsini basın.</li>
-      <li>Saxlama yerini seçin.</li>
-      <li>Xülasəni yoxlayın.</li>
-      <li>Sinif vərəqini yoxlayın.</li>
-      <li>İdxal vərəqini yoxlayın.</li>
-    </ol></details>
-    <details><summary>PDF ixracı</summary><ol>
-      <li>PDF yüklə düyməsini basın.</li>
-      <li>Save as PDF seçin.</li>
-      <li>Bütün sinifləri yoxlayın.</li>
-      <li>Çap keyfiyyətini yoxlayın.</li>
-    </ol></details>
-    <details><summary>Səhv giriş</summary><ol>
-      <li>Fayl yüklənmirsə mesajı oxuyun.</li>
-      <li>Sütunu düzəldin.</li>
-      <li>Faylı yenidən yükləyin.</li>
-      <li>Sayları yoxlayın.</li>
-      <li>Nəticəni yenidən qurun.</li>
-    </ol></details>
-    <h3>Əlavə sual-cavab (50)</h3>
-    <details><summary>Hansı fayl nə üçündür?</summary><p>00 məktəb adı, 02 otaqlar, 03 fənlər, 04 müəllimlər, 06 siniflər, 12 Nazirlik planı, 13 məktəb planı.</p></details>
-    <details><summary>Niyə 11 faylı yoxdur?</summary><p>11 plan və müəllimlərdən avtomatik yaranır.</p></details>
-    <details><summary>Niyə şagird faylı yoxdur?</summary><p>Cədvəl üçün şagird məlumatı lazım deyil.</p></details>
-    <details><summary>Niyə valideyn faylı yoxdur?</summary><p>Valideyn məlumatı cədvəl qurmağa aid deyil.</p></details>
-    <details><summary>Niyə sertifikasiya balı yoxdur?</summary><p>Sertifikasiya cədvəl qurma qaydası deyil.</p></details>
-    <details><summary>Planı hansı fayl saxlayır?</summary><p>12 Nazirliyin, 13 məktəbin planıdır.</p></details>
-    <details><summary>Məktəb planı 0 fərqdir?</summary><p>Bəli, 13 düzgün olduqda.</p></details>
-    <details><summary>3-B neçə saatdır?</summary><p>24 saat (Yekun 25).</p></details>
-    <details><summary>3-B-də AZD neçə saatdır?</summary><p>9 saat.</p></details>
-    <details><summary>8-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
-    <details><summary>9-cu sinif neçə saatdır?</summary><p>33 saat (Yekun 35).</p></details>
-    <details><summary>11-ci sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
-    <details><summary>10-cu sinif neçə saatdır?</summary><p>32 saat (Yekun 34).</p></details>
-    <details><summary>6-cı sinif neçə saatdır?</summary><p>28 saat (Yekun 29).</p></details>
-    <details><summary>5-ci sinif neçə saatdır?</summary><p>25 saat (Yekun 26).</p></details>
-    <details><summary>1-ci sinif neçə saatdır?</summary><p>22 saat (Yekun 23).</p></details>
-    <details><summary>2-ci sinif neçə saatdır?</summary><p>23 saat (Yekun 24).</p></details>
-    <details><summary>3-cü sinif neçə saatdır?</summary><p>24 saat (Yekun 25).</p></details>
-    <details><summary>4-cü sinif neçə saatdır?</summary><p>24 saat (Yekun 25).</p></details>
-    <details><summary>Gündəlik dərs nədir?</summary><p>Günün dərs sayı; V–XI üçün 7.</p></details>
-    <details><summary>İbtidai limiti nədir?</summary><p>Yoxdur; 7 kimi işlədilir.</p></details>
-    <details><summary>Müəllim limiti nədir?</summary><p>Default 6.</p></details>
-    <details><summary>Fənn limiti nədir?</summary><p>Default 2.</p></details>
-    <details><summary>Birinci dərs qadağası nədir?</summary><p>FIT və MUS birinci dərsdə olmasın.</p></details>
-    <details><summary>Axtarış cəhdi nədir?</summary><p>Fərqli başlanğıclarla sınama sayı.</p></details>
-    <details><summary>Addım limiti nədir?</summary><p>Bir cəhddə yoxlanılan vəziyyət sayı.</p></details>
-    <details><summary>Itki nədir?</summary><p>Yumşaq qayda pozuntularının balı.</p></details>
-    <details><summary>Keyfiyyət nədir?</summary><p>100 − itki.</p></details>
-    <details><summary>Toqquşma nədir?</summary><p>Eyni vaxtda iki dərsin bir resursa düşməsi.</p></details>
-    <details><summary>Toqquşma 0 olmalıdır?</summary><p>Bəli.</p></details>
-    <details><summary>Birinci dərs qadağası 0 olmalıdır?</summary><p>Yumşaqdır, mümkün qədər az olmalıdır.</p></details>
-    <details><summary>Otaq dəyişikliyi qalıcıdır?</summary><p>Xeyr, sessiya üçündür.</p></details>
-    <details><summary>Müəllim dəyişikliyi qalıcıdır?</summary><p>Xeyr, sessiya üçündür.</p></details>
-    <details><summary>Cədvəl neçə cəhd edir?</summary><p>Default 10.</p></details>
-    <details><summary>Ən yaxşı variant nədir?</summary><p>Uğurlu cəhdlərin ən aşağı itkilisini seçir.</p></details>
-    <details><summary>Exceldə hər sinif varmı?</summary><p>Bəli, ayrı vərəq.</p></details>
-    <details><summary>PDFdə hər sinif varmı?</summary><p>Bəli.</p></details>
-    <details><summary>Exceldə vaxt var?</summary><p>Bəli, başlanma və bitmə.</p></details>
-    <details><summary>Exceldə müəllim fəxri adı var?</summary><p>Bəli.</p></details>
-    <details><summary>Exceldə elmi dərəcə var?</summary><p>Bəli.</p></details>
-    <details><summary>Exceldə otaq nömrəsi var?</summary><p>Bəli.</p></details>
-    <details><summary>PDFi hara yazırıq?</summary><p>Save as PDF ilə seçdiyiniz qovluğa.</p></details>
-    <details><summary>Exceli hara yazırıq?</summary><p>Save As qovluğuna və ya Downloads-a.</p></details>
-    <details><summary>Hazır_cədvəl nədir?</summary><p>Komanda sətri çıxış qovluğu.</p></details>
-    <details><summary>Python lazımdır?</summary><p>Brauzer üçün yox; komanda sətri üçün bəli.</p></details>
-    <details><summary>pip xətası nədir?</summary><p>Sistem Python-u qoruyur; .venv istifadə edin.</p></details>
-    <details><summary>--break-system-packages işlədim?</summary><p>İşlətməyin; .venv yaradın.</p></details>
-    <details><summary>GitHub-a real məlumat qoyum?</summary><p>Xeyr.</p></details>
-    <details><summary>Versiya köhnədir?</summary><p>Cmd+Shift+R və ya git pull edin.</p></details>
-    <details><summary>Fayl yüklənmir?</summary><p>Mesajı oxuyub sütun/identifikator/ saatı düzəldin.</p></details>
-    <h3>Bütün siniflər</h3>
-    <table><thead><tr><th>Sinif</th><th>Səviyyə</th><th>Otaq</th><th>Növbə</th></tr></thead><tbody>
-      <tr><td>1-A</td><td>1</td><td>I-A-sinfi</td><td>I</td></tr>
-      <tr><td>1-B</td><td>1</td><td>I-B-sinfi</td><td>I</td></tr>
-      <tr><td>1-C</td><td>1</td><td>I-C-sinfi</td><td>I</td></tr>
-      <tr><td>2-A</td><td>2</td><td>II-A-sinfi</td><td>I</td></tr>
-      <tr><td>2-B</td><td>2</td><td>II-B-sinfi</td><td>I</td></tr>
-      <tr><td>2-C</td><td>2</td><td>II-C-sinfi</td><td>I</td></tr>
-      <tr><td>3-A</td><td>3</td><td>III-A-sinfi</td><td>I</td></tr>
-      <tr><td>3-B</td><td>3</td><td>III-B-sinfi</td><td>I</td></tr>
-      <tr><td>3-C</td><td>3</td><td>III-C-sinfi</td><td>I</td></tr>
-      <tr><td>4-A</td><td>4</td><td>IV-A-sinfi</td><td>I</td></tr>
-      <tr><td>4-B</td><td>4</td><td>IV-B-sinfi</td><td>I</td></tr>
-      <tr><td>4-C</td><td>4</td><td>IV-C-sinfi</td><td>I</td></tr>
-      <tr><td>5-A</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>5-B</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>5-C</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>5-D</td><td>5</td><td></td><td>I</td></tr>
-      <tr><td>6-A</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>6-B</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>6-C</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>6-D</td><td>6</td><td></td><td>I</td></tr>
-      <tr><td>7-A</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>7-B</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>7-C</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>7-D</td><td>7</td><td></td><td>I</td></tr>
-      <tr><td>8-A</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>8-B</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>8-C</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>8-D</td><td>8</td><td></td><td>I</td></tr>
-      <tr><td>9-A</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>9-B</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>9-C</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>9-D</td><td>9</td><td></td><td>I</td></tr>
-      <tr><td>10-A</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>10-B</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>10-C</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>10-D</td><td>10</td><td></td><td>I</td></tr>
-      <tr><td>11-A</td><td>11</td><td></td><td>I</td></tr>
-      <tr><td>11-B</td><td>11</td><td></td><td>I</td></tr>
-      <tr><td>11-C</td><td>11</td><td></td><td>I</td></tr>
-      <tr><td>11-D</td><td>11</td><td></td><td>I</td></tr>
-    </tbody></table>
-    <h3>Terminlər (100)</h3>
-    <table><thead><tr><th>Termin</th><th>İzah</th></tr></thead><tbody>
-      <tr><td>Cədvəl</td><td>Dərslərin gün və saat üzrə düzülüşü</td></tr>
-      <tr><td>Tədris planı</td><td>Sinif-fənn və həftəlik saatların siyahısı</td></tr>
-      <tr><td>2 nömrəli əlavə</td><td>Nazirliyin 2026–2027 Azərbaycan dili planı</td></tr>
-      <tr><td>3 nömrəli əlavə</td><td>Digər dillər üzrə plan (bu layihədə yox)</td></tr>
-      <tr><td>AZD</td><td>Azərbaycan dili</td></tr>
-      <tr><td>LEZ</td><td>Ləzgi dili (2 nömrəli əlavədə yoxdur)</td></tr>
-      <tr><td>RIY</td><td>Riyaziyyat</td></tr>
-      <tr><td>XAR</td><td>Xarici dil</td></tr>
-      <tr><td>IXAR</td><td>İkinci xarici dil</td></tr>
-      <tr><td>INF</td><td>İnformatika</td></tr>
-      <tr><td>FİZ</td><td>Fizika</td></tr>
-      <tr><td>KİM</td><td>Kimya</td></tr>
-      <tr><td>BİO</td><td>Biologiya</td></tr>
-      <tr><td>COĞ</td><td>Coğrafiya</td></tr>
-      <tr><td>TAR</td><td>Tarix</td></tr>
-      <tr><td>EDB</td><td>Ədəbiyyat</td></tr>
-      <tr><td>TEX</td><td>Texnologiya</td></tr>
-      <tr><td>TSI</td><td>Təsviri incəsənət</td></tr>
-      <tr><td>MUS</td><td>Musiqi</td></tr>
-      <tr><td>FIT</td><td>Fiziki tərbiyə</td></tr>
-      <tr><td>HAY</td><td>Həyat bilgisi</td></tr>
-      <tr><td>TEB</td><td>Təbiət</td></tr>
-      <tr><td>CAH</td><td>Çağırışaqədərki hazırlıq</td></tr>
-      <tr><td>Tutum</td><td>Otağın oturacaq sayı</td></tr>
-      <tr><td>Mərtəbə</td><td>Otağın yerləşdiyi qat</td></tr>
-      <tr><td>Təyinat</td><td>Otağın növü</td></tr>
-      <tr><td>Növbə</td><td>I/II növbə</td></tr>
-      <tr><td>Müəllim yükü</td><td>Müəllimin həftəlik saatı</td></tr>
-      <tr><td>Gündəlik maksimum</td><td>Bir gündə ən çox dərs</td></tr>
-      <tr><td>Fənn limiti</td><td>Bir fənin gündəlik təkrarı</td></tr>
-      <tr><td>Sərt qayda</td><td>Pozulmasına icazə verilməyən qayda</td></tr>
-      <tr><td>Yumşaq qayda</td><td>Pozulması itki ilə qiymətləndirilən qayda</td></tr>
-      <tr><td>Toqquşma</td><td>Eyni resursun iki yerdə işlədilməsi</td></tr>
-      <tr><td>Keyfiyyət</td><td>100 − itki</td></tr>
-      <tr><td>İtki</td><td>Yumşaq pozuntuların balı</td></tr>
-      <tr><td>Cəhd</td><td>Bir təsadüfi başlanğıc</td></tr>
-      <tr><td>Addım</td><td>Axtarışda bir vəziyyət</td></tr>
-      <tr><td>Axtarış</td><td>Uyğun variantın tapılması</td></tr>
-      <tr><td>Optimallaşdırma</td><td>Ən aşağı itkini seçmə</td></tr>
-      <tr><td>Best-of</td><td>Uğurlu cəhdlərin ən yaxşısını seçmə</td></tr>
-      <tr><td>Random restart</td><td>Fərqli təsadüfi başlanğıclarla təkrar</td></tr>
-      <tr><td>Min-conflicts</td><td>Münaqişələri tədricən azaldan yerli tənzimləmə</td></tr>
-      <tr><td>Həll tapılmadı</td><td>Bu cəhdlərdə uyğun variant tapılmadı</td></tr>
-      <tr><td>Resurs məsləhəti</td><td>Müəllim/otaq/sinif çatışmazlığı izahı</td></tr>
-      <tr><td>Plan fərqi</td><td>12 ilə 13 arasındakı saat fərqi</td></tr>
-      <tr><td>Şagird məlumatı</td><td>Cədvəl üçün tələb olunmur</td></tr>
-      <tr><td>Valideyn məlumatı</td><td>Cədvəl üçün tələb olunmur</td></tr>
-      <tr><td>Sertifikasiya</td><td>Cədvəl üçün tələb olunmur</td></tr>
-      <tr><td>Fəxri ad</td><td>Müəllimin fəxri adı</td></tr>
-      <tr><td>Elmi dərəcə</td><td>Müəllimin elmi dərəcəsi</td></tr>
-      <tr><td>Telefon</td><td>Müəllimin unikal identifikatoru</td></tr>
-      <tr><td>Otaq nömrəsi</td><td>Otağın identifikatoru</td></tr>
-      <tr><td>Fənn kodu</td><td>Fənin qısa identifikatoru</td></tr>
-      <tr><td>Sinif adı</td><td>Məsələn 3-B</td></tr>
-      <tr><td>Səviyyə</td><td>Sinfin grade rəqəmi</td></tr>
-      <tr><td>Paralel</td><td>Sinfin A/B/C hərfi</td></tr>
-      <tr><td>Sinif otağı</td><td>Sinfin ev otağı</td></tr>
-      <tr><td>Növbə</td><td>Sinfin növbəsi</td></tr>
-      <tr><td>Həftəlik dərs</td><td>Sinfin bir həftədə dərs sayı</td></tr>
-      <tr><td>Gün sayı</td><td>5</td></tr>
-      <tr><td>Dərs sayı</td><td>7</td></tr>
-      <tr><td>Başlanğıc</td><td>Dərsin başlama vaxtı</td></tr>
-      <tr><td>Bitmə</td><td>Dərsin bitmə vaxtı</td></tr>
-      <tr><td>Fasilə</td><td>Dərslər arası dəqiqə</td></tr>
-      <tr><td>Dərs cədvəli</td><td>Sinif üzrə cədvəl</td></tr>
-      <tr><td>Müəllim cədvəli</td><td>Müəllim üzrə cədvəl</td></tr>
-      <tr><td>Xülasə</td><td>Excel vərəqi</td></tr>
-      <tr><td>İdxal</td><td>Bütün dərslər bir vərəqdə</td></tr>
-      <tr><td>CSV</td><td>Vergüllə ayrılmış fayl</td></tr>
-      <tr><td>XLSX</td><td>Excel faylı</td></tr>
-      <tr><td>PDF</td><td>Çap faylı</td></tr>
-      <tr><td>HTML</td><td>Brauzer sənədi</td></tr>
-      <tr><td>Git</td><td>Versiya nəzarəti</td></tr>
-      <tr><td>GitHub</td><td>Kodun uzaq anbarı</td></tr>
-      <tr><td>Commit</td><td>Lokal versiya qeydi</td></tr>
-      <tr><td>Push</td><td>GitHub-a göndərmə</td></tr>
-      <tr><td>Add</td><td>Commit üçün seçim</td></tr>
-      <tr><td>Diff</td><td>Fərq</td></tr>
-      <tr><td>Status</td><td>Vəziyyət</td></tr>
-      <tr><td>Pull</td><td>Uzaq dəyişikliyi götürmə</td></tr>
-      <tr><td>Branch</td><td>Tarixçə xətti</td></tr>
-      <tr><td>Main</td><td>Əsas xətt</td></tr>
-      <tr><td>Origin</td><td>Uzaq repo</td></tr>
-      <tr><td>README</td><td>Giriş sənədi</td></tr>
-      <tr><td>Tətbiq</td><td>Program</td></tr>
-      <tr><td>Şərh</td><td>İzah sənədi</td></tr>
-      <tr><td>İnterfeys</td><td>Ekran</td></tr>
-      <tr><td>Səhifə</td><td>Ekran hissəsi</td></tr>
-      <tr><td>Panel</td><td>Bölmə</td></tr>
-      <tr><td>Sahə</td><td>Məlumat qutusu</td></tr>
-      <tr><td>Düymə</td><td>Tətbiq əmri</td></tr>
-      <tr><td>Fayl</td><td>Sənəd</td></tr>
-      <tr><td>Qovluq</td><td>Kataloq</td></tr>
-      <tr><td>Arxiv</td><td>Saxlanılan nüsxə</td></tr>
-      <tr><td>Versiya</td><td>Nüsxə</td></tr>
-      <tr><td>İdxal</td><td>Məktəb sisteminə köçürmə</td></tr>
-      <tr><td>Təsdiq</td><td>Yoxlayıb qəbul etmə</td></tr>
-      <tr><td>Qayda</td><td>Məhdudiyyət</td></tr>
-      <tr><td>Limit</td><td>Hədd</td></tr>
-      <tr><td>Resurs</td><td>Müəllim, otaq</td></tr>
-      <tr><td>Bacarıq</td><td>Qabiliyyət</td></tr>
-      <tr><td>Plan</td><td>Saat bölgüsü</td></tr>
-      <tr><td>Fənn</td><td>Dərs predmeti</td></tr>
-      <tr><td>Sinif</td><td>Şagird qrupu</td></tr>
-      <tr><td>Müəllim</td><td>Tədris edən şəxs</td></tr>
-      <tr><td>Otaq</td><td>Dərs keçirilən yer</td></tr>
-      <tr><td>Vaxt</td><td>Saat</td></tr>
-      <tr><td>Gün</td><td>Həftə günü</td></tr>
-      <tr><td>Dərs</td><td>Bir saatlıq məşğələ</td></tr>
-      <tr><td>Nəticə</td><td>Yekun cədvəl</td></tr>
-    </tbody></table>
-    <h3>Git addımları — qısa</h3>
-    <ol>
-      <li>cd ~/Məktəb_ERP_Yeni</li>
-      <li>git status</li>
-      <li>git add .</li>
-      <li>git commit -m &quot;Dəyişiklik&quot;</li>
-      <li>git pull --rebase origin main</li>
-      <li>git push</li>
-      <li>git log --oneline -3</li>
-      <li>git push --force işlətməyin.</li>
-      <li>Real şagird məlumatını repoya qoymayın.</li>
-      <li>Şübhə varsa git diff edin.</li>
-      <li>Dəyişikliyi bir commit-də saxlayın.</li>
-      <li>Commit mesajı qısa olsun.</li>
-      <li>Push-dan sonra GitHub-da yoxlayın.</li>
-      <li>Köhnə faylı arxivləyin.</li>
-      <li>Yeni faylı README-də göstərin.</li>
-      <li>Token və parolu faylda saxlamayın.</li>
-      <li>Konflikt varsa statusu oxuyun.</li>
-      <li>git pull --rebase ilə düzəldin.</li>
-      <li>Konflikti əl ilə həll edin.</li>
-      <li>Rebase davam etdirin.</li>
-      <li>Push edin.</li>
-      <li>GitHub-da commit-i yoxlayın.</li>
-      <li>CD ~/Məktəb_ERP_Yeni qovluğunda işləyin.</li>
-      <li>README-ni yeniləyin.</li>
-      <li>Sənədi kökə qoyun.</li>
-    </ol>
-  </section>
-  <section class="card" id="finalcheck">
-    <h2>Son yoxlama və əlavə suallar</h2>
-    <p class="muted">Bu bölmə məktəb rəhbərliyinin cədvəli qəbul etməzdən əvvəl son yoxlaması üçündür.</p>
-    <h3>50 yoxlama sualı</h3>
-    <ul>
-      <li>7 Excel faylının hamısı yükləndimi?</li>
-      <li>00_mekteb faylında məktəb adı varmı?</li>
-      <li>02_otaglar faylında otaq nömrələri unikaldırmı?</li>
-      <li>02-də mərtəbə və təyinat doldurulubmu?</li>
-      <li>03_fenler faylında fənn kodları unikaldırmı?</li>
-      <li>04_muellimler faylında telefonlar unikaldırmı?</li>
-      <li>04-də fəxri ad və elmi dərəcə saxlanılıbmı?</li>
-      <li>06_sinifler faylında sinif adları unikaldırmı?</li>
-      <li>06-da I–IV siniflərində otaq_ad doldurulubmu, V–XI üçün boşdurmu?</li>
-      <li>06-da növbə göstərilibmi?</li>
-      <li>12_tedris_plani faylı Nazirliyin planıdırmı?</li>
-      <li>13_mekteb_tedris_plani faylı məktəbin planıdırmı?</li>
-      <li>12 ilə 13 arasında fərq qalıbmı?</li>
-      <li>Fərq 0-dırmı?</li>
-      <li>3-B 24 saatdırmı?</li>
-      <li>8-ci sinif 32 saatdırmı?</li>
-      <li>9-cu sinif 33 saatdırmı?</li>
-      <li>11-ci sinif 32 saatdırmı?</li>
-      <li>1-ci sinif 22 saatdırmı?</li>
-      <li>2-ci sinif 23 saatdırmı?</li>
-      <li>4-cü sinif 24 saatdırmı?</li>
-      <li>5-ci sinif 25 saatdırmı?</li>
-      <li>6-cı sinif 28 saatdırmı?</li>
-      <li>7-ci sinif 31 saatdırmı?</li>
-      <li>10-cu sinif 32 saatdırmı?</li>
-      <li>AZD2 2 nömrəli əlavədə yoxdurmu?</li>
-      <li>LEZ 2 nömrəli əlavədə yoxdurmu?</li>
-      <li>Gündəlik dərs 7-dirmi?</li>
-      <li>Müəllim limiti 6-dırmı?</li>
-      <li>Fənn limiti 2-dirmi?</li>
-      <li>Birinci dərs qadağası FIT/MUS-durmu?</li>
-      <li>İbtidai siniflərdə limit yoxdurmu?</li>
-      <li>Toqquşma 0-dırmı?</li>
-      <li>Birinci dərs qadağası sayı oxunubmu?</li>
-      <li>İtki balı oxunubmu?</li>
-      <li>Keyfiyyət balı oxunubmu?</li>
-      <li>Zəif yerlər oxunubmu?</li>
-      <li>Bütün siniflər siyahıda varmı?</li>
-      <li>Sinif vərəqləri Excel-də varmı?</li>
-      <li>İdxal vərəqi Excel-də varmı?</li>
-      <li>PDF-də bütün siniflər varmı?</li>
-      <li>Dərs vaxtları 08:20–14:20-dirmi?</li>
-      <li>4-cü dərsdən sonra 20 dəqiqə fasilə varmı?</li>
-      <li>Excel faylı seçilmiş qovluğa yazıldımı?</li>
-      <li>PDF faylı seçilmiş qovluğa yazıldımı?</li>
-      <li>Real məlumat açıq repoya getməyibmi?</li>
-      <li>GitHub-da son commit varmı?</li>
-      <li>README-də son versiya göstərilibmi?</li>
-      <li>Köhnə fayllar arxivlənibmi?</li>
-    </ul>
-    <h3>Əlavə 30 termin</h3>
-    <table><thead><tr><th>Termin</th><th>İzah</th></tr></thead><tbody>
-      <tr><td>Zəif yer</td><td>Yumşaq qaydanın pozulduğu nöqtə</td></tr>
-      <tr><td>Kritik yer</td><td>Sərt qaydanın pozulduğu nöqtə</td></tr>
-      <tr><td>Sərt qayda</td><td>Pozulmasına icazə verilməyən qayda</td></tr>
-      <tr><td>Yumşaq qayda</td><td>İtki ilə qiymətləndirilən qayda</td></tr>
-      <tr><td>Optimallaşdırma</td><td>İtkinin minimallaşdırılması</td></tr>
-      <tr><td>Cərgə</td><td>Cədvəlin bir sətri</td></tr>
-      <tr><td>Sütun</td><td>Cədvəlin bir sütunu</td></tr>
-      <tr><td>Vərəq</td><td>Excel səhifəsi</td></tr>
-      <tr><td>Xülasə</td><td>Ümumi məlumat vərəqi</td></tr>
-      <tr><td>İdxal</td><td>Məktəb sisteminə köçürmə</td></tr>
-      <tr><td>Fayl adı</td><td>Sənədin adı</td></tr>
-      <tr><td>Qovluq yolu</td><td>Faylın yerləşdiyi ünvan</td></tr>
-      <tr><td>Kök qovluq</td><td>Layihənin əsas qovluğu</td></tr>
-      <tr><td>Alt qovluq</td><td>Kökün içindəki qovluq</td></tr>
-      <tr><td>Saxlama</td><td>Faylın yazılması</td></tr>
-      <tr><td>Yükləmə</td><td>Faylın proqrama verilməsi</td></tr>
-      <tr><td>İxrac</td><td>Nəticənin fayla yazılması</td></tr>
-      <tr><td>İmport</td><td>Başqa sistemə köçürmə</td></tr>
-      <tr><td>Versiya</td><td>Mərhələli nüsxə</td></tr>
-      <tr><td>Arxiv</td><td>Saxlanılan köhnə nüsxə</td></tr>
-      <tr><td>Bərpa</td><td>Köhnə nüsxəni qaytarma</td></tr>
-      <tr><td>Sınaq</td><td>Yoxlama</td></tr>
-      <tr><td>Nəticə</td><td>Yekun cədvəl</td></tr>
-      <tr><td>Hesabat</td><td>Nəticənin izahı</td></tr>
-      <tr><td>Xəta</td><td>Səhv</td></tr>
-      <tr><td>Xəbərdarlıq</td><td>Diqqət mesajı</td></tr>
-      <tr><td>Təsdiq</td><td>Qəbul etmə</td></tr>
-      <tr><td>Rədd</td><td>Qəbul etməmə</td></tr>
-      <tr><td>Dəyişiklik</td><td>Fərq</td></tr>
-      <tr><td>Yenilənmə</td><td>Yeni versiya</td></tr>
-    </tbody></table>
-    <h3>Əlavə 20 ssenari</h3>
-    <details><summary>Böyük məktəb</summary><p>Sinif sayı çoxdursa, axtarış cəhdini artırın.</p></details>
-    <details><summary>Kiçik məktəb</summary><p>Az sinif varsa, nəticə daha tez alınır.</p></details>
-    <details><summary>İki növbə</summary><p>Növbə məlumatını 06 faylında yoxlayın.</p></details>
-    <details><summary>Bir növbə</summary><p>Bütün siniflər I növbədədir.</p></details>
-    <details><summary>Yeni bina</summary><p>Yeni otaqları 02 faylına əlavə edin.</p></details>
-    <details><summary>Otaq çatışmazlığı</summary><p>Otaq növünü yoxlayıb əlavə edin.</p></details>
-    <details><summary>Müəllim çatışmazlığı</summary><p>Müəllim yükünü yoxlayın.</p></details>
-    <details><summary>Müəllim əvəzi</summary><p>Plan təyinatını dəyişin.</p></details>
-    <details><summary>Plan dəyişikliyi</summary><p>12/13 fayllarını yeniləyin.</p></details>
-    <details><summary>Dərs saatı dəyişikliyi</summary><p>Parametrləri yeniləyin.</p></details>
-    <details><summary>Fasilə dəyişikliyi</summary><p>Fasilələr sətrini yeniləyin.</p></details>
-    <details><summary>Birinci dərs qadağası</summary><p>FIT/MUS işarələrini yoxlayın.</p></details>
-    <details><summary>Çətin fənn</summary><p>Gec dərsə düşməməsini yoxlayın.</p></details>
-    <details><summary>Səhv Excel</summary><p>Faylı yenidən yükləyin.</p></details>
-    <details><summary>Köhnə brauzer</summary><p>Cmd+Shift+R edin.</p></details>
-    <details><summary>Köhnə ZIP</summary><p>GitHub-dan yenidən yükləyin.</p></details>
-    <details><summary>Git xətası</summary><p>git status və git diff edin.</p></details>
-    <details><summary>Push xətası</summary><p>git pull --rebase edin.</p></details>
-    <details><summary>Tələbə məlumatı</summary><p>Repoya qoymayın.</p></details>
-    <details><summary>Təhlükəsizlik</summary><p>Token və parolu paylaşmayın.</p></details>
-  </section>
-  <section class="card" id="reminders">
-    <h2>80 qısa xatırlatma</h2>
-    <ol>
-      <li>Fayl adlarını dəyişməyin.</li>
-      <li>Yükləmədən əvvəl faylları bağlayın.</li>
-      <li>Excel faylında başlıq sətrini silməyin.</li>
-      <li>Boş sətirləri silin.</li>
-      <li>Telefon nömrələrini unikal saxlayın.</li>
-      <li>Sinif adlarını unikal saxlayın.</li>
-      <li>Fənn kodlarını unikal saxlayın.</li>
-      <li>Otaq nömrələrini unikal saxlayın.</li>
-      <li>Plan faylını iki dəfə yükləməyin.</li>
-      <li>11 faylını axtarmayın.</li>
-      <li>Şagird məlumatını yükləməyin.</li>
-      <li>Valideyn məlumatını yükləməyin.</li>
-      <li>Sertifikasiya balını yükləməyin.</li>
-      <li>Real məlumatı repoya qoymayın.</li>
-      <li>Plan fərqini yoxlayın.</li>
-      <li>0 fərqi təsdiqləyin.</li>
-      <li>3-B 24 saatdır (Yekun 25).</li>
-      <li>8-ci sinif 32 saatdır (Yekun 34).</li>
-      <li>9-cu sinif 33 saatdır (Yekun 35).</li>
-      <li>11-ci sinif 32 saatdır (Yekun 34).</li>
-      <li>İbtidai limiti yoxdur.</li>
-      <li>AZD limiti 2 qalsın.</li>
-      <li>AZD2 istifadə etməyin.</li>
-      <li>LEZ istifadə etməyin.</li>
-      <li>Gündəlik dərs 7 olsun.</li>
-      <li>Dərsin başlanğıcı 08:20 olsun.</li>
-      <li>Dərs müddəti 45 dəqiqə olsun.</li>
-      <li>Fasilələr 5,5,5,20,5,5,0 olsun.</li>
-      <li>4-cü dərsdən sonra 20 dəqiqə olsun.</li>
-      <li>7-ci dərs 14:20-də bitsin.</li>
-      <li>Birinci dərs qadağasını yoxlayın.</li>
-      <li>Toqquşmanı yoxlayın.</li>
-      <li>İtki və keyfiyyəti oxuyun.</li>
-      <li>Zəif yerləri oxuyun.</li>
-      <li>Resurs məsləhətini oxuyun.</li>
-      <li>Otaq dəyişiklikləri sessiyadadır.</li>
-      <li>Müəllim dəyişiklikləri sessiyadadır.</li>
-      <li>Qalıcı dəyişikliyi Excel-də edin.</li>
-      <li>Excel yüklə ilə saxlayın.</li>
-      <li>PDF yüklə ilə saxlayın.</li>
-      <li>Saxlama yerini seçin.</li>
-      <li>Faylın adını yoxlayın.</li>
-      <li>Excel-də Xülasə vərəqini yoxlayın.</li>
-      <li>Excel-də sinif vərəqini yoxlayın.</li>
-      <li>Excel-də İdxal vərəqini yoxlayın.</li>
-      <li>PDF-də bütün sinifləri yoxlayın.</li>
-      <li>Faylları arxivləyin.</li>
-      <li>Köhnə versiyanı silməyin.</li>
-      <li>GitHub-a push edin.</li>
-      <li>git status edin.</li>
-      <li>git diff edin.</li>
-      <li>git pull --rebase edin.</li>
-      <li>git push --force etməyin.</li>
-      <li>Konflikti əl ilə həll edin.</li>
-      <li>Tokeni faylda saxlamayın.</li>
-      <li>Real məlumatı paylaşmayın.</li>
-      <li>Python brauzer üçün lazım deyil.</li>
-      <li>pip xətası üçün .venv istifadə edin.</li>
-      <li>--break-system-packages işlətməyin.</li>
-      <li>XLSX üçün internet lazımdır.</li>
-      <li>İnternet yoxdursa CSV yükləyin.</li>
-      <li>Brauzeri yeniləyin.</li>
-      <li>Köhnə ZIP-i atın.</li>
-      <li>GitHub-dan yeni ZIP götürün.</li>
-      <li>README-ni oxuyun.</li>
-      <li>Tətpiqin_şərhi.html-i oxuyun.</li>
-      <li>Tətbiqi işə salın.</li>
-      <li>Nümunəni sınayın.</li>
-      <li>Sonra real faylları yükləyin.</li>
-      <li>Cədvəli qurun.</li>
-      <li>Nəticəni yoxlayın.</li>
-      <li>Excel/PDF ixrac edin.</li>
-      <li>Məktəb arxivinə qoyun.</li>
-      <li>Direktorə təqdim edin.</li>
-      <li>Növbəti il üçün saxlayın.</li>
-      <li>Versiyanı qeyd edin.</li>
-      <li>Commit mesajını aydın yazın.</li>
-      <li>Şübhə varsa yoxlayın.</li>
-      <li>Faylı bağlayıb yenidən yükləyin.</li>
-    </ol>
-  </section>
-  <footer>Məktəb dərs cədvəli · Tətbiqin şərhi · 2026</footer>
 </main>
 
-<script>
-document.querySelectorAll('.copy').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const pre = btn.closest('.box').querySelector('pre');
-    try {
-      await navigator.clipboard.writeText(pre.innerText);
-      const old = btn.textContent; btn.textContent = 'Kopyalandı ✓';
-      setTimeout(() => btn.textContent = old, 1500);
-    } catch (e) {
-      const r = document.createRange(); r.selectNodeContents(pre);
-      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Seçildi — ⌘/Ctrl+C';
-      setTimeout(() => btn.textContent = 'Kopyala', 2000);
-    }
-  });
-});
-</script>
+<footer>
+  <div class="wrap">
+    <p><b>Məktəb ERP · Cədvəl studiyası</b> — sadə təlimat. Proqram brauzerdə işləyir; server və quraşdırma tələb etmir.</p>
+    <p>Mənbə: <a href="https://github.com/Ttariyel-1954/Mekteb_ders_cedveli" target="_blank" rel="noopener">GitHub layihəsi</a> · Rəsmi plan: <a href="https://edu.gov.az/uploads/emre-elave/2026/08/tedris-panlari-elaveler.pdf" target="_blank" rel="noopener">Nazirliyin 2026–2027 tədris planları</a></p>
+  </div>
+</footer>
+
 </body>
 </html>
