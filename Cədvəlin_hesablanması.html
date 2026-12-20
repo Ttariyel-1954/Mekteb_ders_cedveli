@@ -103,237 +103,346 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   </section>
 
   <nav class="toc" aria-label="Mündəricat">
-    <a href="#problem">1. Problem və məhdudiyyətlər</a>
-    <a href="#hazirliq">2. Excel-dən sonra hazırlıq</a>
-    <a href="#alqoritm">3. Hazırkı alqoritm addım-addım</a>
-    <a href="#tecrube">4. Təcrübə nəticələri</a>
-    <a href="#bogaz">5. Dar boğazlar</a>
-    <a href="#metodlar">6. Alternativ metodlar</a>
-    <a href="#teklif">7. Təklif etdiyim metod</a>
-    <a href="#prioritet">8. Prioritetlər və test planı</a>
-    <a href="#xerite">9. Kod xəritəsi</a>
-    <a href="#luget">10. Lüğət</a>
+    <a href="#hisse1">I hissə — Anlayışlar və məlumat</a>
+    <a href="#hisse2">II hissə — Hesablama, axtarış və perspektiv</a>
+    <a href="#bogaz">Əlavə A — Dar boğazlar</a>
+    <a href="#metodlar">Əlavə B — Alternativ metodlar</a>
+    <a href="#teklif">Əlavə C — Təklif etdiyim metod</a>
+    <a href="#prioritet">Əlavə D — Prioritetlər və test planı</a>
+    <a href="#xerite">Əlavə E — Kod xəritəsi</a>
+    <a href="#luget">Əlavə F — Lüğət</a>
   </nav>
+  <p class="small">I hissə anlayışları və məlumatı, II hissə hesablamanı izah edir. Əlavələr A–F texniki təfərrüatlar üçündür.</p>
 
-  <section class="card" id="problem">
-    <h2>1. Problem və məhdudiyyətlər</h2>
-    <p>Məktəb dərs cədvəli üç resursu — <b>sinif, müəllim, otaq</b> — 5 gün × 7 dərs = <b>35 vaxt yuvasına</b> yerləşdirməkdir. Hər sinif–fənn cütünün həftəlik saatı, müəllimi və bəzi hallarda tələb olunan otaq növü var.</p>
-    <p>Bu, adi “cədvəl doldurmaq” deyil: eyni vaxtda müəllim, sinif və otaq toqquşması olmamalıdır; müəllim və sinfin gündəlik limitləri, fənnin gündəlik təkrar limiti, bağlı günlər, birinci dərs qadağası, otaq növləri və keyfiyyət üstünlükləri nəzərə alınmalıdır. Riyazi olaraq bu, <b>kombinatoriya məhdudiyyət problemi</b>dir (timetabling / constraint satisfaction).</p>
+  <section class="card" id="hisse1">
+    <h2>I hissə — Cədvəl necə işləyir: anlayışlar və məlumat</h2>
+    <p>Bu hissədə proqramın cədvəli necə “düşündüyünü” sadə dildə izah edirik. Burada hələ əsas axtarış yoxdur; əsas məqsəd anlamaqdır ki, proqrama hansı məlumat girir, bu məlumat necə yoxlanılır və cədvəl qurulmazdan əvvəl hansı hazırlıqlar görülür.</p>
+    <div class="note"><b>Qısaca:</b> Proqram əvvəlcə Excel fayllarını oxuyur, onları yoxlayır və daxili “model”ə çevirir. Sonra hər sinfin həftəlik saatını 5 günə bölür, müəllim və otaq tutumunu yoxlayır. Cədvəlin faktiki qurulması II hissədədir.</div>
 
-    <h3>1.1. Sərt və yumşaq məhdudiyyətlər</h3>
+    <h3>I.1. Cədvəl nədir?</h3>
+    <p>Məktəb həftəsi 5 gündür: bazar ertəsi, çərşənbə axşamı, çərşənbə, cümə axşamı, cümə. Hər gündə 7 dərs ola bilər. Beləliklə, bir həftədə 5 × 7 = <b>35 vaxt yuvası</b> var.</p>
+    <p>Hər dərsin bir neçə “ən mühüm işarəsi” var:</p>
+    <ul>
+      <li><b>sinif</b> — məsələn, 5-A;</li>
+      <li><b>fənn</b> — məsələn, riyaziyyat;</li>
+      <li><b>müəllim</b> — məsələn, elvin müəllim;</li>
+      <li><b>otaq</b> — məsələn, 118 hesab otağı;</li>
+      <li><b>gün və saat</b> — məsələn, bazar ertəsi, 2-ci dərs.</li>
+    </ul>
+    <p>Proqramın işi bu beş işarəni elə uyğunlaşdırmaqdır ki, heç bir müəllim, sinif və otaq eyni vaxtda iki yerdə olmasın; həm də müəllimin gündəlik yükü, sinfin gündəlik dərs sayı və digər qaydalar pozulmasın.</p>
+    <div class="note amber"><b>Çox vacib:</b> Proqram “hansı müəllim hansı sinfə girəcək?” sualını özü həll etmir. Bu, giriş məlumatıdır: ya <code>11_sinif_fenleri</code> faylından, ya da avtomatik təyinatdan gəlir. Proqram yalnız bu təyinatı cədvələ yerləşdirir.</div>
+
+    <h3>I.2. Sadə lüğət: əsas sözlər</h3>
+    <p>Aşağıdaki cədvəl bu sənəddə və proqramda ən çox işlənən anlayışları sadə dildə izah edir. Texniki adların bir qismi mötərizədə verilib.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Məhdudiyyət</th><th>Növ</th><th>Kodda yoxlama</th><th>Qeyd</th></tr></thead>
+        <thead><tr><th>Söz</th><th>Sadə izah</th></tr></thead>
         <tbody>
-          <tr><td>Eyni müəllim eyni vaxtda iki sinifdə</td><td>Sərt</td><td><code>slotCounts</code>, <code>validSwap</code>, <code>swapDelta</code></td><td>Təmir mərhələsinin əsas kostu.</td></tr>
-          <tr><td>Eyni sinif eyni vaxtda iki dərs</td><td>Sərt</td><td>Sinif üçün bir node/yuva</td><td>Yer kuponu sabitdir.</td></tr>
-          <tr><td>Eyni otaq eyni vaxtda iki dərs</td><td>Sərt</td><td>Son yerləşdirmə <code>busy</code></td><td>Axtarışda otaq növü səviyyəsində; konkret otaq sonda verilir.</td></tr>
-          <tr><td>Müəllimin gündəlik maksimumu</td><td>Sərt</td><td><code>dayCounts</code>, <code>canPlace</code></td><td>Preflight yalnız bağlı günlər olduqda həftəlik tutumu yoxlayır.</td></tr>
-          <tr><td>Sinfin gündəlik maksimumu</td><td>Sərt</td><td><code>dayCapacities</code></td><td>Hazırda bu, maksimum deyil, <b>dəqiq gün sayıdır</b>.</td></tr>
-          <tr><td>Bir fənn gündə maksimum 2</td><td>Sərt</td><td><code>canPlace</code>, <code>validSwap</code></td><td>Default 2; dəyişdirilə bilər.</td></tr>
-          <tr><td>Fənnin bağlı günləri</td><td>Sərt</td><td><code>subjectDays</code></td><td>Preflight yalnız bağlı gün varsa saat tutumunu yoxlayır.</td></tr>
-          <tr><td>Müəllimin bağlı günləri</td><td>Sərt</td><td><code>teacherDays</code></td><td>Preflight həftəlik tutumu yoxlayır.</td></tr>
-          <tr><td>Birinci dərs qadağası</td><td>Sərt (seçim aktivdirsə)</td><td><code>enforceFirst</code>, <code>firstBan</code></td><td><code>enforceFirst</code> söndürüldükdə yumşaq olur; hesabatda <code>firstViolations</code> kimi sayılır.</td></tr>
-          <tr><td>Xüsusi otaq növü</td><td>Sərt / siyasət</td><td><code>roomLimit</code>, <code>roomFallback</code></td><td>Fallback aktivdirsə, axtarışda otaq kostu ∞; sonda adi otağa keçir.</td></tr>
-          <tr><td>Çətin fənlərin erkən olması</td><td>Yumşaq</td><td><code>score</code>, <code>softAt</code></td><td>Hesabat itkisində yoxdur.</td></tr>
-          <tr><td>Yüngül fənlərin gec olması</td><td>Yumşaq</td><td><code>score</code>, <code>softAt</code></td><td>Hesabat itkisində yoxdur.</td></tr>
-          <tr><td>Saat üstünlüyü, son dərs üstünlüyü</td><td>Yumşaq</td><td><code>subjectTime</code>, <code>lastPrefer</code></td><td>Hesabat itkisində yoxdur.</td></tr>
-          <tr><td>Gün yükü</td><td>Yumşaq / qismən</td><td><code>dayWeights</code></td><td>Yalnız bölgü qalığına təsir edir; aşağıda izah olunur.</td></tr>
+          <tr><td><b>Cədvəl</b></td><td>Hər sinfin həftə boyu dərslərinin gün və saat üzrə düzülüşü.</td></tr>
+          <tr><td><b>Dərs</b></td><td>Bir sinfin, bir fənnin, bir müəllimin bir saatlıq görüşü.</td></tr>
+          <tr><td><b>Vaxt yuvası</b></td><td>Bir günün bir dərsi: məsələn, bazar ertəsi 2-ci dərs. Həftədə 35 yuva var.</td></tr>
+          <tr><td><b>Sinif</b></td><td>Şagird qrupu: 1-A, 5-B, 11-D və s.</td></tr>
+          <tr><td><b>Fənn</b></td><td>Məsələn, Azərbaycan dili, riyaziyyat, fizika.</td></tr>
+          <tr><td><b>Sinif–fənn cütü</b></td><td>Bir sinfin bir fənni: məsələn, 5-A sinfində riyaziyyat. Həftəlik saatı, müəllimi və otaq növü bu cütə aiddir.</td></tr>
+          <tr><td><b>Həftəlik saat</b></td><td>Bir fənnin bir sinifdə həftədə neçə dərs keçiləcəyi. Məsələn, 5-A-da riyaziyyat 5 saat.</td></tr>
+          <tr><td><b>Müəllim</b></td><td>Dərs verən şəxs. Onun adı, soyadı, fənnləri, fəxri adı və elmi dərəcəsi var.</td></tr>
+          <tr><td><b>Müəllim təyinatı</b></td><td>Hansı müəllimin hansı sinif–fənn cütünə girəcəyi. Proqram bunu dəyişmir; girişdən götürür.</td></tr>
+          <tr><td><b>Otaq</b></td><td>Dərsin keçirildiyi yer. Otağın nömrəsi, mərtəbəsi, növü və tutumu var.</td></tr>
+          <tr><td><b>Xüsusi otaq</b></td><td>Müəyyən fənn üçün nəzərdə tutulmuş otaq: fizika laboratoriyası, kimya laboratoriyası, biologiya, idman, musiqi, informatika, texnologiya, hərbi hazırlıq.</td></tr>
+          <tr><td><b>İbtidai sinif otağı</b></td><td>I–IV siniflərin öz otağı: I-A-sinfi, I-B-sinfi və s. Bu otaqlar həmin siniflərə bağlıdır.</td></tr>
+          <tr><td><b>Ümumi sinif otağı</b></td><td>V–XI siniflərinin istifadə edə biləcəyi adi otaq. Onlar müəyyən sinfə bağlanmır.</td></tr>
+          <tr><td><b>Plan</b></td><td>Hansı sinifdə hansı fənnin həftədə neçə saat olacağını göstərən cədvəl.</td></tr>
+          <tr><td><b>Rəsmi plan</b></td><td>Nazirliyin təsdiq etdiyi plan. Bu layihədə 07.08.2026 tarixli əmrin <b>2 nömrəli əlavəsi</b> əsas götürülür.</td></tr>
+          <tr><td><b>Məktəb planı</b></td><td>Məktəbin öz planı. Rəsmi planla müqayisə üçün istifadə olunur; cədvəl rəsmi plana görə qurulur.</td></tr>
+          <tr><td><b>Sərt qayda</b></td><td>Pozulmasına icazə verilməyən qayda. Məsələn: eyni müəllim eyni vaxtda iki sinifdə ola bilməz.</td></tr>
+          <tr><td><b>Yumşaq qayda</b></td><td>Mümkün qədər yaxşı yerinə yetirilən üstünlük. Məsələn: çətin fənlər səhərə yaxın olsun.</td></tr>
+          <tr><td><b>Toqquşma</b></td><td>Eyni vaxtda iki dərsin bir-birinə mane olması: eyni müəllim, eyni sinif və ya eyni otaq.</td></tr>
+          <tr><td><b>Gün bölgüsü</b></td><td>Sinfin həftəlik dərs sayının 5 günə paylanması. Məsələn, 25 saat → 5/5/5/5/5.</td></tr>
+          <tr><td><b>Gündəlik maksimum</b></td><td>Bir sinfin və ya müəllimin bir gündə verə biləcəyi ən çox dərs sayı.</td></tr>
+          <tr><td><b>Fənnin gündəlik təkrarı</b></td><td>Eyni fənnin bir sinifdə bir gündə ən çox neçə dəfə ola biləcəyi. Adətən 2.</td></tr>
+          <tr><td><b>Bağlı gün</b></td><td>Müəllimin işləmədiyi və ya fənnin keçirilmədiyi gün. Cədvəldə o günə yazıla bilməz.</td></tr>
+          <tr><td><b>Birinci dərs qadağası</b></td><td>Bəzi fənlərin (məsələn, idman, musiqi) birinci dərsdə olmaması qaydası. Seçim aktivdirsə sərt işləyir.</td></tr>
+          <tr><td><b>Son dərs üstünlüyü</b></td><td>Bəzi fənlərin (məsələn, musiqi, təsviri incəsənət) son dərsdə olmasına üstünlük verilməsi.</td></tr>
+          <tr><td><b>Çətin / yüngül fənn</b></td><td>Çətin fənlər (riyaziyyat, fizika və s.) səhərə; yüngül fənlər (idman, musiqi və s.) axşam saatlarına yaxın yerləşdirilməyə çalışılır.</td></tr>
+          <tr><td><b>Qənaətbəxş həll</b></td><td>Bütün sərt qaydaları pozmayan həll. Proqram ilk növbədə belə həll tapmağa çalışır.</td></tr>
+          <tr><td><b>Optimal həll</b></td><td>Riyazi mənada ən yaxşı həll. Proqram həmişə optimalı tapmır; çox vaxt “kifayət qədər yaxşı” həll tapır.</td></tr>
+          <tr><td><b>Axtarış</b></td><td>Mümkün cədvəllər arasında yaxşısını tapmaq üçün addım-addım sınama prosesi.</td></tr>
+          <tr><td><b>Sınaq və geri qayıtma</b></td><td>Bir dərsi yerləşdirməyə çalışmaq; alınmasa, əvvəlki addıma qayıdıb başqa variantı yoxlamaq (backtracking).</td></tr>
+          <tr><td><b>Min-conflicts</b></td><td>Toqquşmaları tapıb onları azaltmağa çalışan yerli düzəliş üsulu.</td></tr>
+          <tr><td><b>Yerli axtarış</b></td><td>Hazırkı həlli kiçik dəyişikliklərlə yaxşılaşdırmaq: iki dərsi yerini dəyişmək kimi.</td></tr>
+          <tr><td><b>Swap</b></td><td>İki dərsin yerini dəyişmək. Məsələn, bazar ertəsi riyaziyyatı cümə gününün tarixi ilə əvəz etmək.</td></tr>
+          <tr><td><b>Ehtiyat otaq (fallback)</b></td><td>Xüsusi otaq tapılmayanda dərsi adi sinif otağında keçirmək.</td></tr>
+          <tr><td><b>Nəzəri minimum fallback</b></td><td>Otaq sayına görə ən azı neçə dərsin adi otaqda qalacağı. Məsələn, 44 biologiya saatı və 1 otaq → 9.</td></tr>
+          <tr><td><b>Müəllim qrupu</b></td><td>Eyni müəllimləri paylaşan fənlər. Onların ümumi tutumu birlikdə hesablanır.</td></tr>
+          <tr><td><b>Tutum</b></td><td>Bir qrupun həftədə nə qədər dərs qəbul edə biləcəyi. Məsələn, 5 XAR müəllimi, gündə 4 dərs, 5 gün → 100 saat.</td></tr>
+          <tr><td><b>İstifadə faizi</b></td><td>Tələbatın tutuma nisbəti. 98% demək, demək olar ki, tam dolub.</td></tr>
+          <tr><td><b>Preflight</b></td><td>Cədvəl qurulmadan əvvəl riyazi mümkünsüzlüklərin yoxlanması.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>1.2. Məhdud resurs nə deməkdir?</h3>
-    <p>Resurs çatışmazlığı iki formada olur:</p>
-    <ul>
-      <li><b>Həftəlik çatışmazlıq:</b> müəllim və ya otaq sayı ümumi tələbatı ödəmir. Məsələn, 44 biologiya saatı və 1 otaq: 35 yuva var, 9 saat yer yoxdur.</li>
-      <li><b>Gün/saat səviyyəsində çatışmazlıq:</b> ümumi tutum çatır, amma dərsləri konkret günlərə/saatlara yerləşdirmək mümkün olmur (müəllim günləri, gündəlik limitlər, bağlı günlər, fənn təkrar limiti).</li>
-    </ul>
-    <div class="formula">
-      Zəruri şərtlər (mümkünlük üçün):
-      • sinif c:  total(c) ≤ 5 × classMax(c)
-      • sinif–fənn:  hours(c,s) ≤ (icazəli günlər) × maxSameSubjectDay
-      • müəllim qrupu g:  demand(g) ≤ Σ_t (iş günləri_t × teacherMax_t)
-      • otaq növü r:  demand(r) ≤ roomCount(r) × 35          (fallback icazə verilmirsə)
-      • müəllim t:  weeklyHours(t) ≤ iş günləri_t × teacherMax_t
-    </div>
-    <p>Bu şərtlər <b>zəruridir, kafi deyil</b>. Onlar pozulursa, heç bir axtarış həll tapa bilməz; yalnız resurs əlavə etmək, limiti artırmaq və ya fallback-i aktiv etmək lazımdır. Şərtlər ödənəndə belə, slot səviyyəsində uyğunsuzluqlar qala bilər; buna <b>kombinatoriya səbəbi</b> deyilir.</p>
-  </section>
-
-  <section class="card" id="hazirliq">
-    <h2>2. Excel-dən sonra hazırlıq</h2>
-
-    <h3>2.1. Modelin qurulması</h3>
-    <p><code>buildModel</code> Excel sətirlərindən aşağıdaki obyektləri yaradır: siniflər (fənn–müəllim–saat), müəllimlər (telefon, fənnlər, titul, dərəcə), otaqlar (ad → növ), fənlər, plan və məktəb planı. Müəllim təyinatı <code>11_sinif_fenleri</code> varsa oradan, yoxdursa <code>autoAssign</code>/<code>balanceSubject</code> vasitəsilə plan və müəllim ixtisasına görə yaradılır.</p>
-    <div class="note amber"><b>Vacib:</b> Axtarış müəllim təyinatını dəyişmir. Hansı müəllimin hansı sinif–fənn cütünə təyinatı <b>giriş məlumatıdır</b>; solver yalnız bu təyinatı cədvələ yerləşdirir.</div>
-
-    <h3>2.2. <code>dayCapacities</code> — gün paylanması</h3>
-    <p>Hər sinif üçün həftəlik dərs sayı 5 günə aşağıdaki kimi bölünür:</p>
-    <div class="formula">
-      b = floor(total / 5)         ; q = total mod 5
-      days = [b, b, b, b, b]
-      günlər <code>dayWeights</code> üzrə azalan sıraya düzülür
-      ilk q günün dəyərinə +1 əlavə olunur
-      hər gün ≤ classMax yoxlanılır
-    </div>
-    <p>Nəticə: sinfin hər gün üçün <b>dəqiq dərs sayı</b> müəyyən olunur. Bu say həftəlik cəminə bərabərdir, yəni sinfin 5 gün × maksimum yuvalarından istifadə edilmir; yalnız bu dəqiq sayda yuva yaradılır. <code>solveOnce</code> bu yuvaların hamısını doldurur.</p>
+    <h3>I.2.1. Sərt və yumşaq qaydalar bir baxışda</h3>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Nümunə sinif</th><th>Həftəlik dərs</th><th>Gün üzrə dərs sayı</th><th>Mənanı</th></tr></thead>
+        <thead><tr><th>Qayda</th><th>Növ</th><th>Sadə izah</th></tr></thead>
         <tbody>
-          <tr><td>1-A</td><td>22</td><td>5, 4, 5, 4, 4</td><td>B.e. və Ç. bir qədər yüklü.</td></tr>
-          <tr><td>3-B</td><td>24</td><td>5, 5, 5, 5, 4</td><td>Dörd gün 5, Cümə 4.</td></tr>
-          <tr><td>5-A</td><td>25</td><td>5, 5, 5, 5, 5</td><td>Bütün günlər bərabər.</td></tr>
-          <tr><td>9-A</td><td>33</td><td>7, 7, 7, 6, 6</td><td>Maksimum 7-yə yaxın.</td></tr>
-          <tr><td>11-D</td><td>32</td><td>7, 6, 7, 6, 6</td><td>Gün sayıları əvvəlcədən sabitdir.</td></tr>
+          <tr><td>Eyni müəllim eyni vaxtda iki sinifdə</td><td>Sərt</td><td>Müəllim bir yerdə ola bilər.</td></tr>
+          <tr><td>Eyni sinif eyni vaxtda iki dərs</td><td>Sərt</td><td>Bir sinif bir saatda bir fənn keçir.</td></tr>
+          <tr><td>Eyni otaq eyni vaxtda iki dərs</td><td>Sərt</td><td>Bir otaqda bir dərs ola bilər.</td></tr>
+          <tr><td>Müəllimin gündəlik maksimumu</td><td>Sərt</td><td>Müəllim gündə limitdən çox dərs keçə bilməz.</td></tr>
+          <tr><td>Sinfin gündəlik maksimumu</td><td>Sərt</td><td>Sinif gündə limitdən çox dərs keçə bilməz.</td></tr>
+          <tr><td>Fənnin gündəlik təkrarı</td><td>Sərt</td><td>Eyni fənn bir sinifdə gündə 2-dən çox olmaz.</td></tr>
+          <tr><td>Fənnin bağlı günü</td><td>Sərt</td><td>O gün həmin fənn cədvəldə ola bilməz.</td></tr>
+          <tr><td>Müəllimin bağlı günü</td><td>Sərt</td><td>O gün müəllim dərs keçə bilməz.</td></tr>
+          <tr><td>Birinci dərs qadağası</td><td>Sərt (seçim aktivdirsə)</td><td>Seçilmiş fənlər birinci dərsdə ola bilməz.</td></tr>
+          <tr><td>Xüsusi otaq növü</td><td>Sərt (ehtiyat rejimi söndürülürsə)</td><td>Fənn öz növünün otağında olmalıdır.</td></tr>
+          <tr><td>Çətin fənlərin erkən olması</td><td>Yumşaq</td><td>Mümkün qədər səhər saatlarına yaxın olsun.</td></tr>
+          <tr><td>Yüngül fənlərin gec olması</td><td>Yumşaq</td><td>Mümkün qədər günün sonuna yaxın olsun.</td></tr>
+          <tr><td>Saat üstünlüyü</td><td>Yumşaq</td><td>Fənnin erkən, orta və ya gec olması arzu olunur.</td></tr>
+          <tr><td>Son dərs üstünlüyü</td><td>Yumşaq</td><td>Bəzi fənlər son dərsdə olsun.</td></tr>
+          <tr><td>Gün yükü</td><td>Yumşaq / qismən</td><td>Günlərin nisbi yükü; hazırda əsasən qalıq saatlara təsir edir.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note red"><b>Ən mühüm tapıntı:</b> Bu gün sayları axtarışdan əvvəl təyin olunur və <b>bütün cəhdlər üçün eynidir</b>. 10 cəhd yalnız fənnlərin bu yuvalar arasında sırasını və təmir yolunu dəyişir; gün sayını dəyişmir. 5-A üçün Cümə günü “-1” yükü belə 5-dən 4-ə endirmir, çünki b=5 və q=0-dır.</div>
-    <p><b>Gün yükü parametrinin real təsiri:</b> <code>dayWeights</code> yalnız <code>q</code> qalığının hansı günlərə əlavə olunacağını seçir. Baza <code>b</code> dəyişmir. Ona görə “Cüməni yüngülləşdir” və ya “B.e.-ni ağırlaşdır” kimi ciddi fərqlər bu gün sayı modeli ilə alınmır. <code>score</code> funksiyasında gün yükü fənn seçimini təsir edir, amma gün sayını yox.</p>
-    <p>Bu, məhdud resurslar üçün ən vacib məhdudiyyətdir: müəllim günləri və gündəlik limitlər bəzən sinfin gün sayını dəyişməyi tələb edir, amma hazırkı solver bunu edə bilmir.</p>
+    <p><b>Sərt qayda</b> pozulursa, həll qəbul edilmir. <b>Yumşaq qayda</b> pozulursa, cədvəl qəbul edilir, amma keyfiyyət balı azalır. Proqram əvvəlcə sərt qaydaları təmin etməyə, sonra yumşaq qaydaları yaxşılaşdırmağa çalışır.</p>
 
-    <h3>2.3. Preflight nəyi yoxlayır, nəyi yoxlamır?</h3>
-    <div class="grid2">
-      <div>
-        <h4>Yoxlanılır</h4>
-        <ul>
-          <li>Müəllimlərin bağlı günləri ilə həftəlik yükü.</li>
-          <li>Fənnin bağlı günləri olan siniflərdə saat tutumu.</li>
-          <li>Sinfin həftəlik yükü vs gündəlik maksimum × 5.</li>
-          <li><code>roomFallback</code> söndürüldükdə xüsusi otaq tutumu.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Yoxlanılmır (boşluqlar)</h4>
-        <ul>
-          <li>Müəllim qrupunun ümumi həftəlik tutumu (məsələn, XAR qrupu 98%).</li>
-          <li><code>maxSameSubjectDay</code> və bağlı gün olmayan hal (məsələn, 3-cü sinif AZD 9, limit 1).</li>
-          <li>Gün səviyyəsində müəllim təyinatı uyğunluğu.</li>
-          <li>Mümkünsüzlüyün tam sübutu — yalnız zəruri şərtlər.</li>
-        </ul>
-      </div>
+    <h3>I.3. İlkin məlumatlar: hansı Excel faylları lazımdır?</h3>
+    <p>Proqrama məktəbin məlumatları Excel faylları ilə verilir. Nümunə qovluğunda 7 əsas fayl var:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fayl</th><th>Nə üçündür?</th><th>Əsas sütunlar</th></tr></thead>
+        <tbody>
+          <tr><td><code>00_mekteb.xlsx</code></td><td>Məktəbin adı və tədris ili.</td><td><code>ad, tedris_ili</code></td></tr>
+          <tr><td><code>02_otaglar.xlsx</code></td><td>Otaqlar: nömrə, mərtəbə, növ, tutum.</td><td><code>otaq_nomresi, mertebe, teyinat, tutum</code></td></tr>
+          <tr><td><code>03_fenler.xlsx</code></td><td>Fənlər: kod, ad, sahə, növ, çətinlik.</td><td><code>kod, ad, sahe_ad, nov, cetinlik</code></td></tr>
+          <tr><td><code>04_muellimler.xlsx</code></td><td>Müəllimlər: telefon, ad, soyad, fənlər, fəxri ad, elmi dərəcə.</td><td><code>telefon, ad, soyad, fenler, fexri_ad, elmi_derece</code></td></tr>
+          <tr><td><code>06_sinifler.xlsx</code></td><td>Siniflər: ad, səviyyə, paralel, otaq, növbə.</td><td><code>ad, grade, parallel, otaq_ad, növbə</code></td></tr>
+          <tr><td><code>12_tedris_plani_nazirlik.xlsx</code></td><td>Nazirliyin rəsmi planı: sinif, fənn kodu, həftəlik saat.</td><td><code>sinif, fen_kod, heftelik_saat, sinif_cemi</code></td></tr>
+          <tr><td><code>13_mekteb_tedris_plani.xlsx</code></td><td>Məktəbin öz planı; rəsmi planla müqayisə üçün.</td><td>eyni sütunlar</td></tr>
+          <tr><td><code>11_sinif_fenleri.xlsx</code><br><span class="tag proposal">istəyə bağlı</span></td><td>Hansı sinfin hansı fənnini hansı müəllimin keçəcəyi.</td><td><code>sinif_ad, fen_kod, muellim_telefon, heftelik_saat</code></td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="note"><b>Nümunə:</b> <code>maxSameSubjectDay=1</code> olanda 3-cü sinifdə AZD 9 saatı 5 günə sığmır. Preflight bunu tutmur, çünki fənn üçün bağlı gün yoxdur. Solver 0.26 saniyədə <b>“Həll tapılmadı: 3-A”</b> ilə dayanır. Bu, axtarış xətası deyil, riyazi mümkünsüzlükdür; preflight bunu əvvəlcədən deməlidir.</div>
+    <p><code>11_sinif_fenleri</code> yoxdursa, proqram plan və müəllimlərin fənlərinə əsaslanaraq təyinatları özü yaradır. Nümunə qovluğunda bu fayl yoxdur; buna görə proqram təyinatları avtomatik bölüşdürür.</p>
+    <div class="note green"><b>Şagird məlumatı lazım deyil:</b> Proqrama şagird adı, telefonu, valideyn məlumatı və ya bal yazılmır. Cədvəl üçün yalnız siniflər, müəllimlər, otaqlar və plan lazımdır.</div>
+    <div class="note amber"><b>Fayl adları və başlıqlar:</b> Fayl adlarını və başlıq sətrindəki sütun adlarını dəyişməyin. Proqram faylı sütun adlarına görə tanıyır; 12 və 13 fayllarında isə ad faylın hansı plan olduğunu bildirir.</div>
 
-    <h3>2.4. Müəllim yükü və otaq xəbərdarlıqları</h3>
-    <p><code>teacherPressureData</code> müəllimləri ortaq fənnlərə görə qruplaşdırır və hər qrup üçün <code>capacity = Σ(gün × teacherMax)</code> hesablayır. İstifadə 85%-dən çoxdursa, “Müəllim yükü xəbərdarlığı” göstərilir. Bu, bloklayıcı deyil; yalnız məlumatdır.</p>
-    <div class="note amber"><b>Nümunə:</b> <code>teacherMax=4</code> olanda XAR qrupu 5 müəllim, 98 saat, tutum 5×5×4=100 → <b>98%</b>. Eyni zamanda EDB 93%, AZD 93%, IXAR 90% olur. Bu qruplar 85% həddini keçdiyi üçün panel xəbərdarlıq verir.</div>
-    <p><code>roomCapacityProblems()</code> xüsusi otaq tutumunu hesablayır: 1 otaq = 5 gün × 7 dərs = 35 yuva. 44 biologiya saatı və 1 otaq üçün minimum <b>9</b> saat çatışmazlığı görünür. Fallback aktivdirsə, bu bloklayıcı deyil.</p>
-
-    <h3>2.5. Dəyişiklikdən sonra</h3>
-    <p>Müəllim əlavə/silmə, otaq dəyişikliyi, parametr dəyişikliyi cədvəli etibarsız edir; “Cədvəl yaradılsın” yenidən işə salınmalıdır. Müəllim idarəsində dəyişiklik <code>balanceSubject</code> ilə dərs təyinatlarını yenidən bölüşdürür; bu, həftəlik yükü balanslaşdırır, gün səviyyəsini yox.</p>
-  </section>
-
-  <section class="card" id="alqoritm">
-    <h2>3. Hazırkı alqoritm addım-addım</h2>
-    <p>Kodda əsas giriş nöqtəsi <code>solve(model, cfg, opts)</code>-dur. O, aşağıdaki axını işlədir:</p>
-    <div class="flow">
-Excel → buildModel → preflight → solve
-  │
-  ├─ makeRelaxedModel()                     (saxta müəllimlər + 70 əlavə otaq/növ)
-  │
-  └─ for i = 1..attempts (default 10):
-        solveOnce(fake model)               (sinif-sinif sərbəst qurucu)
-        repairSchedule(real model)          (min-conflicts təmiri)
-        optimizeRooms()                     (fallback rejimində)
-        soft quality pass                   (yumşaq keyfiyyət)
-        finalize rooms                      (xüsusi → ibtidai → V–XI)
-        stats + roomFallbackInfo            (hesabat)
-        select best                         (əvvəl fallback, sonra keyfiyyət)
-  │
-  └─ heç bir cəhd olmadıqda solveByDfs()    (ehtiyat DFS)
+    <h3>I.4. Tədris planı: hansı fənn, neçə saat?</h3>
+    <p><b>Plan</b> — hansı sinifdə hansı fənnin həftədə neçə saat keçiləcəyini göstərən cədvəl. Proqram cədvəli plana görə qurur: plan yoxdursa, cədvəl yoxdur.</p>
+    <p>Bu layihədə <b>Nazirliyin 07.08.2026 tarixli 3-29/3-2-428F/2026 nömrəli əmrinin 2 nömrəli əlavəsi</b> (tədris Azərbaycan dilində) əsas götürülür. Bu planın əsas xüsusiyyətləri:</p>
+    <ul>
+      <li><b>19 fənn</b> var: Azərbaycan dili, Ədəbiyyat, Xarici dil, İkinci xarici dil, Riyaziyyat, İnformatika, Azərbaycan tarixi, Ümumi tarix, Fizika, Kimya, Biologiya, Coğrafiya, Təbiət, Həyat bilgisi, Texnologiya, Təsviri incəsənət, Musiqi, Fiziki tərbiyə, Çağırışaqədərki hazırlıq.</li>
+      <li><b>AZD2 yoxdur.</b> “Azərbaycan dili – dövlət dili kimi” 3 nömrəli əlavədədir (tədris digər dillərdə). Bu layihə 2 nömrəli əlavə ilə işləyir.</li>
+      <li>Planın hər sinif üçün <b>fənn saatlarının cəmi (Cəmi)</b> və <b>Dərsdənkənar</b> saatlar ayrıca göstərilir. Yekun = Cəmi + Dərsdənkənar.</li>
+      <li>Proqram yalnız <b>fənn saatlarını (Cəmi)</b> cədvələ salır; Dərsdənkənar məşğələləri dərs cədvəlinə daxil etmir.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sinif</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead>
+        <tbody>
+          <tr><td><b>Fənn saatlarının cəmi</b></td><td>22</td><td>23</td><td>24</td><td>24</td><td>25</td><td>28</td><td>31</td><td>32</td><td>33</td><td>32</td><td>32</td></tr>
+          <tr><td><b>Dərsdənkənar</b></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><td><b>Yekun</b></td><td>23</td><td>24</td><td>25</td><td>25</td><td>26</td><td>29</td><td>32</td><td>34</td><td>35</td><td>34</td><td>34</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p>Məsələn, 1-ci sinifdə fənn saatlarının cəmi 22-dir. Buna 1 saat dərsdənkənar əlavə olunanda yekun 23 olur. Sizin köhnə sənədlərdə “1-ci sinif 23” görə bilərsiniz; bu, yekun rəqəmdir. Proqramın cədvəlində 22 fənn saatı olacaq.</p>
+    <p><b>12 nömrəli fayl</b> rəsmi planı, <b>13 nömrəli fayl</b> məktəbin planını saxlayır. Proqram 12-ni cədvəl üçün, 13-ü isə müqayisə üçün istifadə edir. İkisi arasında fərq varsa, ekranda “Plan fərqi” kimi göstərilir. Fərqin 0 olması arzuolunandır.</p>
+    <div class="note"><b>Nümunə məlumat:</b> 40 sinif, 19 fənn, 516 sinif–fənn sətri, 1 131 həftəlik fənn saatı. Bu rəqəmlər rəsmi planın siniflərə tətbiqindən alınır.</div>
 
-    <h3>3.1. Addım 1 — <code>makeRelaxedModel</code></h3>
-    <p>Real problemni yüngülləşdirmək üçün müvəqqəti model yaradılır:</p>
+    <h3>I.5. Müəllimlər: kim, hansı fənn, neçə saat?</h3>
+    <p>Müəllim cədvəli <code>04_muellimler.xlsx</code> faylından gəlir. Hər müəllimin aşağıdakı məlumatları var:</p>
     <ul>
-      <li>Hər otaq növündən <b>70 əlavə otaq</b> əlavə edilir. Buna görə başlanğıc qurucu otaq çatışmazlığını hiss etmir.</li>
-      <li>Hər sinif–fənn cütü üçün <b>saxta, unikal müəllim</b> yaradılır. Beləliklə, real müəllimin eyni vaxtda iki sinifdə olması başlanğıcda nəzərə alınmır. Saxta müəllimə real müəllimin günləri və gündəlik maksimumu köçürülür, amma bir real müəllimin bütün sinifləri üzrə ümumi gündəlik yükü ayrıca yoxlanılmır.</li>
+      <li><b>telefon</b> — müəllimin unikal identifikatoru;</li>
+      <li><b>ad, soyad</b> — müəllimin adı;</li>
+      <li><b>fenler</b> — hansı fənləri keçə biləcəyi; vergüllə ayrılır;</li>
+      <li><b>fexri_ad</b> — fəxri ad (varsa);</li>
+      <li><b>elmi_derece</b> — elmi dərəcə (varsa).</li>
     </ul>
-    <div class="note"><b>Nəticə:</b> Başlanğıc cədvəl "sərbəst sinif cədvəli"dir. O, sinif daxilində məhdudiyyətləri yoxlayır, amma real müəllim toqquşmalarını və otaq çatışmazlığını yoxlamır. Bu toqquşmalar təmir mərhələsində həll edilməlidir.</div>
+    <p><b>Müəllim təyinatı</b> — hansı müəllimin hansı sinif–fənn cütünə girəcəyi. Bu, <code>11_sinif_fenleri</code> faylında əvvəlcədən verilə bilər. Əgər bu fayl yoxdursa, proqram hər fənn üçün müəllimləri həftəlik yükə görə bölüşdürür: <code>autoAssign</code> və <code>balanceSubject</code>.</p>
+    <div class="note amber"><b>Proqram müəllim təyinatını dəyişmir:</b> Müəllim idarəsində “Sil” və “＋ Müəllim əlavə et” etsəniz də, bu, fənnin müəllimlər arasında bölüşdürülməsini dəyişir; ancaq axtarış mərhələsi ayrıca “bu dərsi başqa müəllimə verim” demir. Təyinat giriş məlumatıdır.</div>
+    <p>Nümunədə 64 müəllim var. Fənlər üzrə təqribi müəllim sayı: Azərbaycan dili 11, Xarici dil 5, Riyaziyyat 10, Kimya 3, Fizika 3, Biologiya 3, Ədəbiyyat 3, İkinci xarici dil 2 və s.</p>
+    <p><b>Müəllim yükü paneli</b> eyni müəllimləri paylaşan fənləri bir qrupa yığır və qrupun həftəlik tələbatını tutumla müqayisə edir. Tutum = müəllimlərin iş günləri × gündəlik maksimum. İstifadə 85%-dən çoxdursa, panel xəbərdarlıq verir.</p>
+    <div class="note"><b>Nümunə:</b> Xarici dil qrupu 5 müəllimdir; həftəlik tələbat 98 saatdır. Müəllim gündəlik maksimum 6 olanda tutum 5 × 5 × 6 = 150 saat, istifadə 65% olur. Maksimum 4 olanda tutum 5 × 5 × 4 = 100 saat, istifadə 98% olur. Bu halda cədvəl çox gərginləşir; 1 müəllim əlavə etmək vəziyyəti yüngülləşdirir.</div>
 
-    <h3>3.2. Addım 2 — <code>solveOnce</code> (sərbəst qurucu)</h3>
-    <p>Siniflər həftəlik yükə görə azalan sıraya düzülür. Hər sinif üçün <code>dayCapacities</code>-in verdiyi bütün yuvalar götürülür və rekursiv/backtracking ilə doldurulur.</p>
+    <h3>I.6. Siniflər: 40 sinif, 5 gün, 7 dərs</h3>
+    <p>Sinif cədvəli <code>06_sinifler.xlsx</code> faylından gəlir. Hər sinfin aşağıdakı məlumatları var:</p>
     <ul>
-      <li><b>mümkünlük yoxlaması:</b> fənnin bağlı günləri, müəllimin bağlı günləri, <code>maxSameSubjectDay</code>, saxta müəllimin gündəlik maksimumu, birinci dərs qadağası (aktivdirsə), son dərs qadağası, otaq seçimi.</li>
-      <li><b>gələcəyə baxış:</b> <code>feasible</code> qalan saatların qalan yuvalara və gündəlik təkrar limitinə sığıb-sığmadığını yoxlayır.</li>
-      <li><b>namizəd sıralaması:</b> <code>score</code> çətin fənləri erkənə, yüngül fənləri gecə, saat/gün üstünlüklərini və son dərs üstünlüyünü bal verir; kiçik təsadüfi dəyər əlavə olunur.</li>
-      <li><b>siniflər arası backtracking yoxdur:</b> bir sinif uğursuz olarsa, bütün cəhd uğursuz sayılır; əvvəlki siniflər yenidən açılmır. 10 cəhd bu boşluğu qismən kompensasiya edir.</li>
+      <li><b>ad</b> — 1-A, 1-B, 5-A, 11-D və s.;</li>
+      <li><b>grade</b> — sinif səviyyəsi (1–11);</li>
+      <li><b>parallel</b> — həmin səviyyədəki sinfin nömrəsi (A, B, C, D);</li>
+      <li><b>otaq_ad</b> — I–IV sinifləri üçün öz otağı; V–XI üçün boş;</li>
+      <li><b>növbə</b> — I və ya II növbə (məlumat üçün).</li>
     </ul>
-    <div class="note red"><b>Nəticə:</b> Başlanğıc cədvəlin gün sayları və hər sinfin tutduğu yuvalar dəyişməzdir. <code>solveOnce</code> yalnız <code>dayCapacities</code> çərçivəsində işləyir.</div>
+    <p>Nümunədə 40 sinif var: I–IV siniflərdə 3 sinif, V–XI siniflərdə 4 sinif. I–IV sinifləri öz otaqlarına bağlıdır; V–XI sinifləri sabit otağa bağlanmır. Proqram V–XI siniflərinə ibtidai otaqlardan başqa boş otaqları özü seçir.</p>
+    <p>Hər sinfin həftəlik dərs sayı onun bütün fənlərinin saatlarının cəmidir. Məsələn, 5-A-nın 25, 9-A-nın 33, 11-D-nin 32 saatı var. Bu saydan gündəlik maksimum və gün bölgüsü hesablanır.</p>
+    <p><b>Gündəlik maksimum:</b> sinfin bir gündə ən çox neçə dərs ola biləcəyi. Nümunədə I–IV üçün 7, V–VI üçün 6, VII–XI üçün 7-dir. Proqramın panelində hər sinif üçün ayrıca göstərilir.</p>
 
-    <h3>3.3. Addım 3 — <code>repairSchedule</code> (min-conflicts təmiri)</h3>
-    <p>Saxta müəllimlər real telefonlara çevrilir; hər dərs bir node kimi saxlanılır. Təmir mərhələsi aşağıdakı kostu azaltmağa çalışır:</p>
-    <div class="formula">
-C_slot(n) = Σ max(0, teacherSlotCount - 1)          müəllim toqquşması
-C_day(n)  = Σ max(0, teacherDayCount - teacherMax)    müəllimin gündəlik artığı
-C_room(n) = Σ max(0, roomTypeSlotCount - roomLimit)   otaq növü artığı
-C(n) = C_slot + C_day + C_room
-    </div>
-    <p><code>roomFallback=true</code> olduqda <code>roomLimit(type)=∞</code>, yəni <b>C_room=0</b>-dır. Bu halda otaq çatışmazlığı əsas təmr mərhələsində yox, sonrakı otaq optimallaşdırmasında həll olunur. Fallback söndürüldükdə otaq növü sərt məhdudiyyətə çevrilir.</p>
+    <h3>I.7. Otaqlar: növlər, tutum və ehtiyat</h3>
+    <p>Otaq cədvəli <code>02_otaglar.xlsx</code> faylından gəlir. Otağın nömrəsi, mərtəbəsi, növü və tutumu var. Nümunədə 59 otaq var:</p>
     <ul>
-      <li><b>Hərəkət:</b> yalnız <b>eyni sinif daxilində iki dərsin yerdəyişməsi</b> (swap). Başqa siniflə əlaqəli hərəkət, boş yuvaya keçid, üçtərəfli əvəz yoxdur.</li>
-      <li><b><code>validSwap</code>:</b> fənn günü, müəllim günü, gündəki fənn təkrarı, birinci dərs qadağası, son dərs qadağası. Müəllimin gündəlik maksimumu burada yoxlanılmır; o, kostla idarə olunur.</li>
-      <li><b>qəbul:</b> <code>ΔC &lt; 0</code> → qəbul; <code>ΔC = 0</code> → 50% ehtimalla; <code>ΔC &gt; 0</code> → 5% ehtimalla. Bu, sadə stoxastik yerli axtarışdır; nə tam min-conflicts, nə də tam SA.</li>
-      <li><b>konflikt seçimi:</b> müəllim/otaq/gün artıqları cəminə görə çəkili təsadüfi seçim; seçilmiş konfliktin node-larından biri təsadüfi götürülür.</li>
-      <li><b>dayanma:</b> C=0 olduqda və ya <code>maxIter</code> bitdikdə. C≠0 qalarsa, cəhd uğursuzdqır.</li>
+      <li><b>12 ibtidai sinif otağı</b> (I-A-sinfi … IV-C-sinfi);</li>
+      <li><b>30 ümumi sinif otağı</b> (113–140 və TSI-1, TSI-2);</li>
+      <li><b>17 xüsusi otaq</b>: 2 fizika, 2 kimya, 1 biologiya, 1 hərbi hazırlıq, 3 informatika, 2 texnologiya, 2 musiqi, 4 idman.</li>
     </ul>
-    <div class="note amber"><b>Məhdudiyyət:</b> Təmir yalnız <b>mövcud yuvaların fənn sırasını</b> dəyişir. Sinfin gün sayı, hər günün dərs sayı, müəllim təyinatı dəyişmir. Bu səbəbdən bəzi məhdudiyyətlər (məsələn, günlərin yenidən paylanması) heç vaxt həll oluna bilməz.</div>
+    <p>Otaq növləri proqramda fənn növləri ilə uyğunlaşdırılır: FIZ → fizika otağı, KIM → kimya otağı, BIO → biologiya otağı, INF → informatika, TEX → texnologiya, MUS → musiqi, FIT → idman, CAH → hərbi hazırlıq. I–IV sinifləri öz otaqlarını, V–XI sinifləri isə istədikləri boş qeyri-ibtidai otağı istifadə edə bilər.</p>
+    <p><b>Ehtiyat otaq (fallback):</b> “Xüsusi otaq tapılmayanda adi sinif otağından istifadə et” seçimi aktivdirsə, xüsusi otaq tapılmayanda dərs adi sinifdə keçir. Nümunədə 1 biologiya otağı var; həftədə 35 dərs qəbul edə bilir, amma biologiya üzrə 44 saat var. Nəzəri minimum 9 saat adi sinifdə qalır. Proqram nümunədə 11 biologiya dərsini adi sinifdə göstərir; 2-ci biologiya otağı əlavə ediləndə bu say 0-a düşür.</p>
+    <div class="note amber"><b>Sərt rejim:</b> Ehtiyat seçimi söndürüləndə xüsusi otaq çatışmazlığı cədvəli bloklayır. Bu halda 2-ci biologiya otağı əlavə etmək lazımdır.</div>
 
-    <h3>3.4. Addım 4 — otaq və yumşaq keyfiyyət</h3>
-    <p>C=0 olduqdan sonra:</p>
-    <ol>
-      <li><b><code>optimizeRooms</code> (fallback aktivdirsə):</b> eyni sinif daxilində, sərt kostu saxlayan swap-larla <code>roomExcessDelta</code>-ı azaldır. Yalnız ciddi yaxşılaşma qəbul olunur; maksimum 20 pass.</li>
-      <li><b>yumşaq keyfiyyət pass-i (30-a qədər):</b> sərt kostu və otaq artığını artırmayan swap-larla <code>softAt</code> balını yaxşılaşdırır (gec çətin fənn, erkən yüngül fənn, saat üstünlüyü, son dərs üstünlüyü). <code>firstBan</code> burada da <code>enforceFirst</code> aktivdirsə sərt qalır.</li>
-      <li><b>otaq yerləşdirmə:</b> əvvəl xüsusi otaq tələb edən dərslər, sonra I–IV, sonra V–XI. V–XI üçün boş qalan istənilən qeyri-ibtidai otaq; fallback aktivdirsə, xüsusi otaq tapılmayanda adi otaq.</li>
+    <h3>I.8. Excel-dən modelə: addım-addım</h3>
+    <p>Proqramda <b>1 · Məlumat</b> bölməsində faylları yükləyəndə aşağıdakı addımlar baş verir:</p>
+    <ol class="steps">
+      <li><b>Faylların seçilməsi.</b> “Məktəbin qovluğunu seç” ilə qovluq, “Hər fayl üçün ayrı seçim” ilə fayllar və ya “Nümunə məlumatı yüklə” ilə hazır nümunə seçilir.</li>
+      <li><b>Faylın oxunması.</b> Proqram Excel faylını oxuyur və sütun adlarına görə onun hansı fayl olduğunu müəyyən edir. <code>12</code> və <code>13</code> eyni sütunlara malik ola bilər; fayl adı və ya seçim bu fərqi müəyyən edir.</li>
+      <li><b>Yoxlama.</b> Sütunların olub-olmadığı, təkrar identifikatorlar (telefon, sinif adı, fənn kodu, otaq nömrəsi), saatların 1–12 aralığında olması və çarpaz istinadlar yoxlanılır.</li>
+      <li><b>Modelin qurulması.</b> Proqram sinifləri, müəllimləri, otaqları, fənləri və dərsləri bir daxili “model”də birləşdirir. Bu, cədvəlin qurulacağı məlumat bazasıdır.</li>
+      <li><b>Planların müqayisəsi.</b> 12 və 13 planları müqayisə olunur; fərq ekranda göstərilir.</li>
+      <li><b>Preflight (əvvəlcədən yoxlama).</b> Riyazi mümkünsüzlüklər yoxlanılır: müəllimin bağlı günləri, fənnin bağlı günləri, sinfin həftəlik yükü, sərt otaq tutumu.</li>
+      <li><b>Gün bölgüsünün hesablanması.</b> Hər sinfin həftəlik dərs sayı 5 günə bölünür (I.9).</li>
+      <li><b>Tutum xəbərdarlıqları.</b> Müəllim qrupları və xüsusi otaqlar üzrə istifadə faizi göstərilir (I.10).</li>
     </ol>
-    <div class="note"><b>Nəticə:</b> Otaq optimallaşdırması və yumşaq pass yalnız son cilalamadır; əsas fəza dəyişmir. Otaq fallback 11 olanda nəzəri minimum 9-a enməməsi bu mərhələnin yerli minimumda qalmasındandır.</div>
+    <p>Bu addımlardan sonra proqram cədvəl qurmağa hazırdır. “Qaydalara keç” düyməsi aktiv olur. Səhv varsa, qırmızı mesajlar görünür; növbəti addıma keçməzdən əvvəl onları düzəltmək lazımdır.</p>
 
-    <h3>3.5. Addım 5 — hesabat, seçim və ehtiyat DFS</h3>
-    <p>Hər uğurlu cəhdin sonunda <code>stats</code> çağırılır:</p>
-    <div class="formula">
-conflicts = müəllim toqquşması + otaq toqquşması + sinif toqquşması
-L = min(100, 10×conflicts + 2×firstViolations + 0.5×lateDifficult)
-Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
+    <h3>I.9. Gün bölgüsü: hər sinif həftədə neçə dərs keçir?</h3>
+    <p>Proqram hər sinfin həftəlik dərs sayını 5 günə bölür. Qayda sadədir:</p>
+    <ul>
+      <li>Həftəlik dərs sayı 5-ə bölünür. Tam hissə hər günə bərabər verilir.</li>
+      <li>Qalan saatlar gün yükü çəkisi böyük olan günlərə əlavə olunur.</li>
+      <li>Nəticə: hər günün <b>dəqiq</b> dərs sayı. Bu say həftəlik cəminə bərabərdir.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sinif</th><th>Həftəlik</th><th>Günlər üzrə dərs sayı</th></tr></thead>
+        <tbody>
+          <tr><td>1-A</td><td>22</td><td>5, 4, 5, 4, 4</td></tr>
+          <tr><td>3-B</td><td>24</td><td>5, 5, 5, 5, 4</td></tr>
+          <tr><td>5-A</td><td>25</td><td>5, 5, 5, 5, 5</td></tr>
+          <tr><td>9-A</td><td>33</td><td>7, 7, 7, 6, 6</td></tr>
+          <tr><td>11-D</td><td>32</td><td>7, 6, 7, 6, 6</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p><code>roomFallbackInfo</code> ayrıca hesablanır: <code>minFallback = Σ max(0, demand(type) - roomCount(type)×35)</code>; <code>fallback</code> xüsusi fənnin öz növündən kənar otaqda olan dərs sayıdır; <code>avoidable = max(0, fallback - minFallback)</code>.</p>
-    <p>Seçim: <code>avoidable</code> minimal olan; bərabərlikdə <code>Q</code> maksimum olan cəhd. <code>bestOf</code> söndürülsə, ilk uğurlu cəhd qaytarılır. Bütün cəhdlər uğursuz olarsa, <code>solveByDfs</code> ehtiyat yolu 3 cəhdlə real model üzərində işləyir; o, təmir və otaq optimallaşdırmasını işlətmur.</p>
+    <p><b>Niyə bu vacibdir?</b> Çünki bu saylar cədvəl axtarışı başlamazdan əvvəl müəyyən olunur və bütün cəhdlər üçün eyni qalır. Məsələn, 5-A sinfi üçün 25 saat 5/5/5/5/5-dir. “Cümə günü az dərs olsun” deyəndə proqram 5-i 4-ə endirə bilmir; çünki bu bölgü artıq sabitdir.</p>
+    <p><b>Gün yükü parametri</b> yalnız qalan saatların hansı günlərə veriləcəyini seçir. Baza (hər günə bərabər pay) dəyişmir. Ona görə ciddi gün fərqləri (məsələn, bazar ertəsi 7, cümə 3) bu üsulla alınmır. Bu, məhdud resurslar üçün ən böyük məhdudiyyətdir; onu II hissədə və Əlavə A-da daha ətraflı görəcəksiniz.</p>
 
-    <h3>3.6. “10 random” nə deməkdir?</h3>
-    <p>Proqramda 10 cəhd var, amma onlar tam təsadüfi deyil:</p>
+    <h3>I.10. Tutum: müəllimlər və otaqlar</h3>
+    <p>Proqram cədvəli qurmazdan əvvəl iki əsas resursun tutumunu göstərir:</p>
     <ul>
-      <li><code>solveOnce</code> üçün seed: <code>1000 + i×77</code>; təmir üçün: <code>7001 + i×131</code>. Bu, determinist psevdo-təsadüf yaradır.</li>
-      <li>Eyni məlumat və parametrlərlə ikinci dəfə “Cədvəl yaradılsın” basılanda <b>eyni nəticə</b> alınır. Yeni nəticə üçün məlumatı, parametri və ya cəhd sayını dəyişmək lazımdır.</li>
-      <li>Bütün cəhdlər <b>eyni gün paylanmasını, eyni müəllim təyinatını</b> istifadə edir. Buna görə 10 cəhd, 20 cəhd, 50 cəhd eyni fəzaətrafında fırlanır; nümunədə 50 cəhd də fallback-i 11-dən 9-a endirmədi.</li>
+      <li><b>Müəllim qrupları:</b> Eyni müəllimləri paylaşan fənlərin birlikdə həftəlik tələbatı və tutumu hesablanır. İstifadə 85%-dən çoxdursa, xəbərdarlıq verilir.</li>
+      <li><b>Xüsusi otaqlar:</b> Hər növ üçün həftəlik tələb, otaq sayı × 35 ilə müqayisə olunur. Çatışmazlıq varsa, nəzəri minimum fallback göstərilir.</li>
     </ul>
-    <div class="note"><b>“Axtarış cəhdi” 10, “Addım limiti” 600 000:</b> 10 cəhd üçün hər cəhdə 60 000 addım düşür; <code>solveOnce</code> 300 000-ə qədər işləyə bilər. Nümunədə faktiki 10 cəhd üçün cəmi 14 257 addım götürüldü; çox vaxt erkən dayanır.</div>
+    <p>Bu xəbərdarlıqlar cədvəlin qurulub-qurulmayacağını <b>zəmanət vermir</b>; amma harada dar boğaz olduğunu göstərir. Məsələn, Xarici dil qrupu 98% doludursa, müəllim əlavə etmək və ya gündəlik maksimumu qaldırmaq lazım ola bilər. 1 biologiya otağı ilə 44 saat varsa, 2-ci otaq əlavə etmək və ya ehtiyat otaq rejimini qəbul etmək lazımdır.</p>
 
-    <h3>3.7. “İtki funksiyası” ilə axtarışın hədəfi eynidirmi?</h3>
-    <p><b>Xeyr.</b> Bu, sənədin ən vacib dəqiqləşdirmələrindən biridir:</p>
+    <div class="note amber"><b>Cədvəl ümumiyyətlə mümkündürmü?</b> Aşağıdaki zəruri şərtlər pozulursa, heç bir axtarış həll tapa bilməz:
+      <ul>
+        <li>sinfin həftəlik dərs sayı ≤ 5 × sinfin gündəlik maksimumu;</li>
+        <li>sinif–fənnin həftəlik saatı ≤ icazəli günlər × fənnin gündəlik təkrar limiti;</li>
+        <li>müəllim qrupunun həftəlik tələbatı ≤ qrupun ümumi tutumu;</li>
+        <li>xüsusi otaq tələbatı ≤ otaq sayı × 35 (ehtiyat rejimi söndürülürsə);</li>
+        <li>müəllimin həftəlik yükü ≤ iş günləri × gündəlik maksimum.</li>
+      </ul>
+      Bu şərtlər <b>zəruridir, amma kafi deyil</b>: ümumi tutum çatsa da, dərslərin konkret günlərə/saatlara düzülməsi mümkün olmaya bilər. Proqramın preflight yoxlaması bəzi şərtləri tutur, amma hamısını yox; nəticədə bəzən uzun axtarışdan sonra uğursuzluq alınır.
+    </div>
+
+    <h3>I.11. Dəyişiklikdən sonra nə olur?</h3>
     <ul>
-      <li><b>Axtarış kostu:</b> <code>C = C_slot + C_day + C_room</code> (fallback aktivdirsə C_room=0). Təmir mərhələsi bunu azaldır.</li>
-      <li><b>Hesabat itkisi:</b> <code>L = 10×toqquşma + 2×birinci dərs + 0.5×gec çətin</code>. Bu, sonda hesablanan keyfiyyət göstəricisidir.</li>
-      <li><b>Yumşaq pass:</b> ayrıca <code>softAt</code> balını (saat/gün üstünlükləri) yaxşılaşdırır; bu bal L-yə daxil deyil.</li>
-      <li><b>Otaq fallback:</b> seçimdə ayrıca leksikoqrafik meyar; L-yə daxil deyil.</li>
+      <li><b>Excel faylını dəyişsəniz:</b> faylı yenidən yükləməli və “Cədvəl yaradılsın” düyməsini basmalısınız.</li>
+      <li><b>Müəllim əlavə edib-silsəniz:</b> proqram həmin fənnin dərslərini digər müəllimlər arasında yenidən bölüşdürür; köhnə cədvəl etibarsız olur. Yenidən qurmaq lazımdır.</li>
+      <li><b>Otaq əlavə edib-silsəniz:</b> otaq siyahısı dəyişir; köhnə cədvəl etibarsız olur.</li>
+      <li><b>Parametr dəyişsəniz:</b> məsələn, gündəlik maksimumu dəyişsəniz, cədvəli yenidən qurun.</li>
     </ul>
-    <p>Ona görə “solver itki funksiyasını azaldır” ifadəsi texniki olaraq dəqiq deyil. O, gün/müəllim/otaq kostunu azaldır; keyfiyyət göstəricisi sonradan hesablanır. Gələcəkdə bu iki anlayışı vahid vektora birləşdirmək lazımdır.</p>
+    <div class="note"><b>Nəticə:</b> Proqramda hər dəyişiklik “yeni məlumat” deməkdir. Köhnə nəticəni saxlayıb yeni məlumatla müqayisə etmək üçün Excel/PDF çıxışını yadda saxlayın.</div>
 
-    <h3>3.8. Hazırkı kodda nəyi axtarış etmir?</h3>
+    <h3>I.12. I hissənin yekunu</h3>
     <ul>
-      <li>Sinfin gün üzrə dərs sayını (fixed <code>dayCapacities</code>) dəyişmir.</li>
-      <li>Müəllim təyinatını dəyişmir.</li>
-      <li>Siniflər arası dərs mübadiləsi etmir.</li>
-      <li>Boş yuvalara dərs köçürmür (çünki boş yuva yoxdur; bütün yuvalar doldurulur).</li>
-      <li>Xüsusi otaq təyinatını qlobal matching ilə yox, yerli swap və sonda sıralama ilə edir.</li>
-      <li>Mümkünsüzlüyü sübut etmir; yalnız preflight zəruri şərtləri yoxlayır.</li>
-      <li>Eyni giriş üçün yeni təsadüfi seed istifadə etmir.</li>
+      <li>İlkin məlumat 7 Excel faylından gəlir; <code>11</code> faylı istəyə bağlıdır.</li>
+      <li>Rəsmi plan 2 nömrəli əlavədir; 19 fənn, AZD2 yoxdur, Dərsdənkənar cədvələ daxil edilmir.</li>
+      <li>Müəllim təyinatı giriş məlumatıdır; proqram onu dəyişmir.</li>
+      <li>I–IV sinifləri öz otaqlarına bağlıdır; V–XI sinifləri boş otaqlardan dinamik istifadə edir.</li>
+      <li>Hər sinfin gün üzrə dərs sayı 5 günə bölünməklə əvvəlcədən sabitlənir.</li>
+      <li>Müəllim qrupları və xüsusi otaqlar üzrə tutum yoxlanılır; çatışmazlıq varsa, resurs əlavə etmək lazımdır.</li>
+      <li>Bütün bunlardan sonra proqram cədvəli qura bilər; axtarış II hissədə başlayır.</li>
     </ul>
   </section>
 
-  <section class="card" id="tecrube">
-    <h2>4. Təcrübə nəticələri</h2>
-    <p>Aşağıdaki nəticələr 40 siniflik nümunə üzərində, <code>solve</code> funksiyasını birbaşa çağırmaqla alınıb. Vaxt maşından asılıdır; keyfiyyət/fallback göstəriciləri determinist giriş üçün sabitdir.</p>
+  <section class="card" id="hisse2">
+    <h2>II hissə — Cədvəl necə işləyir: hesablama, axtarış və perspektiv</h2>
+    <p>Bu hissədə proqramın cədvəli necə qurduğunu, hansı axtarış üsullarından istifadə etdiyini, nəyi yaxşı bacardığını və gələcəkdə nələrin mümkün olduğunu sadə dildə izah edirik.</p>
+    <div class="note amber"><b>“Optimal həll” barədə:</b> Proqram riyazi mənada həmişə ən yaxşı (optimal) həlli tapmağı zəmanət etmir. O, bütün sərt qaydaları pozmayan, yumşaq üstünlükləri mümkün qədər nəzərə alan <b>yaxşı və işlək</b> həll tapmağa çalışır. Buna görə “optimal” deyil, “keyfiyyətli/mümkün həll” demək daha doğrudur.</div>
+
+    <h3>II.1. Axtarış nədir?</h3>
+    <p>Axtarış, məktəb cədvəlini qurmaq üçün minlərlə mümkün variant arasından yaxşısını tapmaq prosesidir. Proqram hər şeyi birdən “görmür”; o, addım-addım qurur, toqquşmaları düzəldir və nəticəni yaxşılaşdırmağa çalışır.</p>
+    <p>Bu prosesdə üç anlayışı ayırmaq lazımdır:</p>
+    <ul>
+      <li><b>Qənaətbəxş həll</b> — sərt qaydaları pozmayan həll. Məsələn, müəllim toqquşması 0, sinif toqquşması 0, otaq toqquşması 0.</li>
+      <li><b>Yaxşı həll</b> — qənaətbəxş olmaqla yanaşı, yumşaq qaydaları da (çətin fənlərin səhərə yaxın olması, birinci dərs qadağası və s.) daha yaxşı yerinə yetirən həll.</li>
+      <li><b>Optimal həll</b> — mümkün olan bütün həllər arasında riyazi ən yaxşısı. Proqramın evristik üsulları bunu həmişə sübut etmir.</li>
+    </ul>
+
+    <h3>II.2. 10 cəhd nə deməkdir?</h3>
+    <p>Proqram cədvəli bir dəfə qurmur; fərqli başlanğıclarla bir neçə dəfə sınayır. Default olaraq bu, <b>10 cəhddir</b>. Hər cəhd aşağıdakı kimidir:</p>
+    <ol>
+      <li>Hər sinif üçün ayrıca sərbəst cədvəl qurulur.</li>
+      <li>Bu cədvəldəki müəllim/otaq toqquşmaları təmizlənir.</li>
+      <li>Otaqlar və yumşaq keyfiyyət yaxşılaşdırılır.</li>
+      <li>Nəticə qiymətləndirilir.</li>
+    </ol>
+    <p>10 cəhd <b>tam təsadüfi deyil</b>: hər cəhd üçün sabit psevdo-təsadüfi başlanğıc (seed) istifadə olunur. Buna görə eyni məlumat və parametrlərlə proqramı yenidən işə salanda <b>eyni nəticə</b> alınır. Cəhdlərin bir qismi uğursuz ola bilər; proqram uğurlu olanların içindən ən yaxşısını seçir.</p>
+    <p>Cəhd sayını “Axtarış cəhdi” sahəsindən dəyişmək olar. Amma cəhd sayını artırmaq həmişə nəticəni yaxşılaşdırmır; bunun səbəbi II.7-də izah olunur.</p>
+
+    <h3>II.3. Birinci mərhələ: sərbəst sinif cədvəli</h3>
+    <p>Proqram əvvəlcə hər sinif üçün <b>ayrıca</b> cədvəl qurur. Bu mərhələdə o, müəllimlərin başqa siniflərdə eyni vaxtda olub-olmadığını nəzərə almır. Bunun üçün müvəqqəti olaraq hər sinif–fənn cütünə “saxta müəllim” verilir. Həmçinin hər otaq növündən çoxlu əlavə otaq təxmin edilir.</p>
+    <p>Sinfin gün üzrə dərs yuvaları I.9-daki kimi artıq müəyyən edilib. Proqram bu yuvaları bir-bir doldurur:</p>
+    <ul>
+      <li>Bir yuvaya hansı fənnin qoyulacağını seçir.</li>
+      <li>Fənnin həmin gündə icazəli olub-olmadığını, gündəlik təkrar limitini, müəllimin bağlı günlərini, birinci dərs qadağasını yoxlayır.</li>
+      <li>Uyğun fənn yoxdursa, əvvəlki yuvaya qayıdır və başqa seçim sınayır (sınaq və geri qayıtma).</li>
+    </ul>
+    <p>Bu mərhələdə hər sinif ayrıca qurulur; bir sinif uğursuz olsa, bütün cəhd uğursuz sayılır. Proqram sinifləri həftəlik yükə görə böyükdən kiçiyə sıralayır, amma siniflər arasında geri qayıtma etmir. Buna görə 10 cəhd fərqli sıralamalarla şansı artırır.</p>
+
+    <h3>II.4. İkinci mərhələ: toqquşmaların təmizlənməsi</h3>
+    <p>Sərbəst cədvəl hazır olduqdan sonra saxta müəllimlər real müəllimlərlə əvəz olunur. İndi real toqquşmalar görünür. Proqram aşağıdakıları azaltmağa çalışır:</p>
+    <ul>
+      <li>eyni müəllimin eyni vaxtda iki sinifdə olması;</li>
+      <li>müəllimin gündəlik maksimumunu aşması;</li>
+      <li>otaq növünün həddindən artıq dolması (sərt otaq rejimində).</li>
+    </ul>
+    <p>Bunun üçün proqram eyni sinif daxilində iki dərsin yerini dəyişir (swap). Məsələn, bazar ertəsi riyaziyyatı cümə gününün tarixi ilə əvəz etmək. Hər swap toqquşmaların sayına təsir edir; proqram daha az toqquşma verən swap-ı seçir.</p>
+    <p>Bu, <b>min-conflicts</b> adlanan yerli düzəliş üsuludur: toqquşmaları tap, onları azalt, lazım olsa geri qayıt. Proqram tamamilə sərt deyil: bəzən vəziyyəti pisləşdirən swap-ı da kiçik ehtimalla (5%) qəbul edir ki, yerli minimuma sıxışıb qalmasın. Amma bu, hələ güclü təsadüfi axtarış deyil.</p>
+    <p><b>Məhdudiyyət:</b> Bu mərhələ yalnız mövcud yuvalar arasında fənnləri dəyişir. Sinfin gün üzrə dərs sayı (I.9) dəyişmir; müəllim təyinatı dəyişmir; boş yuvaya köçmə yoxdur.</p>
+
+    <h3>II.5. Üçüncü mərhələ: otaqlar və yumşaq keyfiyyət</h3>
+    <p>Toqquşmalar sıfıra düşəndən sonra proqram iki əlavə yaxşılaşdırma edir:</p>
+    <ol>
+      <li><b>Otaq optimallaşdırması:</b> Ehtiyat rejimi aktivdirsə, xüsusi otaq tələb edən dərsləri laboratoriyalara yığmağa çalışır. Bunun üçün yenə sinif daxilində swap edir; sərt qaydaları pozmadan otaq artığını azaldır.</li>
+      <li><b>Yumşaq keyfiyyət:</b> Çətin fənlərin gec dərsə düşməsini, yüngül fənlərin erkən düşməsini, saat üstünlüklərini yaxşılaşdırır. Bu, sərt toqquşmaları artırmadan edilir.</li>
+    </ol>
+    <p>Sonda otaqlar konkret dərslərə verilir: əvvəl xüsusi otaq tələb edənlər, sonra I–IV sinifləri, sonra V–XI sinifləri. V–XI üçün boş qalan istənilən qeyri-ibtidai otaq seçilir; lazım olsa, ehtiyat otaq qaydası işə düşür.</p>
+
+    <h3>II.6. Nəticə: itki, keyfiyyət və ən yaxşı cəhd</h3>
+    <p>Hər uğurlu cəhdin sonunda proqram nəticəni qiymətləndirir. Əsas göstəricilər:</p>
+    <ul>
+      <li><b>Toqquşma</b> — müəllim, otaq və sinif toqquşmalarının cəmi. Yaxşı nəticədə 0 olmalıdır.</li>
+      <li><b>Birinci dərs qadağası</b> — birinci dərsdə olmamalı olan fənlərin sayı. Seçim aktivdirsə, 0 olmalıdır.</li>
+      <li><b>Gec dərsdə çətin fənn</b> — gec saatlarda qalan çətin fənlərin sayı.</li>
+      <li><b>İtki</b> — aşağıdaki kimi hesablanan cərimə balı: 10 × toqquşma + 2 × birinci dərs + 0.5 × gec çətin. 0 ən yaxşıdır.</li>
+      <li><b>Keyfiyyət</b> — 100-ə qədər bal. Adətən 100 − itki. 100 ən yaxşıdır.</li>
+      <li><b>Otaq fallback</b> — xüsusi fənnin öz növündən kənar otaqda olan dərs sayı; nəzəri minimumla müqayisə olunur.</li>
+    </ul>
+    <p>Proqram cəhdləri seçərkən əvvəlcə <b>əlavə fallback-i</b> (nəzəri minimumdan artıq olan fallback) minimuma endirməyə, sonra keyfiyyəti maksimuma endirməyə baxır. Ən yaxşı cəhd tapılmazsa, son bir ehtiyat yol — birbaşa DFS — işə düşür; bu, daha sadə, amma daha zəif bir üsuldur.</p>
+    <div class="note"><b>Diqqət:</b> “İtki” axtarışın birbaşa hədəfi deyil. Axtarış müəllim/otaq/gün kostunu azaldır; itki sonradan hesablanır. Gələcəkdə bu iki anlayışı vahid hədəfə birləşdirmək daha şəffaf olar.</div>
+
+    <h3>II.7. 10 cəhdin həqiqəti</h3>
+    <p>Nümunədə 1 cəhd keyfiyyət 77, 5 cəhd 82 verir. Amma 20, 40 və 50 cəhd də otaq fallback-ini 11-dən 9-a endirmədi. Səbəb sadədir:</p>
+    <ul>
+      <li>bütün cəhdlər eyni <b>gün paylanmasını</b> istifadə edir;</li>
+      <li>bütün cəhdlər eyni <b>müəllim təyinatını</b> istifadə edir;</li>
+      <li>bütün cəhdlər eyni <b>sinif yuvalarını</b> (gün üzrə dərs saylarını) paylaşır.</li>
+    </ul>
+    <p>Buna görə cəhd sayı yalnız fənn sırası və təmir yolunu dəyişir. Daha çox cəhd bu dar çərçivədə yeni imkan yaratmır. Əvvəlcə axtarış fəzasını genişləndirmək (məsələn, gün paylanmasını dəyişmək), sonra cəhd sayını artırmaq daha məntiqlidir.</p>
+
+    <h3>II.8. Təcrübə nəticələri</h3>
+    <p>Aşağıdaki nəticələr 40 siniflik nümunə üzərində alınıb. Vaxt maşından asılıdır; keyfiyyət və fallback göstəriciləri determinist giriş üçün sabitdir.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Test</th><th>Nəticə</th><th>Keyfiyyət</th><th>Fallback</th><th>Vaxt</th></tr></thead>
@@ -360,19 +469,78 @@ Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
       </table>
     </div>
     <p class="small">Bəzi testlər yalnız core solver-də aparılıb. Məsələn, fallback söndürülmüş halda UI preflight otaq çatışmazlığını əvvəlcədən bloklayır; 50.7 saniyə core-un nəticəsidir, istifadəçinin gözləməsi deyil. <code>teacherMax=4</code> testində XAR/EDB/AZD/IXAR qrupları 85%-dən yuxarı olduğu üçün panel xəbərdarlıq verəcəkdi. XAR müəllimi sınağı simulyasiyadır: yeni müəllim yaradılıb XAR dərsləri yenidən bölüşdürülüb.</p>
-
-    <h3>4.1. Nəticələrin şərhi</h3>
+    <p><b>Sadə nəticə:</b></p>
     <ul>
-      <li><b>Cəhd sayı kömək etmir:</b> 1 cəhd keyfiyyəti 77, 5+ cəhd 82; amma fallback 11-də qalır. 50 cəhd də 11. Səbəb: bütün cəhdlər eyni gün paylanmasını və təyinatı paylaşır.</li>
-      <li><b>Otaq çatışmazlığı əsl dar boğazdır:</b> 1 bio otağı ilə 44 saat, nəzəri minimum 9. 2-ci otaq əlavə ediləndə fallback 0-a düşür və keyfiyyət 85-ə qalxır. Bu, 1 otağın həqiqətən çatmadığını göstərir.</li>
-      <li><b>Müəllim qrupu tutumu vacibdir:</b> <code>teacherMax=4</code> qlobal uğursuzluğun əsas səbəbi XAR qrupudur (98 saat / 100 tutum). Yalnız XAR-ı max 4 etdikdə uğursuzluq təkrarlanır; AZD, EDB, IXAR ayrılıqda uğurludur. 1 XAR müəllimi əlavə etdikdə 0.69 saniyədə uğurlu olur.</li>
-      <li><b>Preflight boşluğu:</b> <code>maxSameSubjectDay=1</code> halında preflight heç nə demir, solver 0.26 saniyədə uğursuz olur; səbəb “3-A”. Bu, əvvəlcədən riyazi yoxlama ilə tutulmalıdır.</li>
-      <li><b>Gün paylanması sabitdir:</b> 1-A 5/4/5/4/4, 3-B 5/5/5/5/4, 5-A 5/5/5/5/5, 9-A 7/7/7/6/6, 11-D 7/6/7/6/6. Bu saylar bütün cəhdlərdə eynidir.</li>
+      <li>1 biologiya otağı var, 44 saat tələb olunur. Nəzəri minimum 9 saat adi sinifdə qalır; proqram 11 göstərir. 2-ci otaq əlavə ediləndə 0 olur. Deməli, 1 otaq həqiqətən azdır.</li>
+      <li>Müəllim gündəlik maksimumu 4 olanda Xarici dil qrupu 98% dolur; 1 müəllim əlavə ediləndə cədvəl qurulur. Deməli, əvvəlcə müəllim qrupunun tutumuna baxmaq lazımdır.</li>
+      <li>“Cəhd sayını artırım” həlli həmişə işləmir: 50 cəhd də fallback-i 11-dən 9-a endirmədi, çünki gün paylanması və müəllim təyinatı dəyişmədi.</li>
     </ul>
+
+    <h3>II.9. Bugünkü axtarış metodları</h3>
+    <p>Proqramda istifadə olunan axtarış metodları aşağıdakılardır. Onları sadə dildə belə izah etmək olar:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metod</th><th>Sadə izah</th><th>Nə üçün istifadə olunur?</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sınaq və geri qayıtma</b> (backtracking)</td><td>Bir dərsi yuvaya qoy, alınmırsa geri qayıt, başqa fənn sına.</td><td>Hər sinfin ilk cədvəlini qurmaq üçün. Məktəb ölçüsündə sürətli və sadədir.</td></tr>
+          <tr><td><b>Min-conflicts</b></td><td>Toqquşmaları tap və onları azalt.</td><td>Sərbəst cədvəldəki müəllim toqquşmalarını düzəltmək üçün.</td></tr>
+          <tr><td><b>Yerli axtarış / swap</b></td><td>İki dərsin yerini dəyiş, nəticəni yoxla.</td><td>Toqquşmaları və keyfiyyəti yaxşılaşdırmaq üçün.</td></tr>
+          <tr><td><b>Otaq optimallaşdırması</b></td><td>Xüsusi otaq tələb edən dərsləri laboratoriyalara yığ.</td><td>Otaq çatışmazlığını və fallback-i azaltmaq üçün.</td></tr>
+          <tr><td><b>Yumşaq keyfiyyət pass-i</b></td><td>Çətin fənləri səhərə, yüngülləri axşama yaxınlaşdır.</td><td>Yumşaq üstünlükləri yerinə yetirmək üçün.</td></tr>
+          <tr><td><b>Çoxbaşlanğıc (10 cəhd)</b></td><td>Fərqli başlanğıclarla 10 dəfə sına, ən yaxşısını seç.</td><td>Bir cəhdin uğursuz olma şansını azaltmaq üçün.</td></tr>
+          <tr><td><b>Ehtiyat DFS</b></td><td>Əsas yol uğursuz olsa, sadə sınaq-geri qayıtma ilə birbaşa cəhd.</td><td>Son çarə kimi. Daha zəifdir; təmir mərhələsi yoxdur.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bu metodların hamısı <b>evristik</b>dir: həmişə ən yaxşı həlli tapmağı zəmanət etmir, amma məktəb ölçüsündə sürətli və işlək nəticə verir.</p>
+
+    <h3>II.10. Niyə məhz bu metodlar?</h3>
+    <ul>
+      <li><b>Brauzerdə işləmək:</b> Proqram server, Python və ya xarici solver tələb etmir. Bütün metodlar JavaScript-də işləyir.</li>
+      <li><b>Məktəb ölçüsü:</b> 40 sinif, təxminən 1 000 dərs üçün bu qədər axtarış kifayət edir; daha mürəkkəb solverlər çox vaxt baha başa gəlir.</li>
+      <li><b>Sürət:</b> Nümunədə 10 cəhd təxminən 1.5 saniyə çəkir. CP-SAT kimi solverlər daha uzun və ağır ola bilər.</li>
+      <li><b>Deterministlik:</b> Eyni məlumatla eyni nəticə alınır; məktəb üçün təkrarlana bilən nəticə önəmlidir.</li>
+      <li><b>Çoxsaylı qaydalar:</b> Min-conflicts və yerli axtarış yumşaq üstünlükləri nəzərə almaq üçün çevikdir.</li>
+    </ul>
+    <p><b>Mənfi tərəfləri:</b> riyazi optimalı zəmanət etmir; gün paylanmasını dəyişmir; müəllim təyinatını dəyişmir; bəzi hallarda yerli minimumda qalır; genişləndirilməsi çətindir.</p>
+
+    <h3>II.11. Perspektiv: daha güclü metodlar</h3>
+    <p>Aşağıdakı metodlar gələcəkdə cədvəlin keyfiyyətini və uğur şansını artıra bilər:</p>
+    <ul>
+      <li><b>Sərbəst gün paylanması:</b> hər sinfin gün üzrə dərs sayını dəyişən etmək. Bu, ən böyük təsirə malikdir; müəllim günləri və gündəlik limitlər üçün manevr açır.</li>
+      <li><b>LNS (böyük qonşuluq axtarışı):</b> həllin bir hissəsini (1–3 sinif və ya bir müəllimin bir günü) söküb yenidən qurmaq. Məhdud resurslarda yerli minimumdan çıxmaq üçün güclü üsuldur.</li>
+      <li><b>Simulated annealing (SA):</b> bəzən vəziyyəti pisləşdirən addımı da qəbul etmək; “temperatur” azaldıqca daha az səhv qəbul edilir.</li>
+      <li><b>Tabu axtarışı:</b> son hərəkətləri yadda saxlayıb onların təkrarlanmasını qadağan etmək; dövrlərə mane olur.</li>
+      <li><b>CP-SAT:</b> məhdudiyyətləri riyazi olaraq birbaşa həll edən güclü solver. Mümkünsüzlüyü sübut edə bilər, amma brauzerdə işləmir; ayrıca backend və ya “hard mode” tələb edir.</li>
+      <li><b>Müəllim təyinatı portfeli:</b> bir neçə fərqli müəllim təyinatı yoxlayıb ən uyğununu seçmək; xüsusilə günləri bağlı müəllimlər üçün.</li>
+      <li><b>Otaq matching:</b> hər saat üçün dərsləri otaqlara optimal uyğunlaşdırmaq (bipartit matching).</li>
+      <li><b>Gradient descent:</b> hamar funksiyalar üçün uyğundur; burada qərarlar diskret olduğu üçün birbaşa tətbiq etmək düzgün deyil. Davamlı relaksasiya və ya yumşaq çəkilərin öyrənilməsi üçün köməkçi ola bilər.</li>
+    </ul>
+    <div class="note"><b>Ətraflı:</b> Bu metodların texniki təhlili, müqayisəsi və tətbiq üsulları <b>Əlavə B</b> və <b>Əlavə C</b>-də verilib.</div>
+
+    <h3>II.12. Məhdud resurslarda nə etməli?</h3>
+    <ol class="steps">
+      <li><b>Əvvəlcə resursa baxın.</b> Müəllim qrupu 85%-dən çoxdursa, müəllim əlavə edin və ya gündəlik maksimumu qaldırın. Xüsusi otaq çatışmırsa, otaq əlavə edin və ya ehtiyat rejimi aktiv saxlayın.</li>
+      <li><b>Riyazi mümkünsüzlüyü yoxlayın.</b> Məsələn, 1 növ otaq 44 saatı qəbul etmirsə, 2-ci otaq olmadan sərt rejimdə cədvəl qurula bilməz. 3-cü sinifdə AZD 9 saatı, gündə 1 dərs limiti ilə 5 günə sığmır.</li>
+      <li><b>Sonra axtarışı gücləndirin.</b> Gün paylanmasını sərbəstləşdirmək, LNS/Tabu/SA əlavə etmək və ya CP-SAT ehtiyatından istifadə etmək.</li>
+      <li><b>Yumşaq qaydaları nəzərdən keçirin.</b> Birinci dərs qadağası, çətin fənlərin erkən olması — bunlar sərt deyil; lazım olsa, yumşalda bilərsiniz.</li>
+    </ol>
+    <p>Qısa qayda: <b>resurs yoxdursa, heç bir alqoritm möcüzə yaratmaz.</b> Proqram əvvəlcə bunu deməlidir; sonra axtarışın gücü ilə məşğul olmaq lazımdır.</p>
+
+    <h3>II.13. II hissənin yekunu</h3>
+    <ul>
+      <li>Proqram cədvəli 10 cəhdlə qurur; hər cəhd sərbəst cədvəl + min-conflicts təmiri + otaq/keyfiyyət yaxşılaşdırmasıdır.</li>
+      <li>10 cəhd deterministdir; eyni məlumatla eyni nəticə alınır.</li>
+      <li>Ən böyük məhdudiyyət gün paylanmasının əvvəlcədən sabit olmasıdır; bütün cəhdlər onu paylaşır.</li>
+      <li>Nümunədə 1 biologiya otağı ilə 44 saat üçün minimum 9; solver 11 göstərir. 2-ci otaq problemi həll edir.</li>
+      <li>Gradient descent birbaşa uyğun deyil; LNS, Tabu, SA və CP-SAT daha uyğun gələcək metodlardır.</li>
+      <li>Məhdud resurslarda əvvəlcə resurs yoxlaması, sonra axtarışın gücləndirilməsi lazımdır.</li>
+    </ul>
+    <div class="note green"><b>Növbəti hissələr:</b> Əlavə A dar boğazları, Əlavə B alternativ metodları, Əlavə C təklif etdiyim metodu, Əlavə D prioritetləri və test planını, Əlavə E kod xəritəsini, Əlavə F isə lüğəti əhatə edir.</div>
   </section>
 
   <section class="card" id="bogaz">
-    <h2>5. Dar boğazlar</h2>
+    <h2>Əlavə A — Dar boğazlar</h2>
     <p>Aşağıdakı tapıntılar nümunə üzərindəki testlər və kodun oxunması ilə müəyyən olunub. Hər biri “nə baş verir → nəyə görə vacibdir → nə etmək olar” formatındadır.</p>
     <div class="table-wrap">
       <table>
@@ -392,7 +560,7 @@ Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
       </table>
     </div>
 
-    <h3>5.1. Ən vacib üçü</h3>
+    <h3>A.1. Ən vacib üçü</h3>
     <ol>
       <li><b>Gün paylanmasının sərbəstləşdirilməsi.</b> Bu, müəllim günləri/gündəlik limitlər üçün lazım olan hər şeyi açır. Məhdud resurslarda ən böyük təsirə malikdir.</li>
       <li><b>Müəllim qrupu tutumunun və müəllim təyinatının optimallaşdırılması.</b> XAR nümunəsi göstərir ki, ümumi tutum cəmi çatsa da, qrup səviyyəsində dar boğaz ola bilər.</li>
@@ -402,12 +570,12 @@ Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
   </section>
 
   <section class="card" id="metodlar">
-    <h2>6. Alternativ metodlar</h2>
+    <h2>Əlavə B — Alternativ metodlar</h2>
     <div class="proposal">
       <b>Qısa cavab:</b> Gradient descent-i bu məsələnin əsas həlli kimi tətbiq etmək düzgün deyil. Daha uyğun metodlar: <b>LNS, Tabu, SA</b> və çətin hallar üçün <b>CP-SAT</b>. Gradient ideyası yalnız parameter öyrənməsi və ya davamlı relaksasiya kimi köməkçi ola bilər.
     </div>
 
-    <h3>6.1. Gradient descent niyə birbaşa uyğun deyil?</h3>
+    <h3>B.1. Gradient descent niyə birbaşa uyğun deyil?</h3>
     <p>Cədvəl qurmada qərarlar diskretdir: dərs ya müəyyən saatdadır, ya deyil; ya müəyyən müəllimə aiddir, ya yox. “Bir az saata yaxın” və ya “bir az müəllimə yaxın” anlayışı yoxdur. Buna görə:</p>
     <ul>
       <li><b>Dəyişənlər ikili (0/1) və ya tam ədədlidir.</b></li>
@@ -418,7 +586,7 @@ Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
     <p><b>Davamlı relaksasiya</b> mümkündür: hər dərsin hər saata düşmə ehtimalını <code>p(c,s,t)</code> kimi verib, entropiya ilə yumşaqlaşdırmaq, sonra gradientlə optimallaşdırmaq. Lakin sonda ehtimalları 0/1-ə yuvarlaqlaşdırmaq lazımdır; bu, məhdudiyyətləri poza bilər və yenidən təmir tələb edir. Bu, tədqiqat layihəsidir, məktəb aləti üçün ilk seçim deyil.</p>
     <div class="note"><b>Gradient harada faydalı ola bilər?</b> (a) yumşaq çəkilərin/prioritetlərin avtomatik öyrənilməsi; (b) neyron şəbəkəsi ilə başlanğıc həllin öyrənilməsi (Gumbel-Softmax); (c) resurs məhdudiyyətləri üçün Laqranj/subgradient metodları. Bunların heç biri hazırkı məktəb tətbiqi üçün prioritet deyil.</div>
 
-    <h3>6.2. Uyğun metodların müqayisəsi</h3>
+    <h3>B.2. Uyğun metodların müqayisəsi</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Metod</th><th>Uyğunluq</th><th>Üstünlük</th><th>Mənfi</th><th>Tövsiyə</th></tr></thead>
@@ -439,14 +607,14 @@ Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
       </table>
     </div>
 
-    <h3>6.3. SA, Tabu və LNS praktikada</h3>
+    <h3>B.3. SA, Tabu və LNS praktikada</h3>
     <ul>
       <li><b>SA:</b> Pis hərəkəti <code>exp(-Δ/T)</code> ehtimalla qəbul edir; T getdikcə azalır. Hazırkı təmirdə 5% sabit uphill var; bunu temperaturla əvəz etmək olar. Təyinat və gün fəzası dəyişməsə, SA tək başına böyük nəticə verməyə bilər.</li>
       <li><b>Tabu:</b> Son hərəkətləri yadda saxlayır və geri dönməyi qadağan edir; “aspiration” qaydası ilə yaxşı həll tapılanda qadağanı aşır. Təkrar dövrləri azaldır.</li>
       <li><b>LNS:</b> Həllin bir hissəsini (1–3 sinif, bir müəllimin bir günü, bir neçə dərs) silib yenidən qurur. Bu, cari <code>solveOnce</code> qurucusunu qismən təkrar istifadə etməyə imkan verir. Məhdud resurslarda ən perspektivli yoldur.</li>
     </ul>
 
-    <h3>6.4. CP-SAT niyə güclüdür?</h3>
+    <h3>B.4. CP-SAT niyə güclüdür?</h3>
     <p>CP-SAT (Google OR-Tools) cədvəl məsələləri üçün güclü məhdudiyyət proqramlaşdırma solveridir. Tipik model:</p>
     <ul>
       <li>Hər dərs üçün interval dəyişəni: başlanğıc saat, uzunluq 1, dərsin ilişdiyi müəllim/sinif/otaq.</li>
@@ -457,13 +625,13 @@ Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
     </ul>
     <div class="note amber"><b>Məktəb tətbiqi üçün çətinlik:</b> CP-SAT JavaScript-də standart deyil. Onu brauzerdə işlətmək üçün ayrıca backend, WebAssembly portu və ya komanda sətri lazımdır. Buna görə onu <b>məktəbin əsas yolu</b> deyil, <b>çətin hallar üçün ehtiyat/benchmark</b> kimi saxlamaq daha doğrudur. Gələcəkdə serverli variant və ya “hard mode” CLI ola bilər.</div>
 
-    <h3>6.5. Niyə yalnız cəhd sayını artırmaq kifayət deyil?</h3>
+    <h3>B.5. Niyə yalnız cəhd sayını artırmaq kifayət deyil?</h3>
     <p>Nümunədə 1 cəhd keyfiyyəti 77, 5 cəhd 82 verir; amma 20, 40 və 50 cəhd də fallback-i 11-dən 9-a endirmədi. Səbəb: bütün cəhdlər eyni gün paylanmasını, eyni müəllim təyinatını və eyni sinif yuvalarını paylaşır. Cəhd sayı yalnız fənn sırası və təmir yolunu dəyişir. Əvvəlcə <b>axtarış fəzasını</b> genişləndirmək, sonra cəhd sayını artırmaq lazımdır.</p>
 
-    <h3>6.6. Otaq matching</h3>
+    <h3>B.6. Otaq matching</h3>
     <p>Müəyyən bir cədvəl üçün hər saatda dərsləri otaqlara təyinat etmək <b>bipartit matching</b> məsələsidir: solda dərslər, sağda otaqlar, kənarlar uyğunluq (otaq növü, tutum, ibtidai/V–XI qaydası). Məqsəd: xüsusi otaqları maksimum istifadə etmək, fallback-i minimum etmək. Bu, cədvəlin özünü dəyişmir, amma otaq təyinatını optimallaşdırır. Cari sıralama (xüsusi → ibtidai → V–XI) yaxşıdır, amma matching daha sistemlidir.</p>
 
-    <h3>6.7. Müəllim təyinatı portfeli</h3>
+    <h3>B.7. Müəllim təyinatı portfeli</h3>
     <p>Cari <code>autoAssign</code>/<code>balanceSubject</code> həftəlik yükü balanslaşdırır; gün/gündəlik limit və müəllim günlərini nəzərə almır. <code>11_sinif_fenleri</code> yoxdursa, bir neçə təyinat variantı yaratmaq olar:</p>
     <ul>
       <li>həftəlik yük balansı (cari);</li>
@@ -475,7 +643,7 @@ Q = max(0, 100 - 10×conflicts - 2×firstViolations - 0.5×lateDifficult)
   </section>
 
   <section class="card" id="teklif">
-    <h2>7. Təklif etdiyim metod</h2>
+    <h2>Əlavə C — Təklif etdiyim metod</h2>
     <div class="proposal">
       <b>Mənim əsas təklifim:</b> dörd mərhələli hibrid axtarış: <b>(1)</b> resurs/preflight və müəllim təyinatı portfeli; <b>(2)</b> sərbəst gün paylanması və boş yuvalarla qurucu; <b>(3)</b> LNS + Tabu + SA təmiri; <b>(4)</b> otaq matching, vahid hədəf və ehtiyat CP-SAT.
     </div>
@@ -490,7 +658,7 @@ Excel → model → precheck
 əgər H &gt; 0 və ya sübut lazımdırsa: CP-SAT (ehtiyat)
     </div>
 
-    <h3>7.1. Mərhələ 1 — preflight və müəllim təyinatı</h3>
+    <h3>C.1. Mərhələ 1 — preflight və müəllim təyinatı</h3>
     <ul>
       <li>Müəllim qrupları üçün <code>demand ≤ capacity</code> yoxla; çatışmazlıq varsa dəqiq saat sayını göstər.</li>
       <li><code>hours(c,s) ≤ 5×maxSameSubjectDay</code> (bağlı günlər nəzərə alınmaqla) yoxla; bağlı gün olmasa da yoxla.</li>
@@ -498,7 +666,7 @@ Excel → model → precheck
       <li><code>11</code> yoxdursa, 3–5 müəllim təyinatı variantı yarat; hər biri üçün qısa solver işlət.</li>
     </ul>
 
-    <h3>7.2. Mərhələ 2 — sərbəst gün paylanması</h3>
+    <h3>C.2. Mərhələ 2 — sərbəst gün paylanması</h3>
     <ul>
       <li><code>dayCapacities</code>-i <b>dəqiq gün sayından</b> <b>gün sərhədlərinə</b> (0..max) çevir; yalnız cəmi <code>total</code> saxla.</li>
       <li>Hər sinif üçün gün sayını qurucu və ya yerli axtarış seçsin; <code>dayWeights</code> yumşaq hədəf kimi işləsin, baza dəyişməsin.</li>
@@ -506,7 +674,7 @@ Excel → model → precheck
       <li>Nümunə: 5-A 25 saat üçün 5/5/5/5/5 əvəzinə 6/5/5/5/4; 9-A 33 üçün 7/7/7/7/5. Bu, müəllim günlərinə manevr verir.</li>
     </ul>
 
-    <h3>7.3. Mərhələ 3 — LNS + Tabu/SA</h3>
+    <h3>C.3. Mərhələ 3 — LNS + Tabu/SA</h3>
     <ul>
       <li>Cari <code>repairSchedule</code>-ə Tabu siyahısı və SA qəbulu əlavə et; sabit 5% uphill-i temperature ilə əvəz et.</li>
       <li>LNS: təsadüfi 1–3 sinfi, bir müəllimin bir gününü və ya bir neçə dərsi “sök”; sonra mövcud qurucu/min-conflicts ilə yenidən yerləşdir.</li>
@@ -514,14 +682,14 @@ Excel → model → precheck
       <li>Bu, gradient deyil; diskret yerli axtarışdır və sizin məhdudiyyətlərinizə birbaşa uyğundur.</li>
     </ul>
 
-    <h3>7.4. Mərhələ 4 — otaq matching, vahid hədəf, CP-SAT</h3>
+    <h3>C.4. Mərhələ 4 — otaq matching, vahid hədəf, CP-SAT</h3>
     <ul>
       <li>Otaq təyinatı: hər saat üçün bipartit matching; xüsusi otaqlar prioritet; fallback minimum.</li>
       <li>Vahid hədəf: <code>H</code> (bütün sərt pozuntular), <code>F</code> (əlavə fallback), <code>Q</code> (yumşaq cərimə); leksikoqrafik <code>(H,F,Q)</code>.</li>
       <li>CP-SAT: yalnız çətin hallarda/ehtiyat; mümkünsüzlüyü sübut etmək üçün ayrıca CLI/backend.</li>
     </ul>
 
-    <h3>7.5. Vahid hədəf vektoru</h3>
+    <h3>C.5. Vahid hədəf vektoru</h3>
     <div class="formula">
 H = müəllim/otaq/sinif toqquşması
     + müəllim gündəlik artığı
@@ -536,7 +704,7 @@ Məqsəd: leksikoqrafik min (H, F, Q)
     </div>
     <p>Bu vektor hazırkı ayrı-ayrı meyarları əvəz edə bilər. <code>H</code> 0 olmalıdır; <code>F</code> minimum; <code>Q</code> sonra.</p>
 
-    <h3>7.6. Pseudokod</h3>
+    <h3>C.6. Pseudokod</h3>
     <pre><code>best = null
 for teacherAssignment in teacherAssignmentVariants(model, cfg):
   for seed in 1..attempts:
@@ -551,7 +719,7 @@ if best.H &gt; 0 and cpSatAllowed:
   best = cpSatSolveOrRepair(model, cfg, best)
 return best</code></pre>
 
-    <h3>7.7. Mövcud koda uyğunlaşdırma</h3>
+    <h3>C.7. Mövcud koda uyğunlaşdırma</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Mövcud funksiya</th><th>Nə etmək lazımdır</th></tr></thead>
@@ -568,7 +736,7 @@ return best</code></pre>
       </table>
     </div>
 
-    <h3>7.8. Gözlənilən təsir</h3>
+    <h3>C.8. Gözlənilən təsir</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Dəyişiklik</th><th>Gözlənilən təsir</th><th>Əmək</th><th>Risk</th></tr></thead>
@@ -586,9 +754,9 @@ return best</code></pre>
   </section>
 
   <section class="card" id="prioritet">
-    <h2>8. Prioritetlər və test planı</h2>
+    <h2>Əlavə D — Prioritetlər və test planı</h2>
 
-    <h3>8.1. Prioritetlər</h3>
+    <h3>D.1. Prioritetlər</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Prioritet</th><th>İş</th><th>Nə üçün lazımdır?</th><th>Gözlənilən nəticə</th><th>Əmək</th></tr></thead>
@@ -615,7 +783,7 @@ return best</code></pre>
       </ul>
     </div>
 
-    <h3>8.2. Məhdud resurslarda qərar ağacı</h3>
+    <h3>D.2. Məhdud resurslarda qərar ağacı</h3>
     <ol class="steps">
       <li><b>Zəruri şərtlər pozulur?</b> <code>total &gt; 5×max</code>, <code>hours &gt; gün×maxSame</code>, qrup tutumu, otaq tutumu. Pozulursa: resurs əlavə et, limiti artır, fallback-i aktiv et. Alqoritm heç nə edə bilməz.</li>
       <li><b>Müəllim qrupu 85%-dən çoxdur?</b> XAR kimi qruplar üçün müəllim əlavə et və ya gündəlik maksimumu qaldır. 98% halında 2 saatlıq marja var; gün səviyyəsində çox sıxdır.</li>
@@ -624,7 +792,7 @@ return best</code></pre>
       <li><b>Hər şey uğurludur, amma keyfiyyət aşağıdır?</b> Yumşaq üstünlükləri (çətin/yüngül fənlər, saat/gün, son dərs) tənzimlə; Axtarış cəhdini artır.</li>
     </ol>
 
-    <h3>8.3. Test planı</h3>
+    <h3>D.3. Test planı</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Test</th><th>Məqsəd</th><th>Gözlənilən / cari</th></tr></thead>
@@ -644,7 +812,7 @@ return best</code></pre>
     </div>
     <p class="small">Hər dəyişiklikdən əvvəl/sonra eyni test paketi işlədilməli; nəticələr cədvəldə müqayisə olunmalıdır. Uğur, vaxt, fallback, keyfiyyət və sübut ayrı-ayrı ölçülməlidir.</p>
 
-    <h3>8.4. Yekun</h3>
+    <h3>D.4. Yekun</h3>
     <ul>
       <li><b>Hazırkı solver:</b> normal məktəb şəraitində sürətli, çoxsaylı yumşaq üstünlükləri nəzərə alan, otaq/ müəllim idarəsi olan faydalı evristikadır.</li>
       <li><b>Məhdud resurslarda:</b> əsas problem riyazi mümkünsüzlük və axtarış fəzasının dar götürülməsidir. Gün paylanması, müəllim təyinatı və boş yuvalar olmadan 10/50 cəhd eyni nəticəni verir.</li>
@@ -657,7 +825,7 @@ return best</code></pre>
   </section>
 
   <section class="card" id="xerite">
-    <h2>9. Kod xəritəsi</h2>
+    <h2>Əlavə E — Kod xəritəsi</h2>
     <p>Əsas fayl: <code>Generator/Cedvei_qurma.html</code>. Aşağıdakı funksiya adları bugünkü versiyaya aiddir.</p>
     <div class="table-wrap">
       <table>
@@ -685,7 +853,7 @@ return best</code></pre>
   </section>
 
   <section class="card" id="luget">
-    <h2>10. Lüğət</h2>
+    <h2>Əlavə F — Lüğət</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Termin</th><th>İzah</th></tr></thead>

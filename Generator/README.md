@@ -35,3 +35,21 @@ Açmaq:
 open Generator/Cedvei_qurma.html        # macOS
 start Generator\Cedvei_qurma.html       # Windows
 ```
+
+## Preflight yoxlamaları (2026-12-20)
+
+Cədvəl axtarışı başlamazdan əvvəl sürətli uyğunluq yoxlamaları aparılır:
+
+- eyni müəllimləri paylaşan fənn qruplarında tələb tutumdan çoxdursa,
+  `Müəllim qrupu` xətası dərhal göstərilir;
+- hər müəllimin həftəlik yükü gündəlik maksimumu ilə mümkün gün sayının hasilindən
+  çoxdursa, gün bağlılığı olmasa da `Müəllim günü` xətası göstərilir;
+- sinif–fənn üzrə həftəlik saat, gün bağlılığından asılı olmayaraq,
+  `5 × gündəlik maksimum` həddinə sığmırsa, `Fənn günü` xətası verilir;
+- “Müəllim gündəlik maksimum” dəyişəndə bütün müəllimlərin fərdi gündəlik
+  maksimumu yenilənir; yalnız bundan sonra fərdi sahədə fərqli dəyər seçmək olar.
+
+Nümunə yoxlama: `Cedvei_qurma.html?demo=1` açılır, `Bir fənn gündə maksimum`
+1 edilərsə `Fənn günü`, `Müəllim gündəlik maksimum` 1 edilərsə `Müəllim qrupu`
+izahı görünməlidir. Default nümunə (6/2) 40 sinif, 1131 dərs və 0 toqquşma ilə
+nəticə verir.

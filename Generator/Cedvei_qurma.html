@@ -2234,7 +2234,18 @@ td small{color:var(--muted)}
 
 
   function syncGeneral() {
-    CFG.teacherMax = +$("teacherMax").value || 6;
+    const nextTeacherMax = +$("teacherMax").value || 6;
+    if (CFG.teacherMax !== nextTeacherMax) {
+      CFG.teacherMax = nextTeacherMax;
+      for (const phone of Object.keys(CFG.teacherMaxByPhone || {})) {
+        CFG.teacherMaxByPhone[phone] = nextTeacherMax;
+      }
+      document.querySelectorAll("#teacherRows input[type=number]").forEach(inp => {
+        inp.value = nextTeacherMax;
+      });
+    } else {
+      CFG.teacherMax = nextTeacherMax;
+    }
     CFG.maxSameSubjectDay = +$("maxSame").value || 2;
     CFG.lessonStart = $("lessonStart").value || "08:20";
     CFG.lessonMinutes = +$("lessonMinutes").value || 45;
@@ -2255,7 +2266,6 @@ td small{color:var(--muted)}
     // Müəllim günü
     for (const t of MODEL.teachers.values()) {
       const banned = DAYS.filter(d => CFG.teacherDays[t.phone]?.[d] === false);
-      if (!banned.length) continue;
       const hours = allLessons.filter(l => l.teacher === t.phone).reduce((s, l) => s + l.hours, 0);
       const max = CFG.teacherMaxByPhone[t.phone] ?? CFG.teacherMax;
       const cap = (5 - banned.length) * max;
@@ -2263,25 +2273,39 @@ td small{color:var(--muted)}
         probs.push({
           tip: "Müəllim günü",
           math: `${hours} saat > ${5 - banned.length} gün × ${max} = ${cap}`,
-          text: `${t.name} müəlliminin həftəlik yükü ${hours} saatdır. ${banned.join(", ")} bağlıdır; qalan ${5 - banned.length} gündə maksimum ${max} dərs vermək olar. ${hours - cap} saat yerləşmir.`,
-          principle: "Müəllimin bütün təyinatları yerinə yetirilməlidir. Həftəlik yük azaldılmadan bu günlər bağlana bilməz.",
-          fix: "Bağlı günü azaldın, saatları başqa müəllimə keçirin və ya gündəlik limiti artırın."
+          text: `${t.name} müəlliminin həftəlik yükü ${hours} saatdır. ${banned.length ? banned.join(", ") + " bağlıdır; qalan" : "5"} gündə maksimum ${max} dərs vermək olar. ${hours - cap} saat yerləşmir.`,
+          principle: "Müəllimin bütün təyinatları yerinə yetirilməlidir. Həftəlik yük onun günlük tutumunu aşa bilməz.",
+          fix: banned.length
+            ? "Bağlı günü azaldın, saatları başqa müəllimə keçirin və ya gündəlik limiti artırın."
+            : "Saatları başqa müəllimə keçirin və ya gündəlik limiti artırın."
         });
       }
+    }
+    // Müəllim qrupu: eyni müəllimləri paylaşan fənlərin ümumi tutumu
+    for (const g of teacherPressureData()) {
+      if (g.teachers === 0 || g.demand <= g.capacity) continue;
+      probs.push({
+        tip: "Müəllim qrupu",
+        math: `${g.codes.join(" + ")}: ${g.demand} saat > ${g.teachers} müəllim × günlük limit = ${g.capacity}`,
+        text: `${g.codes.join(" + ")} fənnlərini tədris edən ${g.teachers} müəllimin həftəlik tutumu ${g.capacity} saatdır, tələb isə ${g.demand} saatdır. ${g.missing} saat yerləşmir.`,
+        principle: "Müəllimlərin gündəlik və həftəlik limitləri bütün təyinatlarına birlikdə tətbiq olunur.",
+        fix: "Bu fənn qrupuna müəllim əlavə edin, gündəlik maksimumu artırın və ya müəllimlərin bağlı günlərini azaldın."
+      });
     }
     // Fənn günü (sinif üzrə)
     for (const cls of MODEL.classes.values()) {
       for (const l of cls.lessons) {
         const banned = DAYS.filter(d => CFG.subjectDays[l.code]?.[d] === false);
-        if (!banned.length) continue;
         const cap = (5 - banned.length) * CFG.maxSameSubjectDay;
         if (l.hours > cap) {
           probs.push({
             tip: "Fənn günü",
             math: `${cls.name}/${l.code}: ${l.hours} saat > ${5 - banned.length} × ${CFG.maxSameSubjectDay} = ${cap}`,
-            text: `${cls.name} sinfində ${l.code} fənnindən ${l.hours} saat var. ${banned.join(", ")} qadağandır; qalan günlərdə maksimum ${CFG.maxSameSubjectDay}/gün. ${l.hours - cap} saat yerləşmir.`,
-            principle: "Eyni fənnin gündə 2 dəfədən çox olmaması prinsipi.",
-            fix: "Bağlı günü azaldın və ya fənnin saatını azaldın."
+            text: `${cls.name} sinfində ${l.code} fənnindən ${l.hours} saat var. ${banned.length ? banned.join(", ") + " qadağandır; qalan günlərdə" : "5 gündə"} maksimum ${CFG.maxSameSubjectDay}/gün. ${l.hours - cap} saat yerləşmir.`,
+            principle: "Fənnin gündəlik təkrar limiti bütün həftəyə birlikdə tətbiq olunur.",
+            fix: banned.length
+              ? "Bağlı günü azaldın və ya fənnin saatını azaldın."
+              : "Fənnin həftəlik saatını azaldın və ya gündəlik limiti artırın."
           });
         }
       }
@@ -2728,6 +2752,12 @@ td small{color:var(--muted)}
     $("teacherMax")?.addEventListener("change", () => {
       if (!CFG) return;
       CFG.teacherMax = Math.max(1, Math.min(8, +$("teacherMax").value || 6));
+      for (const phone of Object.keys(CFG.teacherMaxByPhone || {})) {
+        CFG.teacherMaxByPhone[phone] = CFG.teacherMax;
+      }
+      document.querySelectorAll("#teacherRows input[type=number]").forEach(inp => {
+        inp.value = CFG.teacherMax;
+      });
       renderTeacherPressure();
     });
     $("globalDaily").addEventListener("change", () => {
