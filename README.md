@@ -4,7 +4,7 @@
 
 **Texniki təlimat (cədvəlin hesablanması):** [Cədvəlin_hesablanması.html](Cədvəlin_hesablanması.html)
 
-**Video təlimat (10 dəqiqə 5 saniyə, v8):** [video_telimati/README.md](video_telimati/README.md)
+**Video təlimat (10 dəqiqə 2 saniyə, v9):** [video_telimati/README.md](video_telimati/README.md)
 
 **GitHub ünvanı:** https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 

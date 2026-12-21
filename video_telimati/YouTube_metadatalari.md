@@ -1,4 +1,4 @@
-# YouTube üçün hazır məlumatlar (v8)
+# YouTube üçün hazır məlumatlar (v9)
 
 ## Başlıq
 
@@ -24,20 +24,21 @@ Mündəricat
 00:00 Giriş
 00:11 3 əsas məlumat və tədris planı
 01:03 Tətbiq nə edir?
-01:19 GitHub-dan yükləmə və işə salma
-01:51 Layihənin faylları
-02:38 Tədris planı haradan?
-03:34 Məktəbin Excel cədvəlləri
-04:30 Excel sütunları
-04:50 Excel qaydaları
-05:20 Məlumat ekranı və yükləmə nəticəsi
-05:54 Məktəb parametrləri və dərs vaxtları
-06:33 Müəllimlər və otaqlar
-07:12 Ümumi qaydalar
-07:35 Fənn, müəllim və sinif günləri
-08:03 Cədvəlin yaradılması və nəticə
-08:59 Riyazi optimallaşdırma
-09:52 Yekun
+01:19 GitHub-dan yükləmə
+01:35 Layihənin faylları
+02:36 Tədris planı haradan?
+03:32 Məktəbin Excel cədvəlləri
+04:27 Excel sütunları
+04:47 Excel qaydaları
+05:17 Məlumat ekranı və yükləmə nəticəsi
+05:51 Məktəb parametrləri və dərs vaxtları
+06:31 Müəllimlər və otaqlar
+07:09 Ümumi qaydalar
+07:32 Fənn, müəllim və sinif günləri
+08:00 Cədvəlin yaradılması və nəticə
+08:56 Riyazi optimallaşdırma
+09:49 Yekun
+
 
 
 

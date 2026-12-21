@@ -1,11 +1,11 @@
-# Məktəb Dərs Cədvəli — video təlimat (v8)
+# Məktəb Dərs Cədvəli — video təlimat (v9)
 
 Bu qovluqda tətbiqin video təlimatı, altyazısı, YouTube sənədləri və lokal oynatma səhifəsi var.
 
 | Fayl | Nədir? |
 |---|---|
-| [Mekteb_Ders_Cedveli_video_telimati.mp4](Mekteb_Ders_Cedveli_video_telimati.mp4) | 1920×1080, 30 fps, 10:05 dəqiqə, tək Azərbaycanca kişi səsli video, 25 kadr |
-| [Mekteb_Ders_Cedveli_video_telimati.srt](Mekteb_Ders_Cedveli_video_telimati.srt) | YouTube altyazısı — 140 cue |
+| [Mekteb_Ders_Cedveli_video_telimati.mp4](Mekteb_Ders_Cedveli_video_telimati.mp4) | 1920×1080, 30 fps, 10:02 dəqiqə, tək Azərbaycanca kişi səsli video, 26 kadr |
+| [Mekteb_Ders_Cedveli_video_telimati.srt](Mekteb_Ders_Cedveli_video_telimati.srt) | YouTube altyazısı — 139 cue |
 | [thumbnail.jpg](thumbnail.jpg) | 1280×720 thumbnail |
 | [ssenari.md](ssenari.md) | Kadr-kadr danışıq mətni, vaxtlar və tələffüz lüğəti |
 | [YouTube_metadatalari.md](YouTube_metadatalari.md) | Başlıq, təsvir, teqlər, 17 bölmə, yükləmə addımları |
@@ -18,6 +18,14 @@ Bu qovluqda tətbiqin video təlimatı, altyazısı, YouTube sənədləri və lo
 **Layihə:** https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 
 Bu ünvan video təsvirində və pleyer səhifəsində də var. Pleyerdəki **“Kopyala”** düyməsi linki bir kliklə mübadilə buferinə yazır. `GitHub_linki.txt` faylında da yalnız həmin ünvan var.
+
+## V9 yenilikləri
+
+- GitHub yükləməsindən sonra **5-ci slayd — layihənin qovluq görünüşü** əlavə edildi (File Manager tipli, 6 qovluq + README.md).
+- **6-cı slayd — layihə fayllarının təyinatı** (6 əsas qovluq).
+- **7-ci slayd — Generator qovluğunun açılışı**: `Cedvei_qurma.html` faylına iki dəfə klikləmək; Chrome/Edge-də açılır, XLSX üçün internet qeydi.
+- Bütün slaydlar 26 kadra yenidən nömrələndi (səhifə nömrələri və yuxarı nişanlar).
+- V8-in sualın çıxarılması və V7-nin cümlə-cümlə səsləndirmə, təmiz pauza və GitHub linki düzəlişləri saxlanılır.
 
 ## V8 yenilikləri
 
@@ -46,7 +54,7 @@ Bu ünvan video təsvirində və pleyer səhifəsində də var. Pleyerdəki **�
 - Hər qovluq və hər Excel faylı **ayrı-ayrı qısa cümlələrlə** təqdim olunur. Cümlələr arasında **0,8 saniyəlik sükut** var; bir fayl bitəndə növbəti fayl aydın şəkildə ayrılır.
 - Tədris planı mənbəyi məktəb cədvəllərindən əvvəl gəlir: rəsmi link, 2 nömrəli əlavə (tədris Azərbaycan dilində), digər təyinatlı məktəblərin seçimi və cüzi dəyişikliklər.
 - 7 Excel faylı **nömrələnmiş sətirlərlə bir-bir** göstərilir. Məktəb onları öz məlumatları ilə doldurub həmin qovluğa qoyur.
-- V4-dəki 6% böyüdülmə, 25 kadr nömrələnməsi, tək kişi səsi, ingiliscəyə yaxın texniki tələffüz və canlı kursor göstərilməsi saxlanılıb.
+- V4-dəki 6% böyüdülmə, kadr nömrələnməsi, tək kişi səsi, ingiliscəyə yaxın texniki tələffüz və canlı kursor göstərilməsi saxlanılıb.
 
 ## Brauzerdə oynatma
 
