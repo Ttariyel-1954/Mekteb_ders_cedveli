@@ -4,7 +4,7 @@
 - **Müddət:** 10 dəqiqə 41 saniyə (00:10:41)
 - **Səs:** tək kişi səsi — `az-AZ-BabekNeural`; bütün mətn eyni səslə, texniki adlar ingiliscəyə yaxın tələffüzlə.
 - **Altyazı:** 142 cue, Azərbaycanca SRT (texniki adların düzgün yazılışı ilə)
-- **Slayd:** 25 kadr; 12-ci və 13-cü kadrlar canlı ekran yazısıdır; 12 ədəd proqram/Excel ekranı 6% böyüdülüb
+- **Slayd:** 25 kadr; 12-ci və 13-cü kadrlar canlı ekran yazısıdır; 14 ədəd proqram/Excel ekranı 6% böyüdülüb
 - **Terminologiya:** hər yerdə “tədris planı” işlənir.
 
 **V4-də əsas dəyişikliklər:**
