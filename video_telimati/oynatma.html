@@ -23,12 +23,12 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span class="dot"></span> Məktəb Dərs Cədvəli · video təlimat · v3</div>
+  <div class="top"><span class="dot"></span> Məktəb Dərs Cədvəli · video təlimat · v4</div>
   <h1>Dərs cədvəlini başdan sona qurun</h1>
-  <p class="sub">7 dəqiqə 37 saniyə · tək Azərbaycanca kişi səsi · 22 kadr · 103 altyazı</p>
+  <p class="sub">10 dəqiqə 41 saniyə · tək Azərbaycanca kişi səsi · 25 kadr · 142 altyazı</p>
   <div class="player">
     <video id="v" controls playsinline preload="metadata" poster="thumbnail.jpg">
-      <source src="Mekteb_Ders_Cedveli_video_telimati.mp4?v=3" type="video/mp4">
+      <source src="Mekteb_Ders_Cedveli_video_telimati.mp4?v=4" type="video/mp4">
       Brauzeriniz bu videonu göstərə bilmir.
     </video>
   </div>
@@ -48,7 +48,7 @@
     v.muted=false;
     v.play().then(()=>{status.textContent='Video oynayır.'}).catch(e=>{status.textContent='Brauzer videonu başlata bilmədi: '+e.message});
   });
-  v.addEventListener('playing',()=>{status.textContent=v.muted?'Video səssiz başladı. Səsi yandırmaq üçün aşağıdakı düyməni və ya videonun səs düyməsini basın.':'Video oynayır.'});
+  v.addEventListener('playing',()=>{status.textContent=v.muted?'Video səssiz başladı. Səsi açmaq üçün aşağıdakı düyməni və ya videonun səs düyməsini basın.':'Video oynayır.'});
   v.addEventListener('error',()=>{status.textContent='Video yüklənmədi.'});
   function note(name){ if(new URLSearchParams(location.search).has('debug')) fetch('/__event?name='+name+'&t='+v.currentTime.toFixed(2)).catch(()=>{}); }
   v.addEventListener('playing',()=>{note('playing'); setTimeout(()=>note('after3s'),3000);}); v.addEventListener('pause',()=>note('pause')); v.addEventListener('error',()=>note('error'));
@@ -56,7 +56,7 @@
     try { await v.play(); }
     catch (e) {
       // Normal brauzer səsli avtomatik oynatmanı bloklayırsa, səssiz başlat.
-      try { v.muted=true; await v.play(); start.textContent='🔊 Səsi yandır'; status.textContent='Video səssiz başladı. Səsi yandırmaq üçün düyməni basın.'; }
+      try { v.muted=true; await v.play(); start.textContent='🔊 Səsi aç'; status.textContent='Video səssiz başladı. Səsi açmaq üçün düyməni basın.'; }
       catch (e2) { status.textContent='Videoyu başlatmaq üçün ▶ düyməsini basın.'; }
     }
   });
