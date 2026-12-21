@@ -1,4 +1,4 @@
-# YouTube üçün hazır məlumatlar (v4)
+# YouTube üçün hazır məlumatlar (v5)
 
 ## Başlıq
 
@@ -24,22 +24,24 @@ Mündəricat
 01:07 Tətbiq nə edir?
 01:24 GitHub-dan yükləmə və işə salma
 01:56 Layihənin faylları
-04:34 Microsoft Excel məlumatları
-05:04 Tədris planı haradan?
-05:58 Məlumat ekranı və yükləmə nəticəsi
-06:33 Məktəb parametrləri və dərs vaxtları
-07:11 Müəllimlər və otaqlar
-07:49 Ümumi qaydalar
-08:11 Fənn, müəllim və sinif günləri
-08:39 Cədvəlin yaradılması və nəticə
-09:35 Riyazi optimallaşdırma
-10:28 Yekun
+02:45 Tədris planı haradan?
+03:42 Məktəbin Excel cədvəlləri
+04:39 Excel sütunları
+04:59 Excel qaydaları
+05:30 Məlumat ekranı və yükləmə nəticəsi
+06:04 Məktəb parametrləri və dərs vaxtları
+06:43 Müəllimlər və otaqlar
+07:20 Ümumi qaydalar
+07:43 Fənn, müəllim və sinif günləri
+08:10 Cədvəlin yaradılması və nəticə
+09:06 Riyazi optimallaşdırma
+09:59 Yekun
 
 Bu videoda:
 - dərs cədvəlinin məktəb üçün rolunu və optimal cədvəlin faydasını;
 - cədvəlin 3 məlumat əsasında qurulmasını və rəsmi tədris planının mənbəyini;
-- GitHub-dan endirilmiş layihədəki 6 qovluğu və əsas faylları bir-bir;
-- 7 Microsoft Excel faylının sütunlarını, tədris planı fayllarını;
+- GitHub-dan endirilmiş layihədəki 6 qovluğu və 7 Excel cədvəlini bir-bir;
+- Microsoft Excel fayllarının sütunlarını, tədris planı fayllarını;
 - Excel fayllarında sütun adlarına toxunmadan süni nümunə məlumatlarını öz məlumatları ilə əvəz etməyi və müəllim telefonlarının identifikasiya üçün lazım olduğunu;
 - bütün tənzimləmələri: dərs vaxtları, müəllimlər, otaqlar, ümumi qaydalar, gün limitləri;
 - cədvəlin yaradılmasını, nəticənin oxunmasını və Microsoft Excel / PDF / CSV ixracını;
@@ -81,6 +83,6 @@ Tətbiqin qaydaları və texniki təfərrüatları: README.md · Cədvəlin_hesa
 
 ## Alternativ ev sahibliyi
 
-- **GitHub Releases:** 26 MB-lıq MP4 faylını Release-ə əlavə edib birbaşa yükləmə linki vermək olar.
+- **GitHub Releases:** 24 MB-lıq MP4 faylını Release-ə əlavə edib birbaşa yükləmə linki vermək olar.
 - **YouTube:** ən rahat izləmə və axtarış üçün tövsiyə olunur.
 - **Git repository:** Video faylını repo tarixçəsinə əlavə etməmək və Release / YouTube-dan istifadə etmək daha yaxşıdır.
