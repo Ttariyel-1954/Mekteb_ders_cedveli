@@ -1,4 +1,4 @@
-# YouTube üçün hazır məlumatlar (v6)
+# YouTube üçün hazır məlumatlar (v7)
 
 ## Başlıq
 
@@ -22,22 +22,23 @@ Layihə (GitHub): https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 
 Mündəricat
 00:00 Giriş
-00:12 3 əsas məlumat və tədris planı
-01:13 Tətbiq nə edir?
-01:31 GitHub-dan yükləmə və işə salma
-02:06 Layihənin faylları
-03:03 Tədris planı haradan?
-04:05 Məktəbin Excel cədvəlləri
-05:11 Excel sütunları
-05:32 Excel qaydaları
-06:06 Məlumat ekranı və yükləmə nəticəsi
-06:43 Məktəb parametrləri və dərs vaxtları
-07:25 Müəllimlər və otaqlar
-08:06 Ümumi qaydalar
-08:30 Fənn, müəllim və sinif günləri
-08:59 Cədvəlin yaradılması və nəticə
-10:00 Riyazi optimallaşdırma
-10:58 Yekun
+00:11 3 əsas məlumat və tədris planı
+01:06 Tətbiq nə edir?
+01:23 GitHub-dan yükləmə və işə salma
+01:54 Layihənin faylları
+02:42 Tədris planı haradan?
+03:38 Məktəbin Excel cədvəlləri
+04:33 Excel sütunları
+04:53 Excel qaydaları
+05:23 Məlumat ekranı və yükləmə nəticəsi
+05:57 Məktəb parametrləri və dərs vaxtları
+06:37 Müəllimlər və otaqlar
+07:15 Ümumi qaydalar
+07:38 Fənn, müəllim və sinif günləri
+08:06 Cədvəlin yaradılması və nəticə
+09:02 Riyazi optimallaşdırma
+09:55 Yekun
+
 
 Bu videoda:
 - dərs cədvəlinin məktəb üçün rolunu və optimal cədvəlin faydasını;
@@ -50,7 +51,7 @@ Bu videoda:
 - canlı kursorla nümunə məlumatın yüklənməsini, “Gündəlik dərs”in 7→6→7 və “Axtarış cəhdi”nin 10→12→10 dəyişməsini;
 - istifadə olunan optimallaşdırma metodunu: Min-Conflicts, Local Search, Multi-Start və itki funksiyasını görəcəksiniz.
 
-Videodakı 40 sinif, 64 müəllim, 59 otaq və 1131 həftəlik dərs rəqəmləri nümunə məlumatıdır. Proqram evristik axtarışla yüksək keyfiyyətli həll tapır; qlobal optimal zəmanəti vermir. Bütün danışıq eyni kişi səsidir; texniki adlar ingiliscəyə yaxın tələffüzlə verilir. Hər cümlədən sonra 0,6 saniyəlik pauza var.
+Videodakı 40 sinif, 64 müəllim, 59 otaq və 1131 həftəlik dərs rəqəmləri nümunə məlumatıdır. Proqram evristik axtarışla yüksək keyfiyyətli həll tapır; qlobal optimal zəmanəti vermir. Bütün danışıq eyni kişi səsidir; texniki adlar ingiliscəyə yaxın tələffüzlə verilir. Cümlələr ayrıca səsləndirilib; hər cümlədən sonra 0,6 saniyəlik təmiz pauza, cümlə sonunda isə azca yavaşlama var.
 
 Fayllar: Gələn_EXSEL/Gələn_EXSEL-lər · Tədris_planları
 Tətbiqin qaydaları və texniki təfərrüatları: README.md · Cədvəlin_hesablanması.html
@@ -85,6 +86,6 @@ Tətbiqin qaydaları və texniki təfərrüatları: README.md · Cədvəlin_hesa
 
 ## Alternativ ev sahibliyi
 
-- **GitHub Releases:** 25 MB-lıq MP4 faylını Release-ə əlavə edib birbaşa yükləmə linki vermək olar.
+- **GitHub Releases:** 24 MB-lıq MP4 faylını Release-ə əlavə edib birbaşa yükləmə linki vermək olar.
 - **YouTube:** ən rahat izləmə və axtarış üçün tövsiyə olunur.
 - **Git repository:** Video faylını repo tarixçəsinə əlavə etməmək və Release / YouTube-dan istifadə etmək daha yaxşıdır.

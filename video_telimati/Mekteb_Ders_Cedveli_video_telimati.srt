@@ -1,600 +1,639 @@
 1
-00:00:00,250 --> 00:00:00,711
+00:00:00,223 --> 00:00:00,763
 Salam!
 
 2
-00:00:02,472 --> 00:00:06,860
+00:00:01,683 --> 00:00:06,162
 Bu qısa video Məktəb Dərs Cədvəli tətbiqini sıfırdan
 istifadə etməyi göstərir.
 
 3
-00:00:08,475 --> 00:00:11,613
+00:00:06,927 --> 00:00:10,169
 Əvvəlcə bu proqramın niyə vacib olduğunu qısaca
 deyim.
 
 4
-00:00:12,829 --> 00:00:15,043
+00:00:11,368 --> 00:00:13,698
 Dərs cədvəli nəyin əsasında qurulur?
 
 5
-00:00:16,673 --> 00:00:21,057
+00:00:14,467 --> 00:00:19,929
 Dərs cədvəli üç məlumat əsasında qurulur: tədris
-planı, məktəbin müəllimləri
+planı, məktəbin müəllimləri haqqında məlumat,
 
 6
-00:00:21,087 --> 00:00:25,189
-haqqında məlumat, məktəbin sinifləri və sinif
-otaqları haqqında məlumat.
+00:00:19,949 --> 00:00:23,074
+məktəbin sinifləri və sinif otaqları haqqında
+məlumat.
 
 7
-00:00:26,830 --> 00:00:32,482
+00:00:23,804 --> 00:00:31,675
 Biz burada Azərbaycan Respublikası Elm və Təhsil
-Nazirliyinin 07.08.
+Nazirliyinin 07.08.2026-cı il tarixli,
 
 8
-00:00:33,200 --> 00:00:42,015
-2026-cı il tarixli, 3-29/3-2-428F/2026 nömrəli
-əmrinə 2 nömrəli əlavə olan
+00:00:31,695 --> 00:00:39,679
+3-29/3-2-428F/2026 nömrəli əmrinə 2 nömrəli əlavə
+olan tədris planından istifadə edirik.
 
 9
-00:00:42,054 --> 00:00:43,838
-tədris planından istifadə edirik.
+00:00:40,414 --> 00:00:45,710
+Dərs cədvəli məktəbin gündəlik ritmidir: hansı
+sinfin nə vaxt, hansı müəllimlə və hansı otaqda
 
 10
-00:00:45,479 --> 00:00:49,997
-Dərs cədvəli məktəbin gündəlik ritmidir: hansı
-sinfin nə vaxt, hansı müəllimlə
+00:00:45,730 --> 00:00:47,159
+oxuyacağını müəyyən edir.
 
 11
-00:00:50,037 --> 00:00:52,159
-və hansı otaqda oxuyacağını müəyyən edir.
+00:00:47,944 --> 00:00:53,238
+Yaxşı qurulmuş cədvəl müəllim və otaq toqquşmalarını
+aradan qaldırır, şagirdlərin günlük yükünü
 
 12
-00:00:53,826 --> 00:00:57,589
-Yaxşı qurulmuş cədvəl müəllim və otaq toqquşmalarını
-aradan qaldırır,
+00:00:53,258 --> 00:00:56,368
+balanslaşdırır və dərs vaxtından səmərəli istifadə
+edir.
 
 13
-00:00:57,719 --> 00:01:02,199
-şagirdlərin günlük yükünü balanslaşdırır və dərs
-vaxtından səmərəli istifadə edir.
+00:00:57,145 --> 00:01:02,252
+Optimal cədvəl bütün sərt qaydaları qoruyub
+saxlamaqla, çətin fənləri daha münasib saatlara
 
 14
-00:01:03,841 --> 00:01:08,108
-Optimal cədvəl bütün sərt qaydaları qoruyub
-saxlamaqla, çətin fənləri daha
+00:01:02,272 --> 00:01:05,804
+yerləşdirir və dərs prosesini daha proqnozlaşdırıla
+bilən edir.
 
 15
-00:01:08,138 --> 00:01:12,447
-münasib saatlara yerləşdirir və dərs prosesini daha
-proqnozlaşdırıla bilən edir.
-
-16
-00:01:13,550 --> 00:01:16,913
+00:01:06,900 --> 00:01:10,337
 Tətbiq brauzerdə işləyir, server və Python tələb
 etmir.
 
-17
-00:01:18,544 --> 00:01:22,906
+16
+00:01:11,107 --> 00:01:17,370
 Microsoft Excel fayllarını oxuyur, müəllim və otaq
-yükünü nəzərə alan cədvəl
+yükünü nəzərə alan cədvəl qurur, nəticəni Microsoft
+
+17
+00:01:17,390 --> 00:01:19,506
+Excel, PDF və CSV kimi ixrac edir.
 
 18
-00:01:22,945 --> 00:01:26,890
-qurur, nəticəni Microsoft Excel, PDF və CSV kimi
-ixrac edir.
-
-19
-00:01:28,532 --> 00:01:30,433
+00:01:20,363 --> 00:01:22,382
 İndi onu GitHub-dan endirək.
 
-20
-00:01:31,483 --> 00:01:33,576
+19
+00:01:23,451 --> 00:01:25,638
 GitHub-dakı layihə səhifəsini açın.
 
-21
-00:01:35,218 --> 00:01:38,760
+20
+00:01:26,406 --> 00:01:30,052
 Yaşıl Code düyməsini basın və siyahıdan Download ZIP
 seçin.
 
-22
-00:01:39,850 --> 00:01:41,755
+21
+00:01:31,120 --> 00:01:33,204
 Yüklənən ZIP faylını açın.
 
-23
-00:01:43,386 --> 00:01:48,243
+22
+00:01:33,974 --> 00:01:38,883
 İçindəki Generator qovluğuna keçin və əsas HTML
 faylına iki dəfə klikləyin.
 
-24
-00:01:49,872 --> 00:01:53,375
+23
+00:01:39,673 --> 00:01:43,293
 Tətbiq Google Chrome və ya Microsoft Edge
 brauzerində açılacaq.
 
-25
-00:01:55,016 --> 00:01:58,401
+24
+00:01:44,038 --> 00:01:47,489
 XLSX fayllarını oxumaq üçün internet lazımdır.
 
-26
-00:02:00,043 --> 00:02:05,551
+25
+00:01:48,284 --> 00:01:53,857
 İnternet yoxdursa, Microsoft Excel fayllarını CSV,
 UTF-8 kimi saxlayıb yükləyin.
 
-27
-00:02:06,650 --> 00:02:13,953
+26
+00:01:54,937 --> 00:01:58,857
 Layihəni stolun üstünə qoyduqdan sonra içində altı
-qovluq görünür. Gəlin onları bir-bir tanıyaq.
+qovluq görünür.
+
+27
+00:01:59,773 --> 00:02:01,713
+Gəlin onları bir-bir tanıyaq.
 
 28
-00:02:15,548 --> 00:02:20,430
-Generator qovluğu. Tətbiqin əsas faylı buradadır.
+00:02:02,495 --> 00:02:03,987
+Generator qovluğu.
 
 29
-00:02:22,143 --> 00:02:28,799
-Gələn_EXSEL qovluğu. Məktəbin dolduracağı Microsoft
-Excel cədvəlləri buradadır.
+00:02:04,782 --> 00:02:06,852
+Tətbiqin əsas faylı buradadır.
 
 30
-00:02:30,409 --> 00:02:37,480
-Tədris_planları qovluğu. Rəsmi tədris planı və
-nümunəvi tədris planları burada saxlanılır.
+00:02:07,773 --> 00:02:09,307
+Gələn_EXSEL qovluğu.
 
 31
-00:02:39,085 --> 00:02:44,158
-Hazır_cədvəl qovluğu. Hazırlanmış cədvəl bura
-yazılır.
+00:02:10,092 --> 00:02:13,790
+Məktəbin dolduracağı Microsoft Excel cədvəlləri
+buradadır.
 
 32
-00:02:45,763 --> 00:02:51,187
-Sənədlər qovluğu. Tətbiqin addım-addım təlimatı
-buradadır.
+00:02:14,577 --> 00:02:16,310
+Tədris_planları qovluğu.
 
 33
-00:02:52,800 --> 00:02:58,047
-video_telimati qovluğu. Bu video və altyazı
-buradadır.
+00:02:17,099 --> 00:02:21,044
+Rəsmi tədris planı və nümunəvi tədris planları
+burada saxlanılır.
 
 34
-00:02:59,646 --> 00:03:02,465
-README faylı isə əsas istifadə təlimatıdır.
+00:02:21,802 --> 00:02:23,422
+Hazır_cədvəl qovluğu.
 
 35
-00:03:03,626 --> 00:03:10,271
+00:02:24,195 --> 00:02:26,318
+Hazırlanmış cədvəl bura yazılır.
+
+36
+00:02:27,071 --> 00:02:28,477
+Sənədlər qovluğu.
+
+37
+00:02:29,277 --> 00:02:32,011
+Tətbiqin addım-addım təlimatı buradadır.
+
+38
+00:02:32,812 --> 00:02:34,602
+video_telimati qovluğu.
+
+39
+00:02:35,406 --> 00:02:37,529
+Bu video və altyazı buradadır.
+
+40
+00:02:38,302 --> 00:02:41,310
+README faylı isə əsas istifadə təlimatıdır.
+
+41
+00:02:42,465 --> 00:02:49,167
 2026–2027-ci tədris ili üçün Təhsil Nazirliyinin
 nümunəvi tədris planları ekranda göstərilən
 
-36
-00:03:10,301 --> 00:03:11,035
+42
+00:02:49,187 --> 00:02:49,925
 linkdədir.
 
-37
-00:03:12,641 --> 00:03:18,218
+43
+00:02:50,717 --> 00:02:56,342
 Biz buradan bu tədris planından istifadə edirik: bu,
 Nazirliyin rəsmi əmrinin 2 nömrəli əlavəsidir,
 
-38
-00:03:18,248 --> 00:03:20,594
+44
+00:02:56,362 --> 00:02:58,724
 tədris Azərbaycan dilində olan səhifədir.
 
-39
-00:03:22,197 --> 00:03:28,012
+45
+00:02:59,513 --> 00:03:05,450
 Digər təyinatlı məktəblər öz cədvəllərini qurmaq
 üçün özlərinə uyğun tədris planları seçməlidirlər.
 
-40
-00:03:29,615 --> 00:03:33,852
+46
+00:03:06,256 --> 00:03:10,579
 Bəzən məktəblər bu nümunəvi tədris planlarında cüzi
 dəyişikliklər edirlər.
 
-41
-00:03:35,445 --> 00:03:40,100
+47
+00:03:11,371 --> 00:03:16,097
 Tədris_planları qovluğunda rəsmi PDF və ondan
 çıxarılmış CSV faylı var.
 
-42
-00:03:41,712 --> 00:03:45,759
+48
+00:03:16,888 --> 00:03:21,042
 Tətbiqə nazirliyin tədris planının XLSX faylını
 verirsiniz.
 
-43
-00:03:47,306 --> 00:03:52,627
+49
+00:03:21,772 --> 00:03:27,150
 Məktəbin öz tədris planı ayrıca XLSX faylıdır və
 müqayisə üçün istifadə olunur.
 
-44
-00:03:54,251 --> 00:03:58,001
+50
+00:03:27,978 --> 00:03:31,806
 Hər iki faylda sinif, fənn kodu və həftəlik saat
 sütunları var.
 
-45
-00:03:59,603 --> 00:04:04,245
+51
+00:03:32,582 --> 00:03:37,335
 Yalnız fənn saatları götürülür; dərsdənkənar
 məşğələlər cədvələ daxil edilmir.
 
-46
-00:04:05,350 --> 00:04:08,833
+52
+00:03:38,402 --> 00:03:41,970
 İndi Gələn_EXSEL qovluğunun içindəki fayllara
 bir-bir baxaq.
 
-47
-00:04:10,476 --> 00:04:16,676
-1. fayl — 00_mekteb.xlsx. Burada məktəbin adı və
-tədris ili yazılır.
-
-48
-00:04:18,285 --> 00:04:24,218
-2. fayl — 02_otaqlar.xlsx. Burada otaqlar haqqında
-məlumat var.
-
-49
-00:04:25,819 --> 00:04:31,548
-3. fayl — 03_fenler.xlsx. Burada fənlər haqqında
-məlumat var.
-
-50
-00:04:33,255 --> 00:04:39,728
-4. fayl — 04_muellimler.xlsx. Burada müəllimlər
-haqqında məlumat var.
-
-51
-00:04:41,401 --> 00:04:47,458
-5. fayl — 06_sinifler.xlsx. Burada siniflər haqqında
-məlumat var.
-
-52
-00:04:49,068 --> 00:04:56,110
-6. fayl — 12_tedris_plani_nazirlik.xlsx. Bu,
-Nazirliyin tədris planıdır.
-
 53
-00:04:57,712 --> 00:05:04,646
-7. fayl — 13_mekteb_tedris_plani.xlsx. Bu, məktəbin
-öz tədris planıdır.
+00:03:42,807 --> 00:03:44,943
+1. fayl — 00_mekteb.xlsx.
 
 54
-00:05:06,251 --> 00:05:10,352
+00:03:45,731 --> 00:03:48,348
+Burada məktəbin adı və tədris ili yazılır.
+
+55
+00:03:49,136 --> 00:03:51,349
+2. fayl — 02_otaqlar.xlsx.
+
+56
+00:03:52,137 --> 00:03:54,468
+Burada otaqlar haqqında məlumat var.
+
+57
+00:03:55,265 --> 00:03:57,309
+3. fayl — 03_fenler.xlsx.
+
+58
+00:03:58,090 --> 00:04:00,369
+Burada fənlər haqqında məlumat var.
+
+59
+00:04:01,288 --> 00:04:03,866
+4. fayl — 04_muellimler.xlsx.
+
+60
+00:04:04,639 --> 00:04:07,126
+Burada müəllimlər haqqında məlumat var.
+
+61
+00:04:08,009 --> 00:04:10,327
+5. fayl — 06_sinifler.xlsx.
+
+62
+00:04:11,121 --> 00:04:13,465
+Burada siniflər haqqında məlumat var.
+
+63
+00:04:14,226 --> 00:04:17,807
+6. fayl — 12_tedris_plani_nazirlik.xlsx.
+
+64
+00:04:18,637 --> 00:04:20,682
+Bu, Nazirliyin tədris planıdır.
+
+65
+00:04:21,460 --> 00:04:24,754
+7. fayl — 13_mekteb_tedris_plani.xlsx.
+
+66
+00:04:25,593 --> 00:04:27,807
+Bu, məktəbin öz tədris planıdır.
+
+67
+00:04:28,590 --> 00:04:32,770
 Məktəb bu cədvəlləri öz məlumatları ilə doldurub
 həmin qovluğa qoyur.
 
-55
-00:05:11,450 --> 00:05:13,837
+68
+00:04:33,867 --> 00:04:36,393
 İndi hər faylın vacib sütunlarına baxaq.
 
-56
-00:05:15,412 --> 00:05:17,024
+69
+00:04:37,125 --> 00:04:38,929
 Sütun adlarını dəyişməyin.
 
-57
-00:05:18,618 --> 00:05:24,575
+70
+00:04:39,724 --> 00:04:45,766
 Məsələn, müəllimlər faylında telefon, ad, soyad,
 fənlər, fəxri ad və elmi dərəcə sütunları olur.
 
-58
-00:05:26,182 --> 00:05:32,138
+71
+00:04:46,549 --> 00:04:52,617
 On birinci sinif-fənn faylı məcburi deyil: proqram
 onu tədris planı və müəllimlərdən avtomatik yaradır.
 
-59
-00:05:33,267 --> 00:05:37,134
+72
+00:04:53,661 --> 00:04:57,633
 Süni nümunə məlumatları tamamilə öz məlumatlarınızla
 əvəz edin.
 
-60
-00:05:38,734 --> 00:05:42,041
+73
+00:04:58,393 --> 00:05:01,817
 Sütun adlarına toxunmayın; fayl adlarını da
 dəyişməyin.
 
-61
-00:05:43,628 --> 00:05:50,487
+74
+00:05:02,605 --> 00:05:08,029
 Müəllimlərin telefon nömrələri onları digər
 fayllarda tanımaq, yəni identifikasiya etmək üçün
 
-62
-00:05:50,517 --> 00:05:52,294
-lazımdır. Onları silməyin.
+75
+00:05:08,049 --> 00:05:08,582
+lazımdır.
 
-63
-00:05:53,888 --> 00:05:59,390
+76
+00:05:09,439 --> 00:05:10,660
+Onları silməyin.
+
+77
+00:05:11,468 --> 00:05:17,041
 Tədris_planları qovluğunda rəsmi PDF, ondan
 çıxarılmış CSV və məktəbin tədris planı var.
 
-64
-00:06:00,995 --> 00:06:05,785
+78
+00:05:17,813 --> 00:05:22,761
 Hazır_cədvəl qovluğuna nəticələr, Sənədlər qovluğuna
 isə ətraflı təlimat yazılır.
 
-65
-00:06:06,917 --> 00:06:09,304
+79
+00:05:23,866 --> 00:05:26,379
 İndi tətbiqdə birinci ekranı göstərək.
 
-66
-00:06:10,934 --> 00:06:15,396
+80
+00:05:27,140 --> 00:05:32,724
 Burada bütün faylları olan məktəb qovluğunu seçə,
-hər faylı ayrıca yükləyə və ya
+hər faylı ayrıca yükləyə və ya onları sürüşdürüb
 
-67
-00:06:15,426 --> 00:06:17,705
-onları sürüşdürüb sahəyə ata bilərsiniz.
+81
+00:05:32,744 --> 00:05:34,015
+sahəyə ata bilərsiniz.
 
-68
-00:06:18,750 --> 00:06:21,959
+82
+00:05:35,035 --> 00:05:38,355
 İndi aşağıdakı Nümunə məlumatı yüklə düyməsini
 basıram.
 
-69
-00:06:23,589 --> 00:06:28,872
+83
+00:05:39,138 --> 00:05:46,545
 Yükləmə tamamlananda sinif, müəllim, fənn və otaq
-sayları görünür: 40 sinif, 64
+sayları görünür: 40 sinif, 64 müəllim, 59 otaq və
 
-70
-00:06:28,902 --> 00:06:32,365
-müəllim, 59 otaq və 1131 həftəlik dərs.
+84
+00:05:46,565 --> 00:05:48,005
+1131 həftəlik dərs.
 
-71
-00:06:33,982 --> 00:06:38,396
+85
+00:05:48,798 --> 00:05:53,342
 Proqram tədris planlarını da müqayisə edir; fərq
 varsa, ayrıca göstərilir.
 
-72
-00:06:39,998 --> 00:06:42,681
+86
+00:05:54,120 --> 00:05:56,867
 Səhv olan fayl yüklənmir və səbəbi yazılır.
 
-73
-00:06:43,813 --> 00:06:47,107
+87
+00:05:58,018 --> 00:06:01,404
 Qaydalar bölməsində əvvəlcə məktəb parametrləri
 gəlir.
 
-74
-00:06:48,726 --> 00:06:53,526
+88
+00:06:02,185 --> 00:06:08,074
 Burada gündəlik dərs sayı, dərsin başlanğıcı, dərs
-müddəti, axtarış cəhdi, addım
+müddəti, axtarış cəhdi, addım limiti və ən yaxşı
 
-75
-00:06:53,556 --> 00:06:55,805
-limiti və ən yaxşı variantı seç seçimi var.
+89
+00:06:08,094 --> 00:06:09,542
+variantı seç seçimi var.
 
-76
-00:06:56,435 --> 00:06:59,651
+90
+00:06:10,334 --> 00:06:13,902
 Məsələn, gündəlik dərs sayını 7-dən 6-ya dəyişirəm.
 
-77
-00:07:01,279 --> 00:07:03,936
+91
+00:06:14,682 --> 00:06:17,417
 Aşağıdakı tutum göstəricisi dərhal dəyişir.
 
-78
-00:07:05,538 --> 00:07:07,282
+92
+00:06:18,164 --> 00:06:20,000
 Sonra yenidən 7 edirəm.
 
-79
-00:07:08,912 --> 00:07:13,169
+93
+00:06:20,778 --> 00:06:25,127
 Axtarış cəhdini də 10-dan 12-yə dəyişirəm, sonra
 10-a qaytarıram.
 
-80
-00:07:14,283 --> 00:07:19,407
+94
+00:06:26,236 --> 00:06:31,431
 Dərs vaxtları diaqramında hər dərsin başlanğıcını,
 müddətini və tənəffüsləri dəyişmək olar.
 
-81
-00:07:21,051 --> 00:07:24,996
+95
+00:06:32,219 --> 00:06:36,282
 Bir tənəffüsü dəyişəndə növbəti dərslərin vaxtı
 avtomatik yenilənir.
 
-82
-00:07:26,083 --> 00:07:29,798
+96
+00:06:37,379 --> 00:06:41,182
 Müəllimlər fənn üzrə bölməsində hər fənnin
 müəllimləri görünür.
 
-83
-00:07:31,442 --> 00:07:34,449
+97
+00:06:41,961 --> 00:06:45,034
 Ad, soyad, fəxri ad, elmi dərəcə qeyd olunur.
 
-84
-00:07:36,092 --> 00:07:40,779
+98
+00:06:45,831 --> 00:06:50,636
 Müəllim əlavə edə, silə və müəllim yükü ilə bağlı
 xəbərdarlığa baxa bilərsiniz.
 
-85
-00:07:42,381 --> 00:07:46,691
+99
+00:06:51,368 --> 00:06:55,743
 Sildiyiniz müəllimin dərsləri həmin fənnin digər
 müəllimləri arasında bölünür.
 
-86
-00:07:47,817 --> 00:07:52,798
+100
+00:06:56,825 --> 00:07:02,202
 Otaqlar bölməsində sinif otaqları və laboratoriya,
 idman, musiqi kimi xüsusi otaqlar var.
 
-87
-00:07:53,437 --> 00:07:57,603
+101
+00:07:02,959 --> 00:07:08,571
 Xüsusi otaq çatışmayanda adi sinif otağından
-istifadə et seçimi aktivdirsə,
+istifadə et seçimi aktivdirsə, cədvəl yenə qurulur.
 
-88
-00:07:57,734 --> 00:07:58,788
-cədvəl yenə qurulur.
-
-89
-00:08:00,419 --> 00:08:05,614
+102
+00:07:09,369 --> 00:07:14,669
 Bu seçimi söndürsəniz, xüsusi otaq tələbi sərt olur
 və çatışmazlıq əvvəlcədən göstərilir.
 
-90
-00:08:06,717 --> 00:08:11,022
+103
+00:07:15,774 --> 00:07:21,525
 Ümumi qaydalarda müəllimin gündəlik maksimumu, bir
-fənnin gündəlik maksimumu və
+fənnin gündəlik maksimumu və birinci dərs qadağası
 
-91
-00:08:11,061 --> 00:08:12,373
-birinci dərs qadağası var.
+104
+00:07:21,545 --> 00:07:21,776
+var.
 
-92
-00:08:13,003 --> 00:08:16,870
+105
+00:07:22,570 --> 00:07:26,672
 Məsələn, idman və musiqi birinci dərsdə olmasın deyə
 seçə bilərsiniz.
 
-93
-00:08:18,487 --> 00:08:23,657
+106
+00:07:27,376 --> 00:07:32,624
 Son dərsdə üstünlük, çətin fənlər üçün erkən saat,
 yüngül fənlər üçün gec saat seçilir.
 
-94
-00:08:25,285 --> 00:08:29,569
+107
+00:07:33,474 --> 00:07:37,862
 Günlərin yükü ilə həftənin hansı gününün daha yüklü
 olacağını tənzimləyirsiniz.
 
-95
-00:08:30,683 --> 00:08:35,850
+108
+00:07:38,880 --> 00:07:44,192
 Fənn üzrə gün və saat cədvəlində hər fənnin bağlı
 günlərini və saat üstünlüyünü seçirsiniz.
 
-96
-00:08:37,495 --> 00:08:40,633
+109
+00:07:44,947 --> 00:07:48,202
 Məsələn, riyaziyyat üçün erkən saat seçə bilərsiniz.
 
-97
-00:08:41,717 --> 00:08:47,198
+110
+00:07:49,229 --> 00:07:54,828
 Müəllim üzrə günlər bölməsində müəllimin işləmədiyi
 günləri və gündəlik maksimumunu dəyişirsiniz.
 
-98
-00:08:48,250 --> 00:08:52,411
+111
+00:07:55,887 --> 00:08:01,108
 Beşinci sinifdən on birinci sinifə qədər hər sinif
-üçün ayrıca gündəlik dərs
+üçün ayrıca gündəlik dərs limiti təyin edilir.
 
-99
-00:08:52,441 --> 00:08:53,443
-limiti təyin edilir.
-
-100
-00:08:55,073 --> 00:08:58,628
+112
+00:08:01,896 --> 00:08:05,516
 Bütün dəyişikliklərdən sonra cədvəli yenidən
 yaratmaq lazımdır.
 
-101
-00:08:59,721 --> 00:09:00,958
+113
+00:08:06,622 --> 00:08:07,971
 Qaydalar hazırdır.
 
-102
-00:09:02,588 --> 00:09:05,284
+114
+00:08:08,761 --> 00:08:11,548
 Aşağıdakı Cədvəl yaradılsın düyməsini basın.
 
-103
-00:09:06,887 --> 00:09:10,871
+115
+00:08:12,349 --> 00:08:18,371
 Proqram əvvəlcə hər sinif üçün sərbəst cədvəl qurur,
-sonra toqquşmaları
+sonra toqquşmaları tənzimləyir və ən yaxşı variantı
 
-104
-00:09:10,910 --> 00:09:13,215
-tənzimləyir və ən yaxşı variantı seçir.
+116
+00:08:18,391 --> 00:08:18,743
+seçir.
 
-105
-00:09:14,856 --> 00:09:17,343
+117
+00:08:19,529 --> 00:08:22,120
 Bu nümunədə 10 cəhdin hamısı uğurlu olur.
 
-106
-00:09:18,450 --> 00:09:24,919
+118
+00:08:23,219 --> 00:08:29,782
 Nəticə belə görünür: 40 sinif, 1131 dərs, sıfır
 toqquşma, keyfiyyət 82 bal, itki 18.
 
-107
-00:09:26,562 --> 00:09:30,430
+119
+00:08:30,526 --> 00:08:34,484
 Optimallaşdırma hesabatı cəhdlərin sayını və
 addımları göstərir.
 
-108
-00:09:32,058 --> 00:09:36,068
+120
+00:08:35,262 --> 00:08:39,337
 Aşağıda itki funksiyası, xarakteristika və zəif
 yerlər izah olunur.
 
-109
-00:09:37,183 --> 00:09:38,701
+121
+00:08:40,425 --> 00:08:42,261
 Aşağıda sinif cədvəli var.
 
-110
-00:09:39,340 --> 00:09:42,921
+122
+00:08:43,087 --> 00:08:46,889
 Hər dərsin günü, saatı, fənn, müəllim və otağı
 göstərilir.
 
-111
-00:09:44,552 --> 00:09:48,497
+123
+00:08:47,665 --> 00:08:51,714
 Yuxarıdan sinif seçə, yan tərəfdə müəllim cədvəlinə
 baxa bilərsiniz.
 
-112
-00:09:50,152 --> 00:09:55,009
+124
+00:08:52,426 --> 00:08:57,322
 Microsoft Excel faylını yükləmə düyməsi hər sinif
 üçün ayrı vərəq olan fayl yaradır.
 
-113
-00:09:56,625 --> 00:10:00,115
+125
+00:08:58,130 --> 00:09:01,749
 PDF çap üçün, CSV isə məlumat mübadiləsi üçündür.
 
-114
-00:10:01,217 --> 00:10:02,887
+126
+00:09:02,832 --> 00:09:04,668
 İndi qısaca riyazi əsas.
 
-115
-00:10:04,517 --> 00:10:09,148
+127
+00:09:05,411 --> 00:09:11,176
 Bu, məhdudiyyət məmnunluğu problemidir: eyni saatda
-bir müəllim, bir otaq və bir
+bir müəllim, bir otaq və bir sinif yalnız bir dərsdə
 
-116
-00:10:09,178 --> 00:10:11,288
-sinif yalnız bir dərsdə iştirak edə bilər.
+128
+00:09:11,196 --> 00:09:12,208
+iştirak edə bilər.
 
-117
-00:10:12,929 --> 00:10:17,226
+129
+00:09:13,033 --> 00:09:17,591
 Gündəlik limitlər, bağlı günlər və birinci dərs
 qadağası kimi sərt şərtlər var.
 
-118
-00:10:17,865 --> 00:10:21,950
+130
+00:09:18,370 --> 00:09:23,712
 Proqram sərbəst cədvəl qurur, sonra minimum
-toqquşma, yəni Min-Conflicts
+toqquşma, yəni Min-Conflicts tənzimləməsi və Local
 
-119
-00:10:21,980 --> 00:10:24,844
-tənzimləməsi və Local Search ilə həlli
-yaxşılaşdırır.
+131
+00:09:23,732 --> 00:09:25,519
+Search ilə həlli yaxşılaşdırır.
 
-120
-00:10:26,473 --> 00:10:31,955
+132
+00:09:26,370 --> 00:09:31,930
 İtki funksiyası toqquşmaları, birinci dərs
 qadağasını və gec saatlarda çətin fənni cərimələyir.
 
-121
-00:10:33,609 --> 00:10:35,875
+133
+00:09:32,706 --> 00:09:35,076
 Məqsəd bu itkini minimuma endirməkdir.
 
-122
-00:10:37,504 --> 00:10:42,214
+134
+00:09:35,874 --> 00:09:40,989
 İstifadə etdiyimiz optimallaşdırma metodu
-Min-Conflicts evristikasıdır; o, Local
+Min-Conflicts evristikasıdır; o, Local Search və
 
-123
-00:10:42,244 --> 00:10:44,952
-Search və Multi-Start təkrarları ilə birləşdirilir.
+135
+00:09:41,009 --> 00:09:43,374
+Multi-Start təkrarları ilə birləşdirilir.
 
-124
-00:10:46,593 --> 00:10:50,070
+136
+00:09:44,131 --> 00:09:47,712
 Bu, neyroşəbəkə deyil; deterministik evristik
 axtarışdır.
 
-125
-00:10:51,685 --> 00:10:57,532
+137
+00:09:48,552 --> 00:09:54,503
 Qlobal optimal zəmanəti yoxdur, amma cəhd və addım
 sayını artırmaqla nəticəni yaxşılaşdırmaq olar.
 
-126
-00:10:58,650 --> 00:11:03,390
+138
+00:09:55,613 --> 00:10:01,334
 Beləliklə: GitHub-dan endirin, Microsoft Excel
-fayllarını hazırlayın, qaydaları
+fayllarını hazırlayın, qaydaları seçin və cədvəli
 
-127
-00:11:03,420 --> 00:11:04,826
-seçin və cədvəli yaradın.
+139
+00:10:01,354 --> 00:10:01,837
+yaradın.
 
-128
-00:11:06,470 --> 00:11:11,835
+140
+00:10:02,705 --> 00:10:06,012
 Layihə, nümunə fayllar və təlimatlar GitHub-dadır.
+
+141
+00:10:06,803 --> 00:10:07,372
 Uğurlar!

@@ -1,18 +1,19 @@
-# Məktəb Dərs Cədvəli — video təlimat ssenarisi (v6)
+# Məktəb Dərs Cədvəli — video təlimat ssenarisi (v7)
 
 - **Video:** 1920×1080, 30 fps, H.264 / AAC Mono, 48 kHz
-- **Müddət:** 11 dəqiqə 12 saniyə (00:11:12)
+- **Müddət:** 10 dəqiqə 8 saniyə (00:10:08)
 - **Səs:** tək kişi səsi — `az-AZ-BabekNeural`; bütün mətn eyni səslə, texniki adlar ingiliscəyə yaxın tələffüzlə.
-- **Altyazı:** 128 cue, Azərbaycanca SRT (texniki adların düzgün yazılışı ilə)
+- **Altyazı:** 141 cue, Azərbaycanca SRT (texniki adların düzgün yazılışı ilə)
 - **Slayd:** 25 kadr; 12-ci və 13-cü kadrlar canlı ekran yazısıdır; 14 proqram/Excel ekranı 6% böyüdülüb
-- **Pauzalar:** hər bitmiş cümlədən sonra 0,6 saniyə əlavə sükut var. Son cümlədən sonra növbəti kadra keçid pauzası (0,65 saniyə) işləyir.
+- **Pauzalar:** hər cümlədən sonra 0,6 saniyə təmiz sükut; cümlələr ayrıca səsləndirilib, cümlənin son 3 sözü (qısa cümlədə bütün cümlə) −12% yavaş templə verilib.
 - **Terminologiya:** hər yerdə “tədris planı” işlənir.
 - **GitHub ünvanı:** https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 
-**V6-də əsas dəyişikliklər:**
-1. GitHub-dan yükləmə slaydında tam GitHub ünvanı böyük və aydın yazılıb, linkin kopyalanması üçün təsvirdə, README-də və pleyerdə ayrıca link/kopyalama düyməsi verilib.
-2. Bütün 25 slaydın səsində **hər cümlədən sonra 0,6 saniyəlik pauza** əlavə olunub; yəni hər bitmiş fikrin sonu aydın eşidilir.
-3. Əvvəlki v5 düzəlişləri saxlanılır: fayl-turda Python skriptləri yoxdur; hər qovluq və 7 Excel faylı bir-bir, ayrı cümlələrlə təqdim olunur; tədris planı mənbəyi cədvəllərdən əvvəl gəlir.
+**V7-də əsas düzəlişlər:**
+1. Hər cümlə **ayrıca** səsləndirilib: TTS cümlə sonunda təbii ton düşməsi və yumşalma verir. Son 3 söz −12% yavaş templə oxunur.
+2. Əvvəlki versiyada söz sonundaki kəsikdən yaranan **klik/qıqqıltı** aradan qaldırılıb: cümlə sonunda 8 ms yumşaq səs keçidi, sonra 0,6 saniyə sıfır sükut.
+3. Tarix bölgüsü də düzəlib: “07.08.2026-cı” artıq bir cümlə kimi bütöv qalır; yersiz iki pauza yoxdur.
+4. GitHub linki, kopyalama düyməsi, fayl-turda bir-bir izahlar və 6% böyüdülmüş ekranlar saxlanılır.
 
 ## Tələffüz lüğəti (səsdə)
 
@@ -38,151 +39,151 @@
 
 ## Kadrlar
 
-### 01 · 00:00:00–00:00:12 — Giriş
+### 01 · 00:00:00–00:00:11 — Giriş
 
 **Ekranda:** Başlıq kadrı: 5 günlük cədvəl təsviri; 40 sinif · 64 müəllim · 1 131 həftəlik dərs nişanları.
 
 **Danışıq:** Salam! Bu qısa video Məktəb Dərs Cədvəli tətbiqini sıfırdan istifadə etməyi göstərir. Əvvəlcə bu proqramın niyə vacib olduğunu qısaca deyim.
 
-### 02 · 00:00:12–00:01:13 — 3 əsas məlumat və tədris planı
+### 02 · 00:00:11–00:01:06 — 3 əsas məlumat və tədris planı
 
 **Ekranda:** YENİ GİRİŞ SLAYDI: dərs cədvəlinin 3 məlumat əsasında qurulması — tədris planı, müəllimlər haqqında məlumat, siniflər və sinif otaqları haqqında məlumat. Rəsmi əmrin rekvizitləri: 07.08.2026-cı il tarixli, 3-29/3-2-428F/2026 nömrəli əmrə 2 nömrəli əlavə.
 
-**Danışıq:** Dərs cədvəli nəyin əsasında qurulur? Dərs cədvəli üç məlumat əsasında qurulur: tədris planı, məktəbin müəllimləri haqqında məlumat, məktəbin sinifləri və sinif otaqları haqqında məlumat. Biz burada Azərbaycan Respublikası Elm və Təhsil Nazirliyinin 07.08. 2026-cı il tarixli, 3-29/3-2-428F/2026 nömrəli əmrinə 2 nömrəli əlavə olan tədris planından istifadə edirik. Dərs cədvəli məktəbin gündəlik ritmidir: hansı sinfin nə vaxt, hansı müəllimlə və hansı otaqda oxuyacağını müəyyən edir. Yaxşı qurulmuş cədvəl müəllim və otaq toqquşmalarını aradan qaldırır, şagirdlərin günlük yükünü balanslaşdırır və dərs vaxtından səmərəli istifadə edir. Optimal cədvəl bütün sərt qaydaları qoruyub saxlamaqla, çətin fənləri daha münasib saatlara yerləşdirir və dərs prosesini daha proqnozlaşdırıla bilən edir.
+**Danışıq:** Dərs cədvəli nəyin əsasında qurulur? Dərs cədvəli üç məlumat əsasında qurulur: tədris planı, məktəbin müəllimləri haqqında məlumat, məktəbin sinifləri və sinif otaqları haqqında məlumat. Biz burada Azərbaycan Respublikası Elm və Təhsil Nazirliyinin 07.08.2026-cı il tarixli, 3-29/3-2-428F/2026 nömrəli əmrinə 2 nömrəli əlavə olan tədris planından istifadə edirik. Dərs cədvəli məktəbin gündəlik ritmidir: hansı sinfin nə vaxt, hansı müəllimlə və hansı otaqda oxuyacağını müəyyən edir. Yaxşı qurulmuş cədvəl müəllim və otaq toqquşmalarını aradan qaldırır, şagirdlərin günlük yükünü balanslaşdırır və dərs vaxtından səmərəli istifadə edir. Optimal cədvəl bütün sərt qaydaları qoruyub saxlamaqla, çətin fənləri daha münasib saatlara yerləşdirir və dərs prosesini daha proqnozlaşdırıla bilən edir.
 
-### 03 · 00:01:13–00:01:31 — Tətbiq nə edir?
+### 03 · 00:01:06–00:01:23 — Tətbiq nə edir?
 
 **Ekranda:** Tətbiqin ilk ekranı və imkanları.
 
 **Danışıq:** Tətbiq brauzerdə işləyir, server və Python tələb etmir. Microsoft Excel fayllarını oxuyur, müəllim və otaq yükünü nəzərə alan cədvəl qurur, nəticəni Microsoft Excel, PDF və CSV kimi ixrac edir. İndi onu GitHub-dan endirək.
 
-### 04 · 00:01:31–00:01:39 — GitHub-dan yükləmə
+### 04 · 00:01:23–00:01:30 — GitHub-dan yükləmə
 
 **Ekranda:** GitHub ünvanı böyük yazı ilə: https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main; üç addım — linki açın, Code düyməsi, Download ZIP. Link həm təsvirdə, həm pleyerdə kopyalanabilir.
 
 **Danışıq:** GitHub-dakı layihə səhifəsini açın. Yaşıl Code düyməsini basın və siyahıdan Download ZIP seçin.
 
-### 05 · 00:01:39–00:02:06 — ZIP-i açın və işə salın
+### 05 · 00:01:30–00:01:54 — ZIP-i açın və işə salın
 
 **Ekranda:** Addım kartları və qovluq ağacı: ZIP → Generator → HTML faylı.
 
 **Danışıq:** Yüklənən ZIP faylını açın. İçindəki Generator qovluğuna keçin və əsas HTML faylına iki dəfə klikləyin. Tətbiq Google Chrome və ya Microsoft Edge brauzerində açılacaq. XLSX fayllarını oxumaq üçün internet lazımdır. İnternet yoxdursa, Microsoft Excel fayllarını CSV, UTF-8 kimi saxlayıb yükləyin.
 
-### 06 · 00:02:06–00:03:03 — Layihənin faylları: 6 qovluq
+### 06 · 00:01:54–00:02:42 — Layihənin faylları: 6 qovluq
 
 **Ekranda:** YENİ SLAYD: 6 əsas qovluq — Generator, Gələn_EXSEL, Tədris_planları, Hazır_cədvəl, Sənədlər, video_telimati; yalnız README.md kök sənəd kimi.
 
 **Danışıq:** Layihəni stolun üstünə qoyduqdan sonra içində altı qovluq görünür. Gəlin onları bir-bir tanıyaq. Generator qovluğu. Tətbiqin əsas faylı buradadır. Gələn_EXSEL qovluğu. Məktəbin dolduracağı Microsoft Excel cədvəlləri buradadır. Tədris_planları qovluğu. Rəsmi tədris planı və nümunəvi tədris planları burada saxlanılır. Hazır_cədvəl qovluğu. Hazırlanmış cədvəl bura yazılır. Sənədlər qovluğu. Tətbiqin addım-addım təlimatı buradadır. video_telimati qovluğu. Bu video və altyazı buradadır. README faylı isə əsas istifadə təlimatıdır.
 
-### 07 · 00:03:03–00:04:05 — Tədris planı haradan?
+### 07 · 00:02:42–00:03:38 — Tədris planı haradan?
 
 **Ekranda:** Tədris planı mənbəyi: 2026–2027 nümunəvi tədris planlarının rəsmi linki, Nazirliyin 2 nömrəli əlavəsi (tədris Azərbaycan dilində), digər təyinatlı məktəblər və cüzi dəyişikliklər.
 
 **Danışıq:** 2026–2027-ci tədris ili üçün Təhsil Nazirliyinin nümunəvi tədris planları ekranda göstərilən linkdədir. Biz buradan bu tədris planından istifadə edirik: bu, Nazirliyin rəsmi əmrinin 2 nömrəli əlavəsidir, tədris Azərbaycan dilində olan səhifədir. Digər təyinatlı məktəblər öz cədvəllərini qurmaq üçün özlərinə uyğun tədris planları seçməlidirlər. Bəzən məktəblər bu nümunəvi tədris planlarında cüzi dəyişikliklər edirlər. Tədris_planları qovluğunda rəsmi PDF və ondan çıxarılmış CSV faylı var. Tətbiqə nazirliyin tədris planının XLSX faylını verirsiniz. Məktəbin öz tədris planı ayrıca XLSX faylıdır və müqayisə üçün istifadə olunur. Hər iki faylda sinif, fənn kodu və həftəlik saat sütunları var. Yalnız fənn saatları götürülür; dərsdənkənar məşğələlər cədvələ daxil edilmir.
 
-### 08 · 00:04:05–00:05:11 — Məktəbin Excel cədvəlləri
+### 08 · 00:03:38–00:04:33 — Məktəbin Excel cədvəlləri
 
 **Ekranda:** Məktəbin dolduracağı 7 Excel cədvəli nömrələnmiş sətirlərlə bir-bir: 00_mekteb, 02_otaqlar, 03_fenler, 04_muellimler, 06_sinifler, 12_tedris_plani_nazirlik, 13_mekteb_tedris_plani.
 
 **Danışıq:** İndi Gələn_EXSEL qovluğunun içindəki fayllara bir-bir baxaq. 1. fayl — 00_mekteb.xlsx. Burada məktəbin adı və tədris ili yazılır. 2. fayl — 02_otaqlar.xlsx. Burada otaqlar haqqında məlumat var. 3. fayl — 03_fenler.xlsx. Burada fənlər haqqında məlumat var. 4. fayl — 04_muellimler.xlsx. Burada müəllimlər haqqında məlumat var. 5. fayl — 06_sinifler.xlsx. Burada siniflər haqqında məlumat var. 6. fayl — 12_tedris_plani_nazirlik.xlsx. Bu, Nazirliyin tədris planıdır. 7. fayl — 13_mekteb_tedris_plani.xlsx. Bu, məktəbin öz tədris planıdır. Məktəb bu cədvəlləri öz məlumatları ilə doldurub həmin qovluğa qoyur.
 
-### 09 · 00:05:11–00:05:32 — Excel sütunları
+### 09 · 00:04:33–00:04:53 — Excel sütunları
 
 **Ekranda:** Excel sütunları: 7 faylın vacib sütunları; 11_sinif_fenleri.xlsx məcburi deyil.
 
 **Danışıq:** İndi hər faylın vacib sütunlarına baxaq. Sütun adlarını dəyişməyin. Məsələn, müəllimlər faylında telefon, ad, soyad, fənlər, fəxri ad və elmi dərəcə sütunları olur. On birinci sinif-fənn faylı məcburi deyil: proqram onu tədris planı və müəllimlərdən avtomatik yaradır.
 
-### 10 · 00:05:32–00:06:06 — Excel qaydaları
+### 10 · 00:04:53–00:05:23 — Excel qaydaları
 
 **Ekranda:** Excel qaydaları: süni məlumatları öz məlumatları ilə əvəz etmək; sütun və fayl adlarına toxunmamaq; müəllim telefonları identifikasiya üçün; Tədris_planları, Hazır_cədvəl, Sənədlər.
 
 **Danışıq:** Süni nümunə məlumatları tamamilə öz məlumatlarınızla əvəz edin. Sütun adlarına toxunmayın; fayl adlarını da dəyişməyin. Müəllimlərin telefon nömrələri onları digər fayllarda tanımaq, yəni identifikasiya etmək üçün lazımdır. Onları silməyin. Tədris_planları qovluğunda rəsmi PDF, ondan çıxarılmış CSV və məktəbin tədris planı var. Hazır_cədvəl qovluğuna nəticələr, Sənədlər qovluğuna isə ətraflı təlimat yazılır.
 
-### 11 · 00:06:06–00:06:18 — Məlumat ekranı
+### 11 · 00:05:23–00:05:34 — Məlumat ekranı
 
 **Ekranda:** Məlumat ekranı: qovluq seçimi, fayl seçimləri, sürüşdürmə sahəsi.
 
 **Danışıq:** İndi tətbiqdə birinci ekranı göstərək. Burada bütün faylları olan məktəb qovluğunu seçə, hər faylı ayrıca yükləyə və ya onları sürüşdürüb sahəyə ata bilərsiniz.
 
-### 12 · 00:06:18–00:06:43 — Yükləmə nəticəsi
+### 12 · 00:05:34–00:05:57 — Yükləmə nəticəsi
 
 **Ekranda:** CANLI EKRAN: kursor “Nümunə məlumatı yüklə” düyməsini basır; saylar 0-dan 40 sinif, 64 müəllim, 59 otaq, 1131 həftəlik dərsə dəyişir.
 
 **Danışıq:** İndi aşağıdakı Nümunə məlumatı yüklə düyməsini basıram. Yükləmə tamamlananda sinif, müəllim, fənn və otaq sayları görünür: 40 sinif, 64 müəllim, 59 otaq və 1131 həftəlik dərs. Proqram tədris planlarını da müqayisə edir; fərq varsa, ayrıca göstərilir. Səhv olan fayl yüklənmir və səbəbi yazılır.
 
-### 13 · 00:06:43–00:07:14 — Məktəb parametrləri
+### 13 · 00:05:57–00:06:26 — Məktəb parametrləri
 
 **Ekranda:** CANLI EKRAN: kursor parametr sahələrindən keçir; Gündəlik dərs 7→6→7; Axtarış cəhdi 10→12→10; tutum göstəricisi 1400→1200 (otaq 2065→1770) olur, sonra geri qayıdır.
 
 **Danışıq:** Qaydalar bölməsində əvvəlcə məktəb parametrləri gəlir. Burada gündəlik dərs sayı, dərsin başlanğıcı, dərs müddəti, axtarış cəhdi, addım limiti və ən yaxşı variantı seç seçimi var. Məsələn, gündəlik dərs sayını 7-dən 6-ya dəyişirəm. Aşağıdakı tutum göstəricisi dərhal dəyişir. Sonra yenidən 7 edirəm. Axtarış cəhdini də 10-dan 12-yə dəyişirəm, sonra 10-a qaytarıram.
 
-### 14 · 00:07:14–00:07:25 — Dərs vaxtları diaqramı
+### 14 · 00:06:26–00:06:37 — Dərs vaxtları diaqramı
 
 **Ekranda:** Dərs vaxtları diaqramı.
 
 **Danışıq:** Dərs vaxtları diaqramında hər dərsin başlanğıcını, müddətini və tənəffüsləri dəyişmək olar. Bir tənəffüsü dəyişəndə növbəti dərslərin vaxtı avtomatik yenilənir.
 
-### 15 · 00:07:25–00:07:47 — Müəllimlər fənn üzrə
+### 15 · 00:06:37–00:06:56 — Müəllimlər fənn üzrə
 
 **Ekranda:** Müəllimlər fənn üzrə kartları və müəllim yükü.
 
 **Danışıq:** Müəllimlər fənn üzrə bölməsində hər fənnin müəllimləri görünür. Ad, soyad, fəxri ad, elmi dərəcə qeyd olunur. Müəllim əlavə edə, silə və müəllim yükü ilə bağlı xəbərdarlığa baxa bilərsiniz. Sildiyiniz müəllimin dərsləri həmin fənnin digər müəllimləri arasında bölünür.
 
-### 16 · 00:07:47–00:08:06 — Otaqlar
+### 16 · 00:06:56–00:07:15 — Otaqlar
 
 **Ekranda:** Otaqlar bölməsi və otaq fallback seçimi.
 
 **Danışıq:** Otaqlar bölməsində sinif otaqları və laboratoriya, idman, musiqi kimi xüsusi otaqlar var. Xüsusi otaq çatışmayanda adi sinif otağından istifadə et seçimi aktivdirsə, cədvəl yenə qurulur. Bu seçimi söndürsəniz, xüsusi otaq tələbi sərt olur və çatışmazlıq əvvəlcədən göstərilir.
 
-### 17 · 00:08:06–00:08:30 — Ümumi qaydalar
+### 17 · 00:07:15–00:07:38 — Ümumi qaydalar
 
 **Ekranda:** 2. Ümumi qaydalar kartı.
 
 **Danışıq:** Ümumi qaydalarda müəllimin gündəlik maksimumu, bir fənnin gündəlik maksimumu və birinci dərs qadağası var. Məsələn, idman və musiqi birinci dərsdə olmasın deyə seçə bilərsiniz. Son dərsdə üstünlük, çətin fənlər üçün erkən saat, yüngül fənlər üçün gec saat seçilir. Günlərin yükü ilə həftənin hansı gününün daha yüklü olacağını tənzimləyirsiniz.
 
-### 18 · 00:08:30–00:08:41 — Fənn üzrə gün və saat
+### 18 · 00:07:38–00:07:48 — Fənn üzrə gün və saat
 
 **Ekranda:** Fənn üzrə gün və saat cədvəli.
 
 **Danışıq:** Fənn üzrə gün və saat cədvəlində hər fənnin bağlı günlərini və saat üstünlüyünü seçirsiniz. Məsələn, riyaziyyat üçün erkən saat seçə bilərsiniz.
 
-### 19 · 00:08:41–00:08:47 — Müəllim üzrə günlər
+### 19 · 00:07:48–00:07:55 — Müəllim üzrə günlər
 
 **Ekranda:** Müəllim üzrə günlər cədvəli.
 
 **Danışıq:** Müəllim üzrə günlər bölməsində müəllimin işləmədiyi günləri və gündəlik maksimumunu dəyişirsiniz.
 
-### 20 · 00:08:47–00:08:59 — V–XI siniflər üzrə gündəlik maksimum
+### 20 · 00:07:55–00:08:06 — V–XI siniflər üzrə gündəlik maksimum
 
 **Ekranda:** V–XI siniflər üzrə gündəlik maksimum.
 
 **Danışıq:** Beşinci sinifdən on birinci sinifə qədər hər sinif üçün ayrıca gündəlik dərs limiti təyin edilir. Bütün dəyişikliklərdən sonra cədvəli yenidən yaratmaq lazımdır.
 
-### 21 · 00:08:59–00:09:18 — Cədvəli yaradın
+### 21 · 00:08:06–00:08:22 — Cədvəli yaradın
 
 **Ekranda:** “Cədvəl yaradılsın →” düyməsi və yaradılma prosesi.
 
 **Danışıq:** Qaydalar hazırdır. Aşağıdakı Cədvəl yaradılsın düyməsini basın. Proqram əvvəlcə hər sinif üçün sərbəst cədvəl qurur, sonra toqquşmaları tənzimləyir və ən yaxşı variantı seçir. Bu nümunədə 10 cəhdin hamısı uğurlu olur.
 
-### 22 · 00:09:18–00:09:36 — Nəticə
+### 22 · 00:08:22–00:08:40 — Nəticə
 
 **Ekranda:** Nəticə: KPI-lar və optimallaşdırma hesabatı.
 
 **Danışıq:** Nəticə belə görünür: 40 sinif, 1131 dərs, sıfır toqquşma, keyfiyyət 82 bal, itki 18. Optimallaşdırma hesabatı cəhdlərin sayını və addımları göstərir. Aşağıda itki funksiyası, xarakteristika və zəif yerlər izah olunur.
 
-### 23 · 00:09:36–00:10:00 — Cədvəl və ixrac
+### 23 · 00:08:40–00:09:02 — Cədvəl və ixrac
 
 **Ekranda:** Sinif və müəllim cədvəlləri; Microsoft Excel, PDF, CSV ixracı.
 
 **Danışıq:** Aşağıda sinif cədvəli var. Hər dərsin günü, saatı, fənn, müəllim və otağı göstərilir. Yuxarıdan sinif seçə, yan tərəfdə müəllim cədvəlinə baxa bilərsiniz. Microsoft Excel faylını yükləmə düyməsi hər sinif üçün ayrı vərəq olan fayl yaradır. PDF çap üçün, CSV isə məlumat mübadiləsi üçündür.
 
-### 24 · 00:10:00–00:10:58 — Riyazi optimallaşdırma
+### 24 · 00:09:02–00:09:55 — Riyazi optimallaşdırma
 
 **Ekranda:** Riyazi optimallaşdırma: mərhələlər, itki funksiyası, Min-Conflicts / Local Search / Multi-Start metodu.
 
 **Danışıq:** İndi qısaca riyazi əsas. Bu, məhdudiyyət məmnunluğu problemidir: eyni saatda bir müəllim, bir otaq və bir sinif yalnız bir dərsdə iştirak edə bilər. Gündəlik limitlər, bağlı günlər və birinci dərs qadağası kimi sərt şərtlər var. Proqram sərbəst cədvəl qurur, sonra minimum toqquşma, yəni Min-Conflicts tənzimləməsi və Local Search ilə həlli yaxşılaşdırır. İtki funksiyası toqquşmaları, birinci dərs qadağasını və gec saatlarda çətin fənni cərimələyir. Məqsəd bu itkini minimuma endirməkdir. İstifadə etdiyimiz optimallaşdırma metodu Min-Conflicts evristikasıdır; o, Local Search və Multi-Start təkrarları ilə birləşdirilir. Bu, neyroşəbəkə deyil; deterministik evristik axtarışdır. Qlobal optimal zəmanəti yoxdur, amma cəhd və addım sayını artırmaqla nəticəni yaxşılaşdırmaq olar.
 
-### 25 · 00:10:58–00:11:12 — Yekun
+### 25 · 00:09:55–00:10:08 — Yekun
 
 **Ekranda:** Yekun: GitHub linki, QR kod və növbəti addımlar.
 
