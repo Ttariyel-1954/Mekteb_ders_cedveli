@@ -1,4 +1,4 @@
-# YouTube üçün hazır məlumatlar (v5)
+# YouTube üçün hazır məlumatlar (v6)
 
 ## Başlıq
 
@@ -9,6 +9,8 @@ Məktəb Dərs Cədvəli — sıfırdan tam video təlimat
 ```text
 Məktəb Dərs Cədvəli tətbiqinin tam video təlimatı: GitHub-dan yükləmə, layihənin fayllarının izahı, Microsoft Excel məlumatlarının hazırlanması, tədris planı, bütün tənzimləmələr, cədvəlin yaradılması, nəticənin oxunması və ixrac.
 
+GitHub ünvanı: https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
+
 Dərs cədvəli 3 məlumat əsasında qurulur: tədris planı, məktəbin müəllimləri haqqında məlumat, məktəbin sinifləri və sinif otaqları haqqında məlumat.
 
 Bu videoda istifadə olunan tədris planı: Azərbaycan Respublikası Elm və Təhsil Nazirliyinin 07.08.2026-cı il tarixli, 3-29/3-2-428F/2026 nömrəli əmrinə 2 nömrəli əlavə (tədris Azərbaycan dilində).
@@ -16,26 +18,26 @@ Bu videoda istifadə olunan tədris planı: Azərbaycan Respublikası Elm və T�
 2026–2027-ci tədris ili üçün nümunəvi tədris planları: https://edu.gov.az/uploads/emre-elave/2026/08/tedris-panlari-elaveler.pdf
 Digər təyinatlı məktəblər öz cədvəllərini qurmaq üçün özlərinə uyğun tədris planları seçməlidirlər; bəzən məktəblər nümunəvi tədris planlarında cüzi dəyişikliklər edirlər.
 
-Layihə (GitHub): https://github.com/Ttariyel-1954/Mekteb_ders_cedveli
+Layihə (GitHub): https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 
 Mündəricat
 00:00 Giriş
-00:11 3 əsas məlumat və tədris planı
-01:07 Tətbiq nə edir?
-01:24 GitHub-dan yükləmə və işə salma
-01:56 Layihənin faylları
-02:45 Tədris planı haradan?
-03:42 Məktəbin Excel cədvəlləri
-04:39 Excel sütunları
-04:59 Excel qaydaları
-05:30 Məlumat ekranı və yükləmə nəticəsi
-06:04 Məktəb parametrləri və dərs vaxtları
-06:43 Müəllimlər və otaqlar
-07:20 Ümumi qaydalar
-07:43 Fənn, müəllim və sinif günləri
-08:10 Cədvəlin yaradılması və nəticə
-09:06 Riyazi optimallaşdırma
-09:59 Yekun
+00:12 3 əsas məlumat və tədris planı
+01:13 Tətbiq nə edir?
+01:31 GitHub-dan yükləmə və işə salma
+02:06 Layihənin faylları
+03:03 Tədris planı haradan?
+04:05 Məktəbin Excel cədvəlləri
+05:11 Excel sütunları
+05:32 Excel qaydaları
+06:06 Məlumat ekranı və yükləmə nəticəsi
+06:43 Məktəb parametrləri və dərs vaxtları
+07:25 Müəllimlər və otaqlar
+08:06 Ümumi qaydalar
+08:30 Fənn, müəllim və sinif günləri
+08:59 Cədvəlin yaradılması və nəticə
+10:00 Riyazi optimallaşdırma
+10:58 Yekun
 
 Bu videoda:
 - dərs cədvəlinin məktəb üçün rolunu və optimal cədvəlin faydasını;
@@ -48,7 +50,7 @@ Bu videoda:
 - canlı kursorla nümunə məlumatın yüklənməsini, “Gündəlik dərs”in 7→6→7 və “Axtarış cəhdi”nin 10→12→10 dəyişməsini;
 - istifadə olunan optimallaşdırma metodunu: Min-Conflicts, Local Search, Multi-Start və itki funksiyasını görəcəksiniz.
 
-Videodakı 40 sinif, 64 müəllim, 59 otaq və 1131 həftəlik dərs rəqəmləri nümunə məlumatıdır. Proqram evristik axtarışla yüksək keyfiyyətli həll tapır; qlobal optimal zəmanəti vermir. Bütün danışıq eyni kişi səsidir; texniki adlar ingiliscəyə yaxın tələffüzlə verilir.
+Videodakı 40 sinif, 64 müəllim, 59 otaq və 1131 həftəlik dərs rəqəmləri nümunə məlumatıdır. Proqram evristik axtarışla yüksək keyfiyyətli həll tapır; qlobal optimal zəmanəti vermir. Bütün danışıq eyni kişi səsidir; texniki adlar ingiliscəyə yaxın tələffüzlə verilir. Hər cümlədən sonra 0,6 saniyəlik pauza var.
 
 Fayllar: Gələn_EXSEL/Gələn_EXSEL-lər · Tədris_planları
 Tətbiqin qaydaları və texniki təfərrüatları: README.md · Cədvəlin_hesablanması.html
@@ -83,6 +85,6 @@ Tətbiqin qaydaları və texniki təfərrüatları: README.md · Cədvəlin_hesa
 
 ## Alternativ ev sahibliyi
 
-- **GitHub Releases:** 24 MB-lıq MP4 faylını Release-ə əlavə edib birbaşa yükləmə linki vermək olar.
+- **GitHub Releases:** 25 MB-lıq MP4 faylını Release-ə əlavə edib birbaşa yükləmə linki vermək olar.
 - **YouTube:** ən rahat izləmə və axtarış üçün tövsiyə olunur.
 - **Git repository:** Video faylını repo tarixçəsinə əlavə etməmək və Release / YouTube-dan istifadə etmək daha yaxşıdır.

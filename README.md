@@ -4,7 +4,9 @@
 
 **Texniki təlimat (cədvəlin hesablanması):** [Cədvəlin_hesablanması.html](Cədvəlin_hesablanması.html)
 
-**Video təlimat (10 dəqiqə 12 saniyə, v5):** [video_telimati/README.md](video_telimati/README.md)
+**Video təlimat (11 dəqiqə 12 saniyə, v6):** [video_telimati/README.md](video_telimati/README.md)
+
+**GitHub ünvanı:** https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 
 Bu layihə bir məktəbin dərs cədvəlini **Excel faylları əsasında** qurmaq üçün hazırdır.
 Məktəbin katibəsi ilkin Excel-ləri verir; direktor, müavin və ya zavuç brauzerdə

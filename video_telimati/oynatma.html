@@ -19,22 +19,32 @@
   #status{color:#b7c6ef;font-size:17px}
   .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;color:#aebde4;font-size:16px}
   a{color:#cbd8ff}
+
+  .gh{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 20px}
+  .gh .lbl{font-size:13px;letter-spacing:.09em;color:#fbbf24;font-weight:800;text-transform:uppercase}
+  .gh .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+  #ghurl{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:16px;color:#fff;background:#0a1130;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:9px;overflow-wrap:anywhere;user-select:all}
+  #copygh{font:700 14px "Avenir Next",Arial,sans-serif;background:#fbbf24;color:#16203c;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span class="dot"></span> Məktəb Dərs Cədvəli · video təlimat · v5</div>
+  <div class="top"><span class="dot"></span> Məktəb Dərs Cədvəli · video təlimat · v6</div>
   <h1>Dərs cədvəlini başdan sona qurun</h1>
-  <p class="sub">10 dəqiqə 12 saniyə · tək Azərbaycanca kişi səsi · 25 kadr · 128 altyazı</p>
+  <p class="sub">11 dəqiqə 12 saniyə · tək Azərbaycanca kişi səsi · 25 kadr · 128 altyazı</p>
   <div class="player">
     <video id="v" controls playsinline preload="metadata" poster="thumbnail.jpg">
-      <source src="Mekteb_Ders_Cedveli_video_telimati.mp4?v=5" type="video/mp4">
+      <source src="Mekteb_Ders_Cedveli_video_telimati.mp4?v=6" type="video/mp4">
       Brauzeriniz bu videonu göstərə bilmir.
     </video>
   </div>
   <div class="bar">
     <button id="start" type="button">▶ Videonu başlat</button>
     <span id="status">Videonu başlatmaq üçün düyməni basın.</span>
+  </div>
+  <div class="gh">
+    <div class="lbl">GitHub layihəsi — kopyalamaq üçün</div>
+    <div class="row"><code id="ghurl" tabindex="0">https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main</code><button id="copygh" type="button">Kopyala</button><a href="https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main" target="_blank" rel="noopener">Aç</a></div>
   </div>
   <div class="links">
     <span>Səs açıq olsun.</span>
@@ -59,6 +69,18 @@
       try { v.muted=true; await v.play(); start.textContent='🔊 Səsi aç'; status.textContent='Video səssiz başladı. Səsi açmaq üçün düyməni basın.'; }
       catch (e2) { status.textContent='Videoyu başlatmaq üçün ▶ düyməsini basın.'; }
     }
+  });
+  const ghurl=document.getElementById('ghurl'), copygh=document.getElementById('copygh');
+  copygh.addEventListener('click', async ()=>{
+    const url=ghurl.textContent.trim(); let ok=false;
+    try { await navigator.clipboard.writeText(url); ok=true; }
+    catch(e) {
+      // API mümkün olmasa mətni seç və Ctrl+C / Command+C üçün hazır saxla
+      const sel=window.getSelection(), r=document.createRange(); r.selectNodeContents(ghurl); sel.removeAllRanges(); sel.addRange(r); ghurl.focus();
+      try { ok=document.execCommand('copy'); } catch(e2) {}
+    }
+    copygh.textContent=ok?'Kopyalandı ✓':'Mətni seçib kopyalayın';
+    setTimeout(()=>{ copygh.textContent='Kopyala'; },1800);
   });
 </script>
 </body>
