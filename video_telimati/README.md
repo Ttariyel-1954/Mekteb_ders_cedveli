@@ -1,11 +1,11 @@
-# Məktəb Dərs Cədvəli — video təlimat (v7)
+# Məktəb Dərs Cədvəli — video təlimat (v8)
 
 Bu qovluqda tətbiqin video təlimatı, altyazısı, YouTube sənədləri və lokal oynatma səhifəsi var.
 
 | Fayl | Nədir? |
 |---|---|
-| [Mekteb_Ders_Cedveli_video_telimati.mp4](Mekteb_Ders_Cedveli_video_telimati.mp4) | 1920×1080, 30 fps, 10:08 dəqiqə, tək Azərbaycanca kişi səsli video, 25 kadr |
-| [Mekteb_Ders_Cedveli_video_telimati.srt](Mekteb_Ders_Cedveli_video_telimati.srt) | YouTube altyazısı — 141 cue |
+| [Mekteb_Ders_Cedveli_video_telimati.mp4](Mekteb_Ders_Cedveli_video_telimati.mp4) | 1920×1080, 30 fps, 10:05 dəqiqə, tək Azərbaycanca kişi səsli video, 25 kadr |
+| [Mekteb_Ders_Cedveli_video_telimati.srt](Mekteb_Ders_Cedveli_video_telimati.srt) | YouTube altyazısı — 140 cue |
 | [thumbnail.jpg](thumbnail.jpg) | 1280×720 thumbnail |
 | [ssenari.md](ssenari.md) | Kadr-kadr danışıq mətni, vaxtlar və tələffüz lüğəti |
 | [YouTube_metadatalari.md](YouTube_metadatalari.md) | Başlıq, təsvir, teqlər, 17 bölmə, yükləmə addımları |
@@ -18,6 +18,13 @@ Bu qovluqda tətbiqin video təlimatı, altyazısı, YouTube sənədləri və lo
 **Layihə:** https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 
 Bu ünvan video təsvirində və pleyer səhifəsində də var. Pleyerdəki **“Kopyala”** düyməsi linki bir kliklə mübadilə buferinə yazır. `GitHub_linki.txt` faylında da yalnız həmin ünvan var.
+
+## V8 yenilikləri
+
+- 2-ci slaydda **“Dərs cədvəli nəyin əsasında qurulur?”** sual cümləsi səsdən və altyazıdan çıxarıldı.
+- Səhnə artıq birbaşa cavabla başlayır: “Dərs cədvəli üç məlumat əsasında qurulur...”. Bu, təxminən 3,3 saniyə qazandırdı.
+- Sonrakı bütün səhnə vaxtları və YouTube bölmələri buna uyğun sürüşdürüldü.
+- V7-nin cümlə-cümlə səsləndirməsi, cümlə sonu yavaşlaması, təmiz 0,6 saniyəlik pauzaları və GitHub linki saxlanılır.
 
 ## V7 yenilikləri
 

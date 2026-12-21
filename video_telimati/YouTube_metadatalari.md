@@ -1,4 +1,4 @@
-# YouTube üçün hazır məlumatlar (v7)
+# YouTube üçün hazır məlumatlar (v8)
 
 ## Başlıq
 
@@ -23,21 +23,22 @@ Layihə (GitHub): https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 Mündəricat
 00:00 Giriş
 00:11 3 əsas məlumat və tədris planı
-01:06 Tətbiq nə edir?
-01:23 GitHub-dan yükləmə və işə salma
-01:54 Layihənin faylları
-02:42 Tədris planı haradan?
-03:38 Məktəbin Excel cədvəlləri
-04:33 Excel sütunları
-04:53 Excel qaydaları
-05:23 Məlumat ekranı və yükləmə nəticəsi
-05:57 Məktəb parametrləri və dərs vaxtları
-06:37 Müəllimlər və otaqlar
-07:15 Ümumi qaydalar
-07:38 Fənn, müəllim və sinif günləri
-08:06 Cədvəlin yaradılması və nəticə
-09:02 Riyazi optimallaşdırma
-09:55 Yekun
+01:03 Tətbiq nə edir?
+01:19 GitHub-dan yükləmə və işə salma
+01:51 Layihənin faylları
+02:38 Tədris planı haradan?
+03:34 Məktəbin Excel cədvəlləri
+04:30 Excel sütunları
+04:50 Excel qaydaları
+05:20 Məlumat ekranı və yükləmə nəticəsi
+05:54 Məktəb parametrləri və dərs vaxtları
+06:33 Müəllimlər və otaqlar
+07:12 Ümumi qaydalar
+07:35 Fənn, müəllim və sinif günləri
+08:03 Cədvəlin yaradılması və nəticə
+08:59 Riyazi optimallaşdırma
+09:52 Yekun
+
 
 
 Bu videoda:
