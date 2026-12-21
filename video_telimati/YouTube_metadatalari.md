@@ -1,5 +1,12 @@
 # YouTube üçün hazır məlumatlar (v9)
 
+## Yayım linki (Unlisted)
+
+**Video:** https://youtu.be/OH8ndtfTiLo
+**Kanal:** Məktəb Dərs Cədvəli
+
+Vəziyyət: Unlisted — axtarışda görünmür; yalnız linki olanlar baxa bilir.
+
 ## Başlıq
 
 Məktəb Dərs Cədvəli — sıfırdan tam video təlimat

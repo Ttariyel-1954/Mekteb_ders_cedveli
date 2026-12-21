@@ -73,4 +73,6 @@ Sonra brauzerdə açın: **http://127.0.0.1:8766/oynatma.html**
 
 ## Yükləmə
 
-YouTube linki hələ yoxdur — kanal sahibi yükləməlidir. Başlıq, təsvir, bölmələr, teqlər, `.srt` və thumbnail hazırdır. Yüklədikdən sonra linki bu README-yə və layihənin əsas README faylına əlavə edin.
+**YouTube (Unlisted):** https://youtu.be/OH8ndtfTiLo
+
+Kanal: **Məktəb Dərs Cədvəli**. Video 21 dekabr 2026-da Unlisted (linklə əlçatan) kimi yayımlanıb. Başlıq, təsvir, 17 bölmə, 18 teq, Azərbaycanca altyazı və YouTube-un avtomatik thumbnail-i istifadə olunur.

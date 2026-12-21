@@ -8,6 +8,8 @@
 
 **GitHub ünvanı:** https://github.com/Ttariyel-1954/Mekteb_ders_cedveli/tree/main
 
+**YouTube (Unlisted):** https://youtu.be/OH8ndtfTiLo
+
 Bu layihə bir məktəbin dərs cədvəlini **Excel faylları əsasında** qurmaq üçün hazırdır.
 Məktəbin katibəsi ilkin Excel-ləri verir; direktor, müavin və ya zavuç brauzerdə
 tətbiqi açıb cədvəli qurur, yoxlayır və Excel kimi ixrac edir.
