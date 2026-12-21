@@ -4,7 +4,7 @@
 
 **Texniki təlimat (cədvəlin hesablanması):** [Cədvəlin_hesablanması.html](Cədvəlin_hesablanması.html)
 
-**Video təlimat (7 dəqiqə 16 saniyə, v2):** [video_telimati/README.md](video_telimati/README.md)
+**Video təlimat (7 dəqiqə 37 saniyə, v3):** [video_telimati/README.md](video_telimati/README.md)
 
 Bu layihə bir məktəbin dərs cədvəlini **Excel faylları əsasında** qurmaq üçün hazırdır.
 Məktəbin katibəsi ilkin Excel-ləri verir; direktor, müavin və ya zavuç brauzerdə
